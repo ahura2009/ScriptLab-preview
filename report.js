@@ -16,7 +16,7 @@ function overview(){
  <p>در صحنه یازدهم، جذابیت به اوج می‌رسد و تعداد دیالوگ‌ها به صفر می‌رسد. ضربه‌های قاشق برای فهمیدن اینکه مهین تا آخر گوش داده کافی‌اند. سؤال آخر رها بخشی از این کشف را زودتر از مخاطب به زبان می‌آورد.</p></section>
  ${counts()}
  <div class="split"><section><div class="row spread"><h2>سیر جذابیت داستان</h2>${link(2,'نمودارها')}</div>${curve(series[0][1],false)}</section>
- <section><div class="row spread"><h2>شخصیت‌ها</h2>${link(3,'همه شخصیت‌ها')}</div>${people.slice(0,3).map(([name,role,job],i)=>`<button class="role" onclick="person=${i};report(3)"><b>${name[0]}</b><span>${name}<small>${job}</small></span><small>${role}</small><i class="ri-arrow-left-s-line"></i></button>`).join('')}</section></div>${castPreview()}`
+ <section><div class="row spread"><h2>شخصیت‌ها</h2>${link(3,'همه شخصیت‌ها')}</div>${people.slice(0,3).map(([name,role,job],i)=>`<button class="role" onclick="person=${i};report(3)"><b>${name[0]}</b><span>${name}<small>${job}</small></span><small>${role}</small><i class="ri-arrow-left-s-line"></i></button>`).join('')}</section></div>${castPreview()}<section class="cvLinks">${['کیفیت فیلمنامه','بازار و مخاطب','برآورد تولید','فروش و پیگیری'].map((n,i)=>link(i+4,n)).join('')}</section>`
 }
 function share(value,total){
  const percent=Math.round(value*100/total)
@@ -85,7 +85,8 @@ document.addEventListener('click',e=>{const el=document.querySelector('.picker[o
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.querySelector('.picker[open]');if(el){el.open=false;el.firstChild.focus()}}})
 function draw(animate=true){
  const focus=document.activeElement,idx=[...$('evidence').querySelectorAll('button,select')].indexOf(focus)
- $('evidence').innerHTML=[overview,stats,charts,profile][current]()
+ $('evidence').innerHTML=current<4?[overview,stats,charts,profile][current]():coverage(current-4)
+ if(current>=4)bindCoverage($('evidence'),'demo-silence-v3')
  if(animate)contentMotion(current)
  if(idx>=0)$('evidence').querySelectorAll('button,select')[idx]?.focus({preventScroll:true})
 }

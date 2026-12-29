@@ -96,8 +96,19 @@
 @media(max-width:1150px){.deskLinks button{padding:12px;gap:8px}.deskLinks button i:last-child{display:none}.nightCover svg{width:33%}}
 #oldThreads{margin:12vh auto auto;width:min(460px,80vw);max-height:68vh;overflow:auto;background:var(--container);color:var(--ink);padding:24px;border:1px solid var(--line);border-radius:16px}
 #oldThreads::backdrop{background:#01061099}
-#oldThreads button{display:block;width:100%;text-align:right;padding:14px 8px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
-#oldThreads button:hover{background:var(--selected)}
+#oldThreads>.row button{padding:6px;color:var(--muted)}
+#oldThreads h3{margin:0}
+#oldThreads #chatSearch{width:100%;margin:16px 0 8px;padding:10px 14px}
+#oldThreads #chatSearch:focus{outline:2px solid var(--primary)}
+#threadList{display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere}
+#threadList button{display:grid;width:100%;min-width:0;text-align:right;justify-content:stretch;gap:6px;padding:12px 14px;border:1px solid transparent;border-radius:12px}
+#threadList button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#threadList button small{color:var(--muted);font:var(--caption)}
+#threadList button:hover{border-color:var(--primary)}
+#threadList button[aria-current=true]{background:var(--selected);color:var(--primary)}
+#saveChat{color:var(--primary)}
+.chatStatus{gap:12px;flex-wrap:wrap}
+#historyTitle{display:block;overflow-wrap:anywhere}
 #chatActions button:disabled{opacity:.55}
 #chatActions .text{padding:8px}
 #castBook,#chatBook{justify-content:space-between}

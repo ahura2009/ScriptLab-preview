@@ -60,6 +60,9 @@ $('back').onclick=()=>{
 function go(id,restore=false){
  if(window.signedWorkspace&&!window.signedWorkspace.enter(id))return
  const from=document.querySelector('main>section:not([hidden])')?.id
+ if(id==='assistant'||location.hash==='#assistant'){
+  history.replaceState(null,'',location.href.split('#')[0]+(id==='assistant'?'#assistant':''))
+ }
  if(!restore&&['compare','archive','report','dossier'].includes(id)&&from&&from!=='progress'&&from!==id){
   trail.push({id:from,y:scrollY})
  }

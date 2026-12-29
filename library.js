@@ -62,7 +62,7 @@ function openVersion(k,i){
  const v=versions(k).find(v=>v.i===i)
  if(v===historyRows[0])return go('report')
  $('archive').innerHTML=`<div class="row spread"><h1>${v.title}</h1><button class="tonal" onclick="compareView(${k},${i})">مقایسه نسخه‌ها</button></div>
- <p class="intro">${versionLabel(v)} · ${v.date}</p>
+ <p class="intro">${versionLabel(v)} · ${v.date}</p><button class="text" onclick="discuss('${historyRows.indexOf(v)}')">گفتگو درباره گزارش</button>
  <section class="grades"><div><small>امتیاز کلی</small><div class="grade">${scoreText(v.score)}</div></div>
  <div class="criteria">${scores.map(([name],j)=>`<div><div class="row spread">${name}<b>${num(v.points[j])}</b></div><meter max="10" value="${v.points[j]}"></meter></div>`).join('')}</div></section>
  <h2 class="space">خلاصه تحلیل</h2><p class="archiveText">${v.note}</p>

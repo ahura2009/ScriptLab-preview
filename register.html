@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="vazirmatn.css"><style>@font-face{font-family:Dana;font-weight:400;font-style:normal;font-display:swap;src:url("./Dana-Regular.woff2") format("woff2")}@font-face{font-family:Dana;font-weight:700;font-style:normal;font-display:swap;src:url("./Dana-Bold.woff2") format("woff2")}</style><style>.authPage{--line:#25364e;--bg:#060b14;--dim:#a7bad1;--blue:#52bfff;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#0a2445,transparent 58%),var(--bg);color:#eff7ff;font:16px/1.85 Dana,Vazirmatn,Tahoma;padding:36px}
+.authBox,.account dialog{background:#0b1525;color:inherit;width:min(410px,100%);border:1px solid var(--line);border-radius:22px;padding:32px;animation:arrive .32s ease-out}
+.authBox.wide{width:min(720px,100%)}
+.account{padding:0;border:0;margin:0;min-width:0}
+.account h1,.account h2{font-size:26px;margin-bottom:24px}
+.account p{color:var(--dim);font-size:15px;margin:6px 0 20px}
+.account label{display:block;border:0;padding:0;background:none;color:inherit;font-size:15px;outline:none}
+.account input,.account textarea{display:block;width:100%;margin-top:7px;line-height:1.75;color:#f5fbff;font:inherit;background:var(--bg);border:1px solid #334864;border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.account input:focus,.account textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #149eff20}
+.account button,.account a{color:var(--blue);justify-content:center;text-decoration:none;padding:9px 5px}
+.account button:hover,.account a:hover{color:white}
+.account button:disabled{opacity:.6;cursor:default}
+.account button[type=submit]{width:100%;margin-block:16px 6px;background:#0664e9;color:white;font-weight:bold;padding:11px;border-radius:10px}
+.account button[type=submit]:hover{background:#1374fc}
+.authLinks,.account>div{display:flex;justify-content:space-between;font-size:15px;gap:12px;flex-wrap:wrap}
+.account [role=status]{color:#ffcca7;margin:10px 0 0}
+.account .otp{font:22px monospace;letter-spacing:10px;text-align:center}
+.secret{position:relative}
+.secret button{position:absolute;right:4px;top:3px;padding:10px}
+.secret input{padding-right:46px}
+.account dialog::backdrop{background:#010610cc}
+@keyframes arrive{from{transform:translateY(12px);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.authBox,.account dialog{animation:none}}
+.account [role=status]:empty{display:none}
+.authLinks{margin-top:10px}
+.authLinks a{margin-inline-start:auto}
+.account .secret i{margin:0;color:var(--blue)}
+.authPage{background:radial-gradient(ellipse at 50% 25%,#09213e,transparent 58%),#040811}
+.authBox{background:#091322;border-color:#1a3050}
+.account input{border-radius:12px}
+.account button[type=submit]{margin-top:8px}
+.authBox{overflow:clip;transition:border-color .22s}
+.authBox:focus-within{border-color:#28496d}
+.account{--shift:-15px;animation:authStep .3s cubic-bezier(.2,.8,.2,1)}
+.account[data-reverse=true]{--shift:15px}
+.account [role=status]:not(:empty){animation:authMessage .22s ease-out}
+.account button,.account a{transition:background-color .18s,color .18s,opacity .18s}
+.account button[type=submit]{position:relative;overflow:hidden;gap:8px}
+.account button[type=submit]:active{background:#0051c7}
+.account button[type=submit] i{color:inherit;margin:0}
+.account button[type=submit]:disabled{opacity:1}
+.account [type=submit] .ri-loader-4-line{animation:authSpin .85s linear infinite}
+.authBox[data-success=true] button[type=submit]{background:#08775e}
+.authBox[data-success=true] .ri-check-line{animation:authMessage .19s ease-out}
+.authLinks a{position:relative}
+.authLinks a:after{content:'';position:absolute;inset:auto 5px 5px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .22s}
+.authLinks a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+@keyframes authStep{from{opacity:0;transform:translateX(var(--shift))}}
+@keyframes authMessage{from{opacity:0;transform:translateY(6px)}}
+@keyframes authSpin{to{transform:rotate(360deg)}}
+.authPage.quiet *,.authPage.quiet *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.authPage *,.authPage *:after{animation:none!important;transition:none!important}}
+
+</style><title>ورود | اسکریپت‌لب</title>
+<link rel="stylesheet" href="remixicon.css">
+<style>
+*{box-sizing:border-box}
+body,h1,p,fieldset{margin:0;padding:0;border:0}
+body{background:#040811}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{display:flex;align-items:center;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #52bfff;outline-offset:3px}
+.authPage{padding:18px}
+.authBox{padding:30px}
+.authBox h1{font-size:27px;margin:12px 0 20px}
+.demo{display:flex;align-items:center;gap:7px;color:var(--blue);font-size:14px}
+.demo:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.account label{margin-bottom:16px}
+.account input{outline:none}
+.account .authLinks{align-items:center;gap:6px}
+.account .authLinks button,.account .authLinks a{padding:8px 0}
+.account .authLinks button:disabled{opacity:.5}
+.account small{display:block;color:var(--dim);font-size:13px;margin:8px 0}
+.account button[type=submit]{margin-top:10px}
+@media(max-width:420px){.authBox{padding:22px}}
+</style>
+<body>
+<main class="authPage">
+<div class="authBox">
+<div class="demo">نسخه نمایشی</div>
+<form autocomplete="off">
+<fieldset class="account">
+<h1>ثبت‌نام</h1>
+<label>شماره نمونه<input type="tel" dir="ltr" value="0900 000 0001" readonly></label>
+<div id="extra"></div>
+<button type="submit" id="continue">ورود به داشبورد</button>
+<div class="authLinks"><button id="mode" type="button">ورود با کد</button><a id="switch" href="register.html">ساخت حساب</a></div>
+</fieldset>
+</form>
+</div>
+</main>
+<script>
+const register=location.pathname.endsWith('/register.html')
+const form=document.querySelector('form'),panel=form.querySelector('fieldset')
+const heading=panel.querySelector('h1'),extra=document.getElementById('extra')
+const submit=document.getElementById('continue'),mode=document.getElementById('mode'),link=document.getElementById('switch')
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+let otp=false
+function render(){
+ heading.textContent=otp?'تأیید شماره':register?'ثبت‌نام':'ورود'
+ document.title=heading.textContent+' | اسکریپت‌لب'
+ link.href=register?'./':'register.html'
+ link.textContent=register?'ورود':'ساخت حساب'
+ mode.hidden=register&&!otp
+ mode.style.display=mode.hidden?'none':'flex'
+ mode.textContent=otp?'بازگشت':'ورود با کد'
+ extra.innerHTML=otp?'<label>کد نمونه<input class="otp" dir="ltr" readonly value="123456"></label><small>کد از قبل وارد شده و پیامکی ارسال نمی‌شود.</small>':register?'<small>ثبت‌نام آزمایشی است و حساب واقعی ساخته نمی‌شود.</small>':''
+ submit.textContent=otp?'تأیید و ورود':register?'دریافت کد نمونه':'ورود به داشبورد'
+}
+function toggle(){
+ otp=!otp
+ render()
+ if(!quiet.matches)panel.animate([{opacity:0,translate:(otp?'-10px':'10px')+' 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'ease-out'})
+}
+mode.onclick=toggle
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(register&&!otp){toggle();return}
+ if(panel.disabled)return
+ panel.disabled=true
+ document.querySelector('.authBox').dataset.success='true'
+ submit.innerHTML='<i class="ri-check-line"></i> ورود موفق'
+ setTimeout(()=>location.assign('dashboard.html'),quiet.matches?0:300)
+}
+render()
+</script>
+</body></html>

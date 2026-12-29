@@ -8,8 +8,8 @@
  --electric:#005aff;--signal:#007a9e;--grid:#d5e5fb;--action:#0757e5;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;
  --small:6px;--medium:10px;--large:16px;--pill:100px;
- --headline:700 30px/44px Tahoma,Tahoma;--title:700 20px/32px Tahoma,Tahoma;
- --body:400 16px/28px Tahoma,Tahoma;--label:700 14px/24px Tahoma,Tahoma;--caption:400 14px/24px Tahoma,Tahoma
+ --headline:700 30px/44px Vazirmatn,Tahoma;--title:700 20px/32px Vazirmatn,Tahoma;
+ --body:400 16px/28px Vazirmatn,Tahoma;--label:700 14px/24px Vazirmatn,Tahoma;--caption:400 14px/24px Vazirmatn,Tahoma
 }
 :root[data-tone=dark]{
  color-scheme:dark;--surface:#03070e;--container:#0a1220;--low:#060c16;--high:#102442;

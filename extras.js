@@ -80,13 +80,14 @@ function chatView(){
 function reportReply(v,q){
  const w=works[v.k],n=normalize(q)
  if(/نسخه|مقایسه|تغییر/.test(q)){
+ if(w.versions.length===1)return 'فقط یک نسخه از این فیلمنامه داریم. '+v.note
  const other=w.versions[v.i-1]?versions(v.k).find(u=>u.i===v.i-1):versions(v.k).find(u=>u.i===1)
  return [v,other].map(r=>versionLabel(r)+' · امتیاز '+num(r.score)+'، '+num(r.scenes)+' صحنه و '+num(r.talk)+' نوبت گفتار. '+r.note).join('\n\n')
  }
  const actor=w.cast.find(a=>n.includes(normalize(a[0])))
  if(actor||/شخصیت|کاراکتر/.test(q))return 'امتیاز شخصیت‌پردازی این نسخه '+num(v.points[1])+' است. '+(actor?actor[0]+'، '+actor[2]+' و '+actor[1]+' است.':'شخصیت‌های اثر عبارت‌اند از '+w.cast.map(a=>a[0]).join('، '))+'\n'+v.note
- if(/ریتم|دیالوگ|صحنه/.test(q))return 'ریتم '+num(v.points[2])+' از ۱۰ · '+num(v.talk)+' نوبت دیالوگ در '+num(v.scenes)+' صحنه. '+(v===historyRows[0]?'در صحنه‌های پنجم و ششم، تکرار ماجرای حذف نام مهین را کوتاه کن تا تماس تلفنی زودتر برسد.':v.note)
- if(/بازنویسی|بهتر|پیشنهاد|اصلاح/.test(q))return v.note+'\n'+(v.k?'یک بار پایان را بدون جمله آخر لیلا بخوان. آیا برخورد فنجان‌ها به‌تنهایی تغییر او را نشان می‌دهد؟':'یک بار همه توضیح‌های رها درباره سکوت را حذف کن. فقط جمله‌هایی را برگردان که از خود صدا قابل حدس نیستند.')
+ if(/ریتم|دیالوگ|صحنه/.test(q))return 'ریتم '+num(v.points[2])+' از ۱۰ · '+num(v.talk)+' نوبت دیالوگ در '+num(v.scenes)+' صحنه. '+(v.k?v.note:cvExample.structure+' '+cvExample.dialogue)
+ if(/بازنویسی|بهتر|پیشنهاد|اصلاح/.test(q))return v.note+'\n'+(v.k?'یک بار پایان را بدون جمله آخر لیلا بخوان. آیا برخورد فنجان‌ها به‌تنهایی تغییر او را نشان می‌دهد؟':cvExample.rewrite)
  return versionLabel(v)+' · امتیاز '+num(v.score)+' از ۱۰\n'+v.note
 }
 async function localReply(q,messages){

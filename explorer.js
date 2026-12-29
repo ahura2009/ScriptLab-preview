@@ -6,7 +6,7 @@ function choose(labels,key,value){
  <label class="chartField"><span>معیار نمودار</span><div><i class="ri-${icons[value]}-line"></i>
  <select aria-label="معیار نمودار" onchange="${key}=+this.value;draw()">${labels.map((s,i)=>'<option class="metricChoice" value="'+i+'" '+(i===value?'selected':'')+'>'+s+'</option>').join('')}</select></div></label>
  <div class="rangeNav"><label class="chartField"><span>بازه نمایش</span><div><i class="ri-focus-3-line"></i>
- <select aria-label="مقیاس نمودار" onchange="zoom=+this.value;chartOffset=0;draw()">${[0,10,5].map(n=>'<option value="'+n+'" '+(zoom===n?'selected':'')+'>'+(n?num(n)+' صحنه':'همه صحنه‌ها')+'</option>').join('')}</select></div></label>
+ <select aria-label="مقیاس نمودار" onchange="zoom=+this.value;chartOffset=0;draw()">${(film.length<=5?[0,2]:[0,10,5]).map(n=>'<option value="'+n+'" '+(zoom===n?'selected':'')+'>'+(n?num(n)+' صحنه':'همه صحنه‌ها')+'</option>').join('')}</select></div></label>
  <div class="panPair" ${!zoom||zoom>=film.length?'hidden':''}>${arrow(-1,'صحنه‌های قبلی',!chartOffset)}${arrow(1,'صحنه‌های بعدی',chartOffset+zoom>=film.length)}</div></div></div>`
 }
 function curve(values,detail=true,talk=false,presence=false){
@@ -94,8 +94,19 @@ for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>
 function openScene(i){
  const s=film[i],part=sampleText.split('\n# ')[i+1].trim().split('\n').slice(1).join('\n')
  $('sceneTitle').textContent='صحنه '+num(i+1)+' · '+s.title
- $('sceneText').textContent=part.replace(/^@/gm,'')
- $('sceneDialog').showModal()
+ $('sceneText').textContent=part.replace(/^[@>]/gm,'')
+ const dialog=$('sceneDialog')
+ let nav=dialog.querySelector('footer')
+ if(!nav){
+  nav=document.createElement('footer')
+  nav.className='row spread'
+  dialog.append(nav)
+ }
+ nav.innerHTML=['قبلی','بعدی'].map((label,j)=>{
+  const next=i+(j?1:-1)
+  return film[next]?'<button class="text" onclick="openScene('+next+')">صحنه '+label+'</button>':'<span></span>'
+ }).join('')
+ if(!dialog.open)dialog.showModal()
  $('sceneDialog').scrollTop=0
 }
 document.addEventListener('click',e=>{if(e.target.matches('[data-scene]'))openScene(+e.target.dataset.scene)})

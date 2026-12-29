@@ -1,9 +1,7 @@
 // Independent sample snapshots. No file names or editor text are stored here.
 const works=[
- {title:'یک دقیقه سکوت',genre:'درام اجتماعی',cast:people,versions:[
-  [2,[8,7,6,7,8,6],15,71,'سکوت پایانی در گفت‌وگوی رها و کاوه از پیش توضیح داده می‌شود. در نتیجه شنیدن ضربه‌های قاشق اطلاعات تازه‌ای به تماشاگر نمی‌دهد.'],
-  [5,[8,8,7,8,9,8],13,62,'حذف دو صحنه از راهرو، تماس مهین را به کشف کفش‌ها نزدیک‌تر کرده. هنوز چند جمله از رها همان چیزی را تکرار می‌کند که از صدای قدم‌ها شنیده‌ایم.'],
-  [8,scores.map(x=>x[1]),film.length,lines.length,'پایان با صدا کامل می‌شود. سکوت صحنه یازدهم به شنونده فرصت می‌دهد که پاسخ مهین را خودش کشف کند.']
+ {title:sampleText.split('\n')[0],genre:'ترسناک',cast:people,versions:[
+  [8,scores.map(x=>x[1]),film.length,lines.length,'مادر در راهرو با شنیدن «مامان!» پاسخ می‌دهد. بعد از بازگشت از کمد به همان صدا با «هیس» جواب می‌دهد. هویت او در پایان باز می‌ماند.']
  ]},
  {title:'صدای طبقه چهارم',genre:'درام معمایی',cast:[['لیلا','نقش اصلی','تعمیرکار آسانسور','1234'],['نادر','مکمل مرد','سرایدار','24'],['صدای زن','مادر لیلا','گوینده آسانسور','13']],versions:[
   [1,[7,6,7,7,8,7],6,19,'در دو رفت‌وبرگشت میان طبقات، نادر راز صدای ضبط‌شده را زود تعریف می‌کند. فرصت کشف برای لیلا کوتاه است.'],
@@ -22,14 +20,14 @@ function reportRows(rows){
  return rows.map(v=>`<div class="historyRow">
  <button class="openReport ${v===historyRows[0]?'saved':''}" onclick="openVersion(${v.k},${v.i})"><i class="ri-file-chart-line"></i><span>${v.title}<small>${works[v.k].genre}</small></span></button>
  <span>${versionLabel(v)}</span><small>${v.date}</small>${scoreText(v.score)}
- <button class="text" onclick="compareView(${v.k},${v.i})"><i class="ri-arrow-left-right-line"></i>مقایسه</button></div>`).join('')
+ ${versions(v.k).length===1?`<button class="text" onclick="openVersion(${v.k},${v.i})">مشاهده</button>`:`<button class="text" onclick="compareView(${v.k},${v.i})"><i class="ri-arrow-left-right-line"></i>مقایسه</button>`}</div>`).join('')
 }
 function dashboardView(){
  const last=historyRows[0]
  $('dashboard').innerHTML=`<div class="row spread"><h1>داشبورد</h1>${newAnalysis}</div>
  <div class="dashHero"><div><small>آخرین تحلیل · ${last.date}</small><h2>${last.title}</h2>
- <button class="text" onclick="openVersion(0,2)">مشاهده گزارش<i class="ri-arrow-left-line"></i></button></div>
- <div class="trend"><small>امتیاز در بازنویسی‌ها</small>${versions(0).reverse().map(v=>`<button onclick="openVersion(0,${v.i})">${versionLabel(v)}<meter max="10" value="${v.score}"></meter>${num(v.score)}</button>`).join('')}</div></div>
+ <button class="text" onclick="openVersion(0,0)">مشاهده گزارش<i class="ri-arrow-left-line"></i></button></div>
+ <div class="trend"><small>ترسناک · دیوید براگ</small><div class="grade">${scoreText(last.score)}</div></div></div>
  <div class="row spread"><h2>گزارش‌های اخیر</h2><button class="text" onclick="navigate('reports')">همه گزارش‌ها<i class="ri-arrow-left-line"></i></button></div>
  ${reportRows(historyRows.slice(0,3))}
  <h2 class="space">پرونده شخصیت‌ها</h2>${bookButtons()}`

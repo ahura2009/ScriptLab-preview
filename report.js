@@ -1,19 +1,19 @@
 let current=0,person=0,metric=0,trait=0,timer
-const scores=[['داستان',9],['شخصیت‌پردازی',8],['ریتم',7.5],['دیالوگ',8.5],['روایت با تصویر و صدا',9.5],['پایان‌بندی',8.5]]
-const grade=sum(scores.map(a=>a[1]))/scores.length
+const scores=[['داستان',8],['شخصیت‌پردازی',7.5],['ریتم',9],['دیالوگ',8.5],['روایت با تصویر و صدا',9.5],['پایان‌بندی',9]]
+const grade=+(sum(scores.map(a=>a[1]))/scores.length).toFixed(1)
 const link=(i,s)=>`<button class="text" onclick="report(${i})">${s}<i class="ri-arrow-left-line"></i></button>`
 function counts(detail=false){
  const fields=[[film.length,'صحنه'],[people.length,'شخصیت'],[new Set(film.map(s=>s.place)).size,'فضای فیلم‌برداری'],[lines.length,'نوبت دیالوگ']]
- if(detail)fields.push(['حدود '+num(pages),'صفحه A4'],[total,'کل واژه‌ها'],[num(Math.round(spoken/total*100))+'٪','سهم دیالوگ از متن'],[film.filter(s=>!s.dialog.length).length,'صحنه بی‌دیالوگ'])
+ if(detail)fields.push([num(pages),'صفحه'],[total,'کل واژه‌ها'],[num(Math.round(spoken/total*100))+'٪','سهم دیالوگ از متن'],[film.filter(s=>!s.dialog.length).length,'صحنه بی‌دیالوگ'])
  return '<div class="facts">'+fields.map(([n,s])=>'<div><strong>'+num(n)+'</strong><small>'+s+'</small></div>').join('')+'</div>'
 }
 function overview(){
  return `<section class="grades"><div><small>امتیاز کلی</small><div class="grade"><i class="ri-star-fill"></i> ${num(grade)} <small>از ۱۰</small></div></div><div class="criteria">${scores.map(([k,n])=>`<div><div class="row spread">${k}<b>${num(n)}</b></div><meter min="0" max="10" value="${n}"></meter></div>`).join('')}</div></section>
  <section class="review"><h2>خلاصه تحلیل</h2>
- <p>«یک دقیقه سکوت» وقتی بیشترین اثر را دارد که تماشاگر خودش جای یک صدا را خالی حس می‌کند. پنج ضرب به‌جای شش ضرب، خیلی زود یک معمای شنیداری می‌سازد. پایان هم با همان الگو جواب می‌دهد. برای همین روایت با تصویر و صدا بالاترین نمره را گرفته.</p>
- <p>افت اصلی ریتم بین صحنه‌های پنجم و ششم است. بعد از کشف کفش، دو گفت‌وگوی پیاپی دوباره به حذف اسم مهین برمی‌گردند. تماس تلفنی در صحنه هفتم تعلیق را برمی‌گرداند، چون سؤال کوتاه «دختره رسید؟» سرنوشت شخصیت را مهم‌تر از عنوان شغلی او می‌کند.</p>
- <p>رها و کاوه دو نگاه متفاوت به مسئولیت پخش دارند. هزینه تصمیم رها وقتی ملموس می‌شود که نام خودش را هم کنار می‌گذارد. تغییر نظر کاوه کمتر در متن دیده می‌شود و همین، امتیاز شخصیت‌پردازی را پایین آورده. در مقابل، پروین بدون توضیح اضافه و فقط با یک جفت کفش، پایان نمایش را عوض می‌کند.</p>
- <p>در صحنه یازدهم، جذابیت به اوج می‌رسد و تعداد دیالوگ‌ها به صفر می‌رسد. ضربه‌های قاشق برای فهمیدن اینکه مهین تا آخر گوش داده کافی‌اند. سؤال آخر رها بخشی از این کشف را زودتر از مخاطب به زبان می‌آورد.</p></section>
+ <p>در راهرو، ایوی یک بار مادرش را صدا می‌زند و فوراً جواب می‌گیرد. آخر فیلم همان کلمه را سه بار به شکل سؤال می‌شنویم. بار اول می‌خواهد بفهمد مادرش زنده است، بار دوم انگار می‌پرسد این زن واقعاً مادر اوست و بار سوم در تاریکی حتی کسی را نمی‌بینیم که بتواند جواب بدهد.</p>
+ <p>عینک سرنخ ظریفی برای این تغییر است. مادر در راهرو آن‌قدر عجله دارد که به‌سختی عینکش را می‌زند. بعد از بیرون آمدن از کمد با خونسردی عینکش را مرتب می‌کند و از کنار دخترش می‌گذرد. حرکت آشناست، اما نگرانی مادر غایب است. همین تضاد از دیدن خود هیولا ترسناک‌تر است.</p>
+ <p>تقریباً همه گفت‌وگو در صحنه آخر جا گرفته. «فکر نکنم حرف بزنه» لحظه‌ای خنده می‌گیرد و راه را برای «هیس» باز می‌کند. شاید مادر دارد به ایوی هشدار می‌دهد که ساکت بماند. شاید هم چیزی که از کمد بیرون آمده فقط همین‌قدر حرف زدن بلد است.</p>
+ <p>ایده هیولای کمد آشناست و از رابطه این دو جز همین چند لحظه چیز زیادی نمی‌دانیم. برای شخصی‌تر شدن پایان، یک نسخه را با مکثی کوتاه بعد از دومین «مامان؟» امتحان کن. ببین تماشاگر پیش از «هیس» منتظر شنیدن همان «ایوی؟» راهرو می‌ماند یا نه.</p></section>
  ${counts()}
  <div class="split"><section><div class="row spread"><h2>سیر جذابیت داستان</h2>${link(2,'نمودارها')}</div>${curve(series[0][1],false)}</section>
  <section><div class="row spread"><h2>شخصیت‌ها</h2>${link(3,'همه شخصیت‌ها')}</div>${people.slice(0,3).map(([name,role,job],i)=>`<button class="role" onclick="person=${i};report(3)"><b>${name[0]}</b><span>${name}<small>${job}</small></span><small>${role}</small><i class="ri-arrow-left-s-line"></i></button>`).join('')}</section></div>${castPreview()}<section class="cvLinks">${['کیفیت فیلمنامه','بازار و مخاطب','برآورد تولید','فروش و پیگیری'].map((n,i)=>link(i+4,n)).join('')}</section>`
@@ -23,7 +23,7 @@ function share(value,total){
  return '<div class="share"><b>'+num(percent)+'٪</b><i><em style="width:'+percent+'%"></em></i></div>'
 }
 function stats(){
- return counts(true)+`<section class="timeline"><div class="row spread"><h2>خط زمانی صحنه‌ها</h2><small>زمان‌بندی پیشنهادی</small></div>
+ return counts(true)+`<section class="timeline"><div class="row spread"><h2>خط زمانی صحنه‌ها</h2><small>زمان‌بندی تخمینی</small></div>
  <div class="ruler">${Array.from({length:5},(_,i)=>'<small>'+clock(elapsed*i/4)+'</small>').join('')}</div>
  <div class="rail">${film.map((s,i)=>`<button style="flex:${s.len};background:${colors[i]}" aria-label="صحنه ${num(i+1)}، ${s.title}، ${clock(s.start)} تا ${clock(s.start+s.len)}" onclick="pinScene(${i})"><span>صحنه ${num(i+1)} · ${s.title}<br><b dir="ltr">${clock(s.start)} – ${clock(s.start+s.len)}</b></span></button>`).join('')}</div>
  <div class="legend">${film.map((s,i)=>`<button onclick="pinScene(${i})"><i style="background:${colors[i]}"></i>${num(i+1)}. ${s.title}</button>`).join('')}</div></section>
@@ -40,11 +40,11 @@ function pinScene(i){
  })
 }
 const series=[
- ['جذابیت',[7,6,7,8,7,5,9,7,8,9,10,8]],
- ['تعلیق',[6,5,6,8,6,6,9,7,8,9,10,3]],
- ['هیجان',[5,4,5,7,6,4,8,7,7,9,10,5]],
- ['فشار زمان',[3,5,4,4,5,7,8,8,9,10,10,1]],
- ['شدت عاطفی',[4,3,5,4,7,5,8,5,6,8,10,9]],
+ ['جذابیت',[7,6,9]],
+ ['تعلیق',[8,6,10]],
+ ['ترس',[7,4,10]],
+ ['غافلگیری',[6,2,9]],
+ ['اضطراب',[7,8,9]],
  ['دیالوگ',film.map(s=>s.dialog.length)]]
 function castPreview(){
  return `<section class="castPreview"><div class="row spread"><h2>حضور شخصیت‌ها در صحنه‌ها</h2>${link(3,'بررسی شخصیت‌ها')}</div>
@@ -58,9 +58,9 @@ function charts(){
 function selectPerson(i){person=i;draw();document.querySelector('#personToggle').focus({preventScroll:true})}
 function profile(){
  const [name,role,job,ids,...marks]=people[person]
- const names=['دیالوگ','حضور','غم','شادی','تحرک']
+ const names=['دیالوگ','حضور','ترس','شادی','تحرک']
  // شدت حرکت در صحنه‌های حضور، فقط برای این نمونه
- const movement=['425744268644','4654','423343','111','5745','482','4654','56']
+ const movement=['318','98']
  const dialogs=film.map(s=>s.dialog.filter(d=>d.name===name))
  const vals=film.map((s,i)=>{
  const j=ids.indexOf((i+1).toString(16))
@@ -86,7 +86,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.q
 function draw(animate=true){
  const focus=document.activeElement,idx=[...$('evidence').querySelectorAll('button,select')].indexOf(focus)
  $('evidence').innerHTML=current<4?[overview,stats,charts,profile][current]():coverage(current-4)
- if(current>=4)bindCoverage($('evidence'),'demo-silence-v3')
+ if(current>=4)bindCoverage($('evidence'),'demo-evie-v1')
  if(animate)contentMotion(current)
  if(idx>=0)$('evidence').querySelectorAll('button,select')[idx]?.focus({preventScroll:true})
 }

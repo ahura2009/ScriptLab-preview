@@ -1,0 +1,75 @@
+/* Interaction layer for the short-film workspace */
+:root{--ease:cubic-bezier(.22,.75,.22,1);--medium:9px;--large:14px;--pill:10px}
+body,aside,main,header,.pane,textarea,.badge,select,button,small,.hint,.intro,.electric,th,td,#topics,.strip button,.insight{
+ transition:background-color .26s ease,color .2s ease,border-color .2s ease,outline-color .18s ease
+}
+button,select{transition-duration:.17s}
+button:active:not(:disabled){background-color:var(--selected);color:var(--on-selected)}
+aside{border-left:1px solid var(--line)}
+.brand i,.electric,.numbers strong,.grade i{color:var(--primary)}
+.brand i{font-size:27px}
+aside [aria-current=page]{position:relative}
+aside [aria-current=page]::before{content:'';position:absolute;right:0;width:3px;height:22px;border-radius:4px;background:var(--electric);animation:grow .25s var(--ease)}
+.badge{border-radius:7px;display:inline-flex;align-items:center;gap:7px}
+.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--signal)}
+#theme{width:42px;padding:0;border:1px solid var(--line);background:var(--container);color:var(--primary)}
+#theme:hover{border-color:var(--electric)}
+.tabs{position:relative}
+.tabs button,.tabs [aria-pressed=true]{border-bottom-color:transparent}
+.tabs:after{content:'';height:3px;border-radius:3px;position:absolute;left:var(--pos);width:var(--span,0);bottom:0;background:var(--electric);transition:left .31s var(--ease),width .31s var(--ease)}
+#topics{top:0}
+#topics:after{bottom:0}
+#source{min-height:218px}
+#source .pane{min-height:218px}
+#source textarea{display:block}
+.drop{position:relative;background-color:var(--surface);background-image:radial-gradient(var(--grid) .85px,transparent 1px);background-size:16px 16px;border-color:var(--outline);gap:10px}
+.drop:hover,.drop.over{border-color:var(--electric);background-color:var(--selected)}
+.drop i{display:grid;place-items:center;width:54px;height:54px;background:var(--selected);border:1px solid var(--line);border-radius:14px;transition:transform .28s var(--ease)}
+.drop:hover i{transform:translateY(-4px)}
+.solid{background:var(--action);color:white}
+.solid:hover:not(:disabled){background:#0047c8;color:white}
+.solid i,.text i,.role i{transition:transform .24s var(--ease)}
+.solid:hover i,.text:hover i,.role:hover i{transform:translateX(-4px)}
+
+
+
+
+
+
+#progress{text-align:center}
+
+
+#progress h1{font:var(--title)}
+progress{appearance:none;height:5px;border:0;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--high)}
+progress::-webkit-progress-value{background:var(--electric);transition:width .5s var(--ease)}
+#evidence .summary{border-right:3px solid var(--electric)}
+#evidence .summary h2:before{content:'✦';color:var(--signal);margin-left:10px}
+#evidence .plot path[stroke-linejoin]{stroke:var(--electric);stroke-width:3.5}
+.plot circle{fill:var(--signal)}
+#evidence .plot rect:hover{fill:var(--selected);opacity:.2}
+#evidence .role:hover,.switch button:not([aria-pressed=true]):hover{background:var(--high)}
+#evidence .switch [aria-pressed=true],#evidence .strip [aria-pressed=true]{background:var(--action);color:#fff}
+meter::-webkit-meter-optimum-value{background:var(--electric)}
+
+@keyframes grow{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .drop:hover i,.solid:hover i,.text:hover i,.role:hover i{transform:none}
+}
+.entry{position:relative;overflow:clip;transition:border-color .22s}
+.entry[aria-busy=true]{border-color:var(--primary)}
+.entry[aria-busy=true]:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent 15%,var(--electric),var(--signal),transparent 85%);animation:analysisScan 1.65s ease-in-out infinite alternate}
+.entry[data-activity=analysis] #aiRun{opacity:1}
+.entry[data-activity=analysis] #aiRun:before{content:'';width:14px;height:14px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;animation:slRotate .8s linear infinite}
+#aiSources button{transition:color .18s,background-color .18s}
+#aiError:not(:empty){animation:statusIn .24s var(--ease)}
+dialog[open]::backdrop{animation:backdropIn .23s ease-out}
+@keyframes backdropIn{from{opacity:0}}
+@keyframes statusIn{from{opacity:0;translate:0 5px}}
+@keyframes analysisScan{from{transform:translateX(65%)}to{transform:translateX(-65%)}}
+@keyframes slRotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.entry[aria-busy=true]:after,.entry[data-activity=analysis] #aiRun:before,dialog[open]::backdrop,#aiError:not(:empty){animation:none}}
+body.calm dialog[open]::backdrop{animation:none}
+
+

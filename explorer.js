@@ -1,0 +1,96 @@
+let chartOffset=0,zoom=0,plotState
+function choose(labels,key,value){
+ return `<div class="row spread graphTools"><select aria-label="معیار نمودار" onchange="${key}=+this.value;draw()">${labels.map((s,i)=>'<option value="'+i+'" '+(i===value?'selected':'')+'>'+s+'</option>').join('')}</select>
+ <div class="row"><button ${!zoom||!chartOffset?'disabled':''} title="صحنه‌های قبلی" aria-label="صحنه‌های قبلی" onclick="pan(-1)"><i class="ri-arrow-right-s-line"></i></button>
+ <select aria-label="مقیاس نمودار" onchange="zoom=+this.value;chartOffset=0;draw()">${[0,10,5].map(n=>'<option value="'+n+'" '+(zoom===n?'selected':'')+'>'+(n?num(n)+' صحنه':'نمای کامل')+'</option>').join('')}</select>
+ <button ${!zoom||chartOffset+zoom>=film.length?'disabled':''} title="صحنه‌های بعدی" aria-label="صحنه‌های بعدی" onclick="pan(1)"><i class="ri-arrow-left-s-line"></i></button></div></div>`
+}
+function curve(values,detail=true,talk=false,presence=false){
+ const size=detail&&zoom?Math.min(zoom,values.length):values.length
+ const start=detail?Math.min(chartOffset,values.length-size):0
+ plotState={values,size,start,talk,presence,detail}
+ return '<div class="chartBox">'+chartSVG()+'</div>'
+}
+function chartSVG(){
+ const {values,size,start,talk,presence,detail}=plotState
+ const span=726/Math.max(1,size-1),max=presence?1:talk?Math.max(1,...values):10,min=talk||presence?0:1
+ let path='',dots='',previous=null
+ const step=Math.ceil(size/14)
+ values.slice(start,start+size).forEach((value,i)=>{
+ const x=34+i*span,y=230-(value-min)*198/(max-min),index=start+i
+ if(value!=null){
+ path+=previous==null?'M'+x+' '+y:' C'+(x-span/2)+' '+previous+' '+(x-span/2)+' '+y+' '+x+' '+y
+ dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(size>22?2:5)+'"/>'
+ if(detail&&size<=16)dots+='<text x="'+x+'" y="'+(y-14)+'">'+(presence?(value?'حاضر':'غایب'):num(value))+'</text>'
+ }
+ previous=value==null?null:y
+ if(i%step===0&&i<size-step||i===size-1)dots+='<text x="'+x+'" y="263">'+num(index+1)+'</text>'
+ dots+='<rect tabindex="0" role="button" aria-label="صحنه '+num(index+1)+'، '+film[index].title+'" data-scene="'+index+'" x="'+(x-Math.min(32,span/2))+'" width="'+Math.min(64,span)+'" height="245" fill="transparent"/>'
+ })
+ return `<svg class="plot" viewBox="0 0 794 280" dir="ltr" aria-label="نمودار به ترتیب صحنه">
+ ${[32,98,164,230].map(y=>'<path stroke="var(--line)" stroke-dasharray="4 6" d="M34 '+y+'H760"/>').join('')}
+ <path stroke="var(--electric)" stroke-linejoin="round" fill="none" d="${path}"/>${dots}</svg>
+ <div class="sceneTip" hidden></div><small class="axis">شماره صحنه${size<values.length?' · '+num(start+1)+' تا '+num(start+size)+' از '+num(values.length):''}</small>
+ ${size<values.length?'<input class="scrub" aria-label="شروع بازه صحنه‌ها" dir="ltr" type="range" min="0" max="'+(values.length-size)+'" value="'+start+'" oninput="movePlot(+this.value)">':''}`
+}
+function movePlot(n){
+ const box=document.querySelector('.chartBox')
+ if(!box)return
+ const {values,size}=plotState
+ chartOffset=plotState.start=Math.max(0,Math.min(n,values.length-size))
+ const controls=document.querySelectorAll('.graphTools button')
+ if(controls.length){controls[0].disabled=!chartOffset;controls[1].disabled=chartOffset+size>=values.length}
+ const tmp=document.createElement('div')
+ tmp.innerHTML=chartSVG()
+ box.querySelector('.plot').innerHTML=tmp.querySelector('svg').innerHTML
+ box.querySelector('.axis').textContent=tmp.querySelector('.axis').textContent
+ box.querySelector('.sceneTip').hidden=true
+ if(box.querySelector('.scrub'))box.querySelector('.scrub').value=chartOffset
+}
+function pan(d){movePlot(plotState.start+d*plotState.size)}
+let dragPlot
+document.addEventListener('pointerdown',e=>{
+ const svg=e.target.closest('.chartBox svg')
+ if(!svg||plotState.size===plotState.values.length)return
+ dragPlot={svg,x:e.clientX,from:plotState.start,moved:false}
+})
+document.addEventListener('pointermove',e=>{
+ if(dragPlot){
+ const {svg,x,from}=dragPlot
+ if(Math.abs(x-e.clientX)>5){
+ dragPlot.moved=true
+ movePlot(from+Math.round((x-e.clientX)*plotState.size/svg.getBoundingClientRect().width))
+ }
+ return
+ }
+ if(e.target.matches('[data-scene]'))sceneHint(e.target)
+})
+document.addEventListener('pointerup',e=>{
+ if(dragPlot?.moved){
+ const suppress=event=>{event.preventDefault();event.stopPropagation()}
+ document.addEventListener('click',suppress,{once:true,capture:true})
+ setTimeout(()=>document.removeEventListener('click',suppress,true),50)
+ }
+ dragPlot=null
+})
+document.addEventListener('pointercancel',()=>dragPlot=null)
+function sceneHint(target){
+ const i=+target.dataset.scene,s=film[i],v=plotState.values[i]
+ const box=target.closest('.chartBox'),tip=box.querySelector('.sceneTip')
+ tip.hidden=false
+ tip.style.top=Math.max(0,document.querySelector('#topics').getBoundingClientRect().bottom+6-box.getBoundingClientRect().top)+'px'
+ tip.innerHTML='<b>'+num(i+1)+' · '+s.title+'</b><br>'+s.place+' · '+num(s.dialog.length)+' نوبت گفتار<br><bdi>'+clock(s.start)+' – '+clock(s.start+s.len)+'</bdi> · '+(v==null?'غایب':plotState.presence?(v?'حاضر':'غایب'):num(v))
+ const rect=target.getBoundingClientRect()
+ tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,rect.left+rect.width/2-box.getBoundingClientRect().left-tip.offsetWidth/2))+'px'
+}
+document.addEventListener('focusin',e=>{if(e.target.matches('[data-scene]'))sceneHint(e.target)})
+for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{if(e.target.matches('[data-scene]'))e.target.closest('.chartBox').querySelector('.sceneTip').hidden=true})
+function openScene(i){
+ const s=film[i],part=sampleText.split('\n# ')[i+1].trim().split('\n').slice(1).join('\n')
+ $('sceneTitle').textContent='صحنه '+num(i+1)+' · '+s.title
+ $('sceneText').textContent=part.replace(/^@/gm,'')
+ $('sceneDialog').showModal()
+ $('sceneDialog').scrollTop=0
+}
+document.addEventListener('click',e=>{if(e.target.matches('[data-scene]'))openScene(+e.target.dataset.scene)})
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-scene]')&&['Enter',' '].includes(e.key)){e.preventDefault();openScene(+e.target.dataset.scene)}})

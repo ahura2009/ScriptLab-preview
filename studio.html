@@ -1,0 +1,595 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>ScriptLab — استودیو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d16;color:#f1f5fc;font:15px Tahoma,Vazirmatn,Tahoma;--line:#263147;--dim:#a6b3c9;--panel:#0d1320;--blue:#87aeff}button,input,textarea,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:6px;padding:9px 12px}button{cursor:pointer;display:flex;align-items:center;gap:9px;justify-content:center;white-space:nowrap}button:hover,.row:hover{background:#1b263b}svg{width:19px;height:19px;fill:currentColor;flex:none}small,.dim,label{color:var(--dim);font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:18px}h3{font-size:15px}.flex,header,.row,#app,.work{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}.grow,main,article{flex:1;min-width:0}.primary,.brand{background:#2454d6;color:white}.primary:hover{background:#3466e4}.brand{display:grid;place-items:center;width:34px;height:34px;border-radius:6px}.active,.tab{background:#172b51;color:var(--blue)}#app{align-items:stretch;gap:0;min-height:100vh}nav,aside{background:var(--panel);padding:14px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}nav{width:228px}nav button,aside button{justify-content:flex-start;text-align:right}nav label{margin:13px 12px 3px}nav.slim{width:64px;padding:12px 9px}.slim button{justify-content:center}.slim span,.slim label,.slim h2,.slim .brand{display:none}.slim .flex{justify-content:center}header{height:68px;padding:0 30px;border-bottom:1px solid var(--line)}.body{padding:40px 5%}.tools{margin:32px 0 20px}.panel,input,textarea,select,dialog{background:#121a29;border:1px solid var(--line);border-radius:7px}input{width:310px}option{background:#121a29}.row{display:grid;grid-template-columns:2fr 1fr .75fr 1fr 40px;padding:13px 20px;border-bottom:1px solid var(--line);cursor:pointer}.row:last-child{border:0}.list{background:var(--panel);overflow:hidden}.thead{background:#121a29;cursor:default}.cover{width:44px;height:58px;border-radius:4px;position:relative;overflow:hidden}.cover:before{content:'';position:absolute;top:8px;right:6px;width:19px;height:19px;background:#ffe2ae;border-radius:100%}.cover:after{content:'';position:absolute;inset:0;background:#101b2c;clip-path:polygon(0 44%,40% 70%,100% 33%,100% 100%,0 100%)}.badge{font-size:13px;padding:5px 12px;border-radius:5px;justify-self:start;background:#172b51;color:var(--blue)}.b1{color:#ffd497;background:#382b21}.b2{background:#252f42;color:#cad4e4}.b3{color:#76e3bf;background:#11352d}
+.work{align-items:stretch;gap:0;min-height:calc(100vh - 68px)}aside{width:242px;padding:18px 12px}.left{border-left:0;border-right:1px solid var(--line);gap:18px}.scene{padding:13px 9px;white-space:normal}.scene div{flex:1}.scene small,.row small{display:block;margin-top:6px}.toolbar{padding:11px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:4px}.toolbar button{font-size:13px;padding:7px 10px}.paper{margin:32px auto;width:90%;max-width:760px;background:#111927;border:1px solid var(--line);border-radius:6px;padding:34px 7%;min-height:690px}.script{margin-top:30px;font-size:calc(var(--size,17)*1px);line-height:2.1;outline:none;overflow-wrap:anywhere}.script>div{margin-bottom:20px;min-height:32px}.script .slug{background:#1c2a42;border-right:3px solid #679bff;padding:5px 14px;font-weight:bold}.speaker{text-align:center;color:#aac6ff;margin-bottom:0!important}.dialogue{width:65%;margin:auto}.transition{text-align:left}.left textarea{width:100%;height:160px;resize:vertical;line-height:2}.left p,dialog p{line-height:2}.rule{height:1px;background:var(--line);margin:8px 0}dialog{color:inherit;width:420px;padding:26px}dialog::backdrop{background:#0009}dialog input,dialog select{width:100%;margin:8px 0 18px}dialog h2{margin-bottom:20px}dialog button{margin-top:10px}.empty{padding:52px;text-align:center}.focus .paper{max-width:850px}#export{position:fixed;bottom:10px;left:10px}body:not(.plugin) #export{display:none}
+@media(max-width:1150px){aside{width:196px}.body{padding:24px}.row{padding:12px}.paper{padding:24px 5%}header{padding:0 14px}}
+@media print{body,#app,.paper{color:black;background:white;border:0}nav,header,aside,.toolbar,#export,.paper>.flex,dialog{display:none!important}.paper{width:100%;margin:0}.script *{color:black!important;background:white!important}}
+.left{width:304px;gap:12px;position:sticky;top:0;align-self:flex-start;max-height:100vh;min-height:calc(100vh - 68px);overflow:auto}.left section>p,.left textarea,.quick,.answer{margin:12px 0}.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quick button,.left button{font-size:13px}.left form textarea{height:80px}.left form button{width:100%}.answer{padding:10px;font-size:14px}.answer small{color:#87aeff}#reply{max-height:210px;overflow:auto}#scope{display:inline-block}#app nav{align-self:flex-start;position:sticky;top:0;height:100vh;overflow:auto}.paper{padding:25px 5%}
+@media(max-width:1150px){.left{width:248px}.left button{padding:8px}.quick button{padding:6px}.work aside:first-child{width:175px}.work aside:first-child button{padding:6px}}
+@media print{#app nav,.work aside{display:none!important}}
+
+body{font-size:16px}nav{width:240px;gap:6px}nav label{font-size:15px}nav button{font-size:16px}nav .active{box-shadow:inset -3px 0 #79a6ff}
+.body{max-width:1210px;margin:auto;padding:32px 5%}
+.resume{padding:22px 26px;background:#111d31;border:1px solid #263853;border-radius:8px;gap:22px;margin-bottom:32px}
+.resume .cover{width:70px;height:94px}.resume small{color:#97baff;font-size:15px}.resume h2{font-size:24px;margin:3px 0;overflow-wrap:anywhere}.resume span{color:#c1cdde}.resume button{padding:12px 20px;flex-direction:row-reverse}
+.body h1{font-size:23px}.tools{margin:16px 0 20px;width:clamp(530px,58%,720px)}.tools input{flex:1;min-width:0;height:46px}.tools button{height:46px}
+#filterButton{anchor-name:--filters}
+#filtersMenu{position:fixed;position-anchor:--filters;top:anchor(bottom);right:anchor(right);left:auto;bottom:auto;margin:6px 0;padding:16px;width:242px;color:inherit;background:#121a29;box-shadow:0 10px 24px #0005}
+#filtersMenu label{font-size:15px;display:block}#filtersMenu select{display:block;width:100%;margin:6px 0 14px}
+.row{grid-template-columns:2fr 1.15fr 1fr .75fr 40px;padding:8px 20px;min-height:57px}.row h3{font-size:17px;overflow-wrap:anywhere}.row span{color:#c1ccdf;overflow-wrap:anywhere}.row.thead{min-height:44px;font-size:15px}.row.thead span{color:#aab8ce}#results{max-height:300px;overflow:auto}
+
+.writer{height:100vh;display:flex;flex-direction:column;background:#171f2e}
+.writer header,.tabs,.ribbon{display:flex;align-items:center;background:#0d1320;flex:none}
+.writer header{height:58px;padding:0 20px;gap:14px}
+.writer header h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:28vw}
+.writer button{font-size:15px;padding:8px 11px}
+.writer button:hover{background:#243148}
+.writer .primary{background:#2454d6}
+.tabs{gap:15px;padding:0 24px}
+.tabs button{border-radius:0;color:#bdc8da;border-bottom:3px solid transparent;padding:8px 12px}
+.tabs .chosen{color:#fff;border-color:#76a7ff}
+.ribbon{min-height:60px;background:#141e2e;border-block:1px solid var(--line);padding:8px 24px;gap:7px;flex-wrap:wrap}
+.ribbon select{background:#0d1523;font-size:15px;padding:6px 12px;min-width:76px}
+.divider{height:25px;border-right:1px solid #344057;margin:0 7px}
+.desk{display:flex;min-height:0;flex:1}
+.writer aside{overflow:auto;display:flex;padding:18px 14px;gap:14px;width:clamp(210px,19vw,300px)}
+.writer .scene{display:flex;width:100%;align-items:baseline;gap:12px;padding:13px 10px;border-radius:6px;margin-bottom:5px;font-size:16px}
+.scene.active{box-shadow:inset -3px 0 #7caaff}
+.writer .scene small{font-size:14px;line-height:1.6;color:#aab8cf}
+.scene b{font-weight:400;font-size:14px;color:#93a8cb}
+.writer .scene.active b{color:#aac9ff}
+.writer .scene div{overflow-wrap:anywhere}
+.writer aside input{width:100%;font-size:15px}
+.canvas{overflow:auto;flex:1;min-width:0;padding:24px 20px;scrollbar-color:#445069 #171f2e}
+.sheet{width:min(100%,740px);margin:auto;color:#20242c;--gap:22px;--page:1000px;background:repeating-linear-gradient(#fffefa 0 calc(var(--page) - var(--gap)),transparent calc(var(--page) - var(--gap)) var(--page));padding:0 10%;cursor:text}
+.writer .script{font-family:var(--font,Dana),Tahoma;line-height:var(--leading,2);margin:0;overflow-wrap:anywhere;min-height:300px;caret-color:#2454d6}
+.writer .script>div{margin:0;padding:0 0 15px;min-height:1em}
+.writer .script .slug,.writer .script .shot{font-weight:700;background:none;border:0}
+.writer .script .speaker{color:inherit;font-weight:bold;text-align:center;padding:0}
+.writer .script .dialogue{width:68%;margin:auto}
+.writer .script .paren{width:55%;text-align:center;margin:auto;padding:0;font-size:.95em}
+.writer .script .transition{text-align:left}
+.writer .script>div:only-child:has(>br:only-child):before{content:attr(data-hint);color:#727988;font-weight:400;pointer-events:none}
+.writer .chat{width:clamp(272px,24vw,380px);border:0;border-right:1px solid var(--line);overflow:hidden;padding:18px;gap:10px}
+.chat .log{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:0 3px;line-height:2;font-size:15px;overflow-wrap:anywhere}
+.chat .mine{margin:20px auto 14px 0;background:#203355;padding:9px 14px;max-width:90%;width:fit-content;border-radius:12px 12px 12px 2px;white-space:pre-wrap}
+.chat .reply{padding:5px 0 16px;color:#d4deee}
+.chat .reply p{margin-top:7px}
+.chat form{padding:8px}
+.chat textarea{width:100%;resize:none;padding:6px;line-height:1.7;background:none;border:0}
+.chat form button{margin-right:auto}
+.chat .log button{white-space:normal;text-align:right;margin:9px 0;color:#b8d2ff;width:100%}
+.chat .log h2{margin-top:14px}
+.chat small{line-height:1.7}
+.writer [hidden]{display:none}
+@media(max-width:1150px){.writer aside{padding:12px 8px;width:190px}.writer .chat{padding:12px;width:250px}.writer button{padding:7px}.canvas{padding:16px 10px}.writer .sheet{padding:0 7%}}
+@media print{.writer{height:auto;display:block;background:white}.writer>*:not(.printScript){display:none!important}.writer .printScript{display:block!important}.writer .script{font:12pt/1.8 Tahoma,Tahoma;color:black}.printScript .slug,.printScript .speaker{break-after:avoid}.printScript .script>div{break-inside:avoid}}
+.tabs button.panelOn{background:#1b2b45;border:0;border-radius:6px;color:#c1d8ff;padding:5px 12px}
+.tabs button:not(.chosen):has(svg){border-bottom:0}
+.sheet{display:flow-root}.writer .script{display:flow-root}
+#sortButton{anchor-name:--order}
+#sortMenu{position:fixed;position-anchor:--order;top:anchor(bottom);right:anchor(right);left:auto;bottom:auto;margin:6px 0;padding:16px;width:230px;color:inherit}
+#sortMenu select{display:block;width:100%;margin-top:8px}
+.tools .active{border-color:#679bff;color:#87aeff}
+dialog:has(.project){width:580px;max-height:90vh}
+.project label,.project summary{font-size:15px;color:#dce4f4;display:block}
+.project .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.project input,.project textarea{display:block;width:100%;font-size:16px;margin:6px 0 16px;background:#0d1320;resize:vertical}
+.project .upload{position:relative;display:flex;align-items:center;gap:12px;padding:17px;border-radius:6px;border:1px dashed #55749e;background:#142039;color:#b8d2ff;margin-bottom:14px}
+.upload small{margin-right:12px}.upload:focus-within{outline:2px solid #87aeff}
+.project input[type=file]{opacity:0;position:absolute;inset:0;height:100%;margin:0;cursor:pointer}
+#fileStatus{display:flex;align-items:center;justify-content:space-between;font-size:14px;overflow-wrap:anywhere}
+#fileStatus:not(:empty){margin-bottom:14px}#fileStatus button{margin:0;color:#ffadad}
+.project summary{cursor:pointer;display:list-item;padding-bottom:12px;color:#94baff}
+.project details{border-bottom:1px solid #263147;margin-bottom:12px}
+.writer .ribbon{gap:0;padding:7px 12px;min-height:84px;align-items:stretch}
+.writer .toolGroup{display:flex;flex-direction:column;justify-content:space-between;padding:0 12px;border-left:1px solid #303d51;gap:4px}
+.toolGroup>div,.stack>div,.findbar,.replaceBox{display:flex;align-items:center;gap:3px}
+.toolGroup>div{flex:1;justify-content:center}
+.toolGroup small{text-align:center;font-size:12px}
+.ribbon .toolGroup button{padding:5px 7px;font-size:14px}
+.ribbon .toolGroup select{font-size:14px;padding:4px 7px;min-width:60px}
+.ribbon .stack{display:flex;flex-direction:column;gap:2px}
+.ribbon .stack>div button{height:26px;min-width:30px}
+.ribbon .stack select:first-child{flex:1}
+.findbar{background:#101a29;padding:8px 18px;gap:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.findbar input{width:205px;font-size:15px}
+::highlight(found){background:#ffc95b;color:#111}
+.writer .sheet.night{--paper:#202d40;color:#ecf0f8}
+.writer .sheet{background:repeating-linear-gradient(var(--paper,#fffefa) 0 calc(var(--page) - var(--gap)),transparent calc(var(--page) - var(--gap)) var(--page))}
+.writer .sheet.flow{background:var(--paper,#fffefa);padding-bottom:50px}
+.sheet .script>div:not(.speaker,.paren){padding-bottom:var(--space,15px)}
+.writer .sheet [contenteditable=false]{cursor:text}
+.writer .sheet [style*="background-color"]{color:#141b28}
+.directory button{width:100%;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere}
+.titlePage{background:#fffefa;text-align:center;padding:50px 20px;margin-bottom:16px;color:#182237}
+@media(max-width:1150px){.writer .toolGroup{padding:0 6px}.ribbon .toolGroup button{padding:4px 5px}}
+@media print{.titlePage{break-after:page;padding-top:35vh}.printScript [data-break]{break-before:page}.writer .printScript .script{min-height:0}}
+</style><div id="app"></div><dialog id="modal"></dialog><button id="export" class="primary" onclick="sendDesign()">افزودن نما به فیگما</button>
+<script>
+const icons={"profile":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21.0082 3C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082ZM20 5H4V19H20V5ZM18 15V17H6V15H18ZM12 7V13H6V7H12ZM18 11V13H14V11H18ZM10 9H8V11H10V9ZM18 7V9H14V7H18Z\"/></svg>","more":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.5 10.5C3.675 10.5 3 11.175 3 12C3 12.825 3.675 13.5 4.5 13.5C5.325 13.5 6 12.825 6 12C6 11.175 5.325 10.5 4.5 10.5ZM19.5 10.5C18.675 10.5 18 11.175 18 12C18 12.825 18.675 13.5 19.5 13.5C20.325 13.5 21 12.825 21 12C21 11.175 20.325 10.5 19.5 10.5ZM12 10.5C11.175 10.5 10.5 11.175 10.5 12C10.5 12.825 11.175 13.5 12 13.5C12.825 13.5 13.5 12.825 13.5 12C13.5 11.175 12.825 10.5 12 10.5Z\"/></svg>","settings-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z\"/></svg>","file-pdf-2":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 4H15V8H19V20H5V4ZM3.9985 2C3.44749 2 3 2.44405 3 2.9918V21.0082C3 21.5447 3.44476 22 3.9934 22H20.0066C20.5551 22 21 21.5489 21 20.9925L20.9997 7L16 2H3.9985ZM10.4999 7.5C10.4999 9.07749 10.0442 10.9373 9.27493 12.6534C8.50287 14.3757 7.46143 15.8502 6.37524 16.7191L7.55464 18.3321C10.4821 16.3804 13.7233 15.0421 16.8585 15.49L17.3162 13.5513C14.6435 12.6604 12.4999 9.98994 12.4999 7.5H10.4999ZM11.0999 13.4716C11.3673 12.8752 11.6042 12.2563 11.8037 11.6285C12.2753 12.3531 12.8553 13.0182 13.5101 13.5953C12.5283 13.7711 11.5665 14.0596 10.6352 14.4276C10.7999 14.1143 10.9551 13.7948 11.0999 13.4716Z\"/></svg>","layout-right":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM15 5H4V19H15V5ZM20 5H17V19H20V5Z\"/></svg>","compass-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM16.5 7.5L14 14L7.5 16.5L10 10L16.5 7.5ZM12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z\"/></svg>","close":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z\"/></svg>","account-circle":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12.1597 16C10.1243 16 8.29182 16.8687 7.01276 18.2556C8.38039 19.3474 10.114 20 12 20C13.9695 20 15.7727 19.2883 17.1666 18.1081C15.8956 16.8074 14.1219 16 12.1597 16ZM12 4C7.58172 4 4 7.58172 4 12C4 13.8106 4.6015 15.4807 5.61557 16.8214C7.25639 15.0841 9.58144 14 12.1597 14C14.6441 14 16.8933 15.0066 18.5218 16.6342C19.4526 15.3267 20 13.7273 20 12C20 7.58172 16.4183 4 12 4ZM12 5C14.2091 5 16 6.79086 16 9C16 11.2091 14.2091 13 12 13C9.79086 13 8 11.2091 8 9C8 6.79086 9.79086 5 12 5ZM12 7C10.8954 7 10 7.89543 10 9C10 10.1046 10.8954 11 12 11C13.1046 11 14 10.1046 14 9C14 7.89543 13.1046 7 12 7Z\"/></svg>","clapperboard":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5.99807 7L8.30747 3H11.9981L9.68867 7H5.99807ZM11.9981 7L14.3075 3H17.9981L15.6887 7H11.9981ZM17.9981 7L20.3075 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934C2 3.44476 2.45531 3 2.9918 3H5.99807L4 6.46076V19H20V7H17.9981Z\"/></svg>","bar-chart-2":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2 13H8V21H2V13ZM16 8H22V21H16V8ZM9 3H15V21H9V3ZM4 15V19H6V15H4ZM11 5V19H13V5H11ZM18 10V19H20V10H18Z\"/></svg>","bank-card":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z\"/></svg>","global":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z\"/></svg>","user-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 22H18V20C18 18.3431 16.6569 17 15 17H9C7.34315 17 6 18.3431 6 20V22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13ZM12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z\"/></svg>","delete-bin":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 11H11V17H9V11ZM13 11H15V17H13V11ZM9 4V6H15V4H9Z\"/></svg>","question":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM13 13.3551V14H11V12.5C11 11.9477 11.4477 11.5 12 11.5C12.8284 11.5 13.5 10.8284 13.5 10C13.5 9.17157 12.8284 8.5 12 8.5C11.2723 8.5 10.6656 9.01823 10.5288 9.70577L8.56731 9.31346C8.88637 7.70919 10.302 6.5 12 6.5C13.933 6.5 15.5 8.067 15.5 10C15.5 11.5855 14.4457 12.9248 13 13.3551Z\"/></svg>","sparkling":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14 4.4375C15.3462 4.4375 16.4375 3.34619 16.4375 2H17.5625C17.5625 3.34619 18.6538 4.4375 20 4.4375V5.5625C18.6538 5.5625 17.5625 6.65381 17.5625 8H16.4375C16.4375 6.65381 15.3462 5.5625 14 5.5625V4.4375ZM1 11C4.31371 11 7 8.31371 7 5H9C9 8.31371 11.6863 11 15 11V13C11.6863 13 9 15.6863 9 19H7C7 15.6863 4.31371 13 1 13V11ZM4.87601 12C6.18717 12.7276 7.27243 13.8128 8 15.124 8.72757 13.8128 9.81283 12.7276 11.124 12 9.81283 11.2724 8.72757 10.1872 8 8.87601 7.27243 10.1872 6.18717 11.2724 4.87601 12ZM17.25 14C17.25 15.7949 15.7949 17.25 14 17.25V18.75C15.7949 18.75 17.25 20.2051 17.25 22H18.75C18.75 20.2051 20.2051 18.75 22 18.75V17.25C20.2051 17.25 18.75 15.7949 18.75 14H17.25Z\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6.41421 15.89L16.5563 5.74785L15.1421 4.33363L5 14.4758V15.89H6.41421ZM7.24264 17.89H3V13.6473L14.435 2.21231C14.8256 1.82179 15.4587 1.82179 15.8492 2.21231L18.6777 5.04074C19.0682 5.43126 19.0682 6.06443 18.6777 6.45495L7.24264 17.89ZM3 19.89H21V21.89H3V19.89Z\"/></svg>","add":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z\"/></svg>","arrow-left":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z\"/></svg>","lock-2":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8V7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7V8H20C20.5523 8 21 8.44772 21 9V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V9C3 8.44772 3.44772 8 4 8H6ZM19 10H5V20H19V10ZM11 15.7324C10.4022 15.3866 10 14.7403 10 14C10 12.8954 10.8954 12 12 12C13.1046 12 14 12.8954 14 14C14 14.7403 13.5978 15.3866 13 15.7324V18H11V15.7324ZM8 8H16V7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7V8Z\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 3V5H4V9H2V3H8ZM2 21V15H4V19H8V21H2ZM22 21H16V19H20V15H22V21ZM22 9H20V5H16V3H22V9Z\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9 7.53861L15 21.5386L18.6594 13H23V11H17.3406L15 16.4614L9 2.46143L5.3406 11H1V13H6.6594L9 7.53861Z\"/></svg>","fullscreen-exit":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18 7H22V9H16V3H18V7ZM8 9H2V7H6V3H8V9ZM18 17V21H16V15H22V17H18ZM8 15V21H6V17H2V15H8Z\"/></svg>","folder-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5ZM4 7V19H20V7H4Z\"/></svg>","home-4":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 21H5C4.44772 21 4 20.5523 4 20V11L1 11L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11L20 11V20C20 20.5523 19.5523 21 19 21ZM13 19H18V9.15745L12 3.7029L6 9.15745V19H11V13H13V19Z\"/></svg>","arrow-right":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z\"/></svg>"},ic=k=>icons[k]||'',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fa=n=>n.toLocaleString('fa-IR')
+const B=(s,k,a,c='')=>`<button title="${s}" class="${c}" onclick="${a}">${ic(k)}<span>${s}</span></button>`, I=(s,k,a)=>`<button aria-label="${s}" title="${s}" onclick="${a}">${ic(k)}</button>`
+const genres=['درام اجتماعی','معمایی','درام خانوادگی','علمی تخیلی','ماجراجویی','جنایی']
+let projects=['آخرین پرده','کوچه‌ی بی‌نام','نیمه‌ی شهریور'].map((name,i)=>({name,genre:genres[i],color:['#ad6043','#326376','#9b8657','#51518a','#407565','#8d4554'][i],scenes:i?[scene('صحنه اول')]:['ایستگاه قطار','داخل واگن','خانه‌ی مادر','سکوی خالی'].map(scene),cast:i?[]:['رعنا','امیر']}))
+function scene(title){return {title,note:'',html:'<div class="slug">داخلی ـ '+esc(title)+' ـ روز</div><div class="action"><br></div>'}}
+projects[0].scenes[0].html='<div class="slug">خارجی ـ ایستگاه قطار ـ غروب</div><div>سکو خلوت است. باد، گوشه‌ی بلیت را بین انگشت‌های رعنا می‌لرزاند. صدای قطار از دور می‌آید.</div><div>امیر با دو استکان چای از راه می‌رسد. رعنا نامه را پشت کیفش پنهان می‌کند.</div><div class="speaker">امیر</div><div class="dialogue">اگه قرار بود بری، چرا گفتی دو تا چای بگیرم؟</div><div>رعنا به ساعت بالای سکو نگاه می‌کند. عقربه‌ی دقیقه‌شمار تکان نمی‌خورد.</div><div class="speaker">رعنا</div><div class="dialogue">هنوز وقت داریم.</div>'
+projects[0].scenes[0].note='رعنا تا رسیدن قطار نامه را باز نکند.'
+let p=null,index=0,slim=false,focusMode=false,cast=false,filter='',sort='',q='',lastBlock
+let view='پروژه‌ها',recent
+const navItems=[['داشبورد','home-4'],'استودیو',['پروژه جدید','add'],['پروژه‌ها','folder-3'],['شخصیت‌ها','user-3']]
+function resume(){
+ const a=projects.includes(recent)?recent:projects[0]
+ if(!a)return ''
+ const i=a.last||0
+ return `<section class="resume flex" style="cursor:pointer" onclick="if(!event.target.closest('button'))enter(${projects.indexOf(a)})"><div class="cover" style="background:${a.color}"></div><div class="grow"><small>ادامه نگارش</small><h2>${esc(a.name)}</h2><span>صحنه ${fa(i+1)} · ${esc(a.scenes[i].title)}</span></div>${B('ادامه نوشتن','arrow-left','enter('+projects.indexOf(a)+')','primary')}</section>`
+}
+function list(){
+ const head='<header>استودیو　 ‹　 '+view+'<small>نمونه تعاملی · ذخیره موقت</small></header>'
+ if(view==='شخصیت‌ها')return head
+ if(view==='داشبورد')return head+'<section class="body">'+resume()+B('مشاهده پروژه‌ها','folder-3',"go('پروژه‌ها')")+'</section>'
+ return head+`<section class="body">
+ ${resume()}
+ <div class="flex between"><h1>پروژه‌ها</h1></div>
+ <div class="flex tools"><input type="search" aria-label="جستجو در پروژه‌ها" placeholder="جستجو در پروژه‌ها" value="${esc(q)}" oninput="q=this.value;rows()">
+ ${listControls()}</div>
+ <div class="list panel"><div class="row thead dim"><span>نام فیلمنامه</span><span>ژانر</span><span>نویسنده</span><span>صحنه‌ها</span></div><div id="results"></div></div></section>`
+}
+
+function nav(){return `<nav class="${slim?'slim':''}"><div class="flex between" style="height:46px"><div class="brand">${ic('clapperboard')}</div><h2>استودیو · نمونه</h2>${I('تغییر عرض منو','layout-right','slim=!slim;render()')}</div>${navItems.map(t=>t===null?'<div class="grow"></div><div class="rule"></div>':typeof t=='string'?'<label>'+t+'</label>':B(t[0],t[1],`go('${t[0]}')`,t[0]==view?'active':'')).join('')}</nav>`}
+function show(title,body){modal.innerHTML='<div class="flex between"><h2>'+title+'</h2>'+I('بستن','close','modal.close()')+'</div>'+body;if(!modal.open)modal.showModal()}
+function go(s){if(s==='داشبورد'||s==='شخصیت‌ها')return location.assign(s==='داشبورد'?'./':'./#cast');
+if(s==='پروژه جدید')return projectForm()
+if(['داشبورد','شخصیت‌ها','پروژه‌ها'].includes(s)){view=s;p=null;focusMode=slim=false;render();return}
+if(s=='تنظیمات')return show(s,'<label>اندازه قلم نگارش</label><input type="range" min="14" max="24" value="'+(document.body.style.getPropertyValue('--size')||17)+'" oninput="document.body.style.setProperty(\'--size\',this.value)">')
+show(s,s=='راهنما'?'<p>برای نگارش روی متن کلیک کن. از بالای صفحه نوع بند را تغییر بده. تغییرات فقط تا بستن یا بازخوانی صفحه حفظ می‌شوند.</p>':'<p>نمونه نمایشی · '+s+'<br>این بخش در مرحله طراحی است.</p>')}
+function render(){
+ CSS.highlights.delete("found")
+ if(p){recent=p;p.last=index}
+ app.innerHTML=(p?'':nav())+'<main>'+(p?editor():list())+'</main>'
+ if(!p){if(view==='پروژه‌ها')rows();return}
+ lastBlock=document.querySelector('.sheet .script>div')
+ if(lastBlock)lastBlock.dataset.hint='داخلی یا خارجی ـ مکان ـ زمان'
+ ribbon(tab);chat();paginate();document.querySelector('.scene.active')?.scrollIntoView({block:'nearest'})
+}
+
+function rows(){
+ document.getElementById('filterButton').classList.toggle('active',!!filter)
+ document.getElementById('sortButton').classList.toggle('active',!!sort)
+ let arr=projects.filter(a=>[a.name,a.author,a.genre,a.logline].some(t=>t?.includes(q.trim()))&&(!filter||projectGenres(a).includes(filter)))
+ if(sort)arr.sort((a,b)=>sort==1?a.name.localeCompare(b.name,'fa'):sort==2?b.scenes.length-a.scenes.length:(a.author||'ییی').localeCompare(b.author||'ییی','fa'))
+results.innerHTML=arr.map(a=>{let i=projects.indexOf(a);return `<div class="row" tabindex="0" onclick="enter(${i})" onkeydown="if(event.target===this&&event.key==='Enter')enter(${i})"><h3>${esc(a.name)}</h3><span>${esc(a.genre)||'—'}</span><span>${esc(a.author||'—')}</span><span>${fa(a.scenes.length)}</span>${I('گزینه‌ها','more',`event.stopPropagation();options(${i})`)}</div>`}).join('')||'<div class="empty">پروژه‌ای پیدا نشد</div>'}
+
+function enter(i){folded=false;tab=projects[i].reading?4:0;view='پروژه‌ها';focusMode=false;p=projects[i];slim=true;index=p.last||0;cast=false;render()}
+function options(i){show('گزینه‌های پروژه',B('ویرایش مشخصات','edit','projectForm('+i+')')+B('حذف پروژه','delete-bin',`show('پروژه حذف شود؟',B('تأیید حذف','delete-bin','projects.splice(${i},1);modal.close();render()','primary'))`))}
+function projectForm(i){
+ const a=projects[i],v=k=>esc(a?.[k]||'')
+ show(a?'مشخصات پروژه':'پروژه جدید',`<form class="project" onsubmit="event.preventDefault();saveProject(this,${i})">
+ ${a?'':`<label class="upload">${ic('file-text')}<span>وارد کردن فیلمنامه <small>Word (.docx) یا TXT</small></span><input type="file" accept=".docx,.txt" onchange="loadFile(this)"></label>
+ <div role="status" id="fileStatus"></div>`}
+ <label>نام فیلمنامه<input autofocus required maxlength="90" name="titleText" placeholder="عنوان اثر" value="${v('name')}"></label>
+ <div class="pair"><label>ژانر<input name="genre" maxlength="70" placeholder="درام، معمایی" value="${v('genre')}"></label>
+ <label>نام نویسنده<input name="author" maxlength="80" placeholder="نام یا نام هنری" value="${v('author')}"></label></div>
+ <label>داستان در یک جمله<textarea rows="2" name="logline" maxlength="320" placeholder="چه کسی، چه هدفی دارد و چه چیزی مانع اوست؟">${v('logline')}</textarea></label>
+ <details><summary>جزئیات داستان</summary>
+ <div class="pair"><label>زمان وقوع<input name="era" maxlength="60" placeholder="دهه شصت" value="${v('era')}"></label>
+ <label>مکان اصلی<input name="locationText" maxlength="80" placeholder="رشت" value="${v('locationText')}"></label></div>
+ <label>خلاصه داستان<textarea rows="4" name="synopsis" maxlength="5000">${v('synopsis')}</textarea></label></details>
+ <div class="flex between"><small>فقط نام فیلمنامه ضروری است.</small><button class="primary" type="submit">${a?'ذخیره':'ساخت و شروع نگارش'}</button></div></form>`)
+}
+function saveProject(f,i){
+ if(!f.titleText.value.trim())return
+ let a=projects[i]||f.imported||{scenes:[{title:'صحنه اول',html:'<div class="slug"><br></div>'}],cast:[],color:'#406698'}
+ a.name=f.titleText.value.trim()
+ for(const key of ['genre','author','logline','era','locationText','synopsis'])a[key]=f.elements.namedItem(key).value.trim()
+ modal.close();filter=''
+ if(i!==undefined)projects.splice(i,1)
+ projects.unshift(a)
+ if(i===undefined){sort=q='';enter(0)}else render()
+}
+function projectGenres(a){return a.genre.split(/[,،]/).map(g=>g.trim()).filter(Boolean)}
+function listControls(){
+ const genres=[...new Set(projects.flatMap(projectGenres))]
+ if(!genres.includes(filter))filter=''
+ return `<button class="panel" id="filterButton" title="فیلتر بر اساس ژانر" aria-label="فیلتر بر اساس ژانر" popovertarget="filtersMenu"><svg viewBox="0 0 24 24"><path d="M3 4H21V6L14 14V20L10 22V14L3 6Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <div popover id="filtersMenu" class="panel"><label>ژانر<select onchange="filter=this.value;rows();this.closest('[popover]').hidePopover()"><option value="">همه ژانرها</option>${genres.map(g=>'<option '+(g===filter?'selected':'')+'>'+esc(g)+'</option>').join('')}</select></label></div>
+ <button class="panel" id="sortButton" title="مرتب‌سازی" aria-label="مرتب‌سازی" popovertarget="sortMenu"><svg viewBox="0 0 24 24"><path d="M2 5h12M2 10h9M2 15h6M18 4v16m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <div popover id="sortMenu" class="panel"><label>مرتب‌سازی<select onchange="sort=this.value;rows();this.closest('[popover]').hidePopover()">${['آخرین ویرایش','نام پروژه','تعداد صحنه‌ها','نام نویسنده'].map((s,i)=>'<option value="'+(i||'')+'" '+(sort==i?'selected':'')+'>'+s+'</option>').join('')}</select></label></div>`
+}
+function editItem(i){let arr=cast?p.cast:p.scenes;show((i===undefined?'افزودن ':'ویرایش ')+(cast?'شخصیت':'صحنه'),`<form onsubmit="event.preventDefault();saveItem(this.elements[0].value,${i})"><input required autofocus maxlength="36" placeholder="نام" value="${i===undefined?'':esc(cast?arr[i]:arr[i].title)}"><button class="primary">ثبت</button></form>`)}
+function saveItem(s,i){if(!s.trim())return;if(cast)p.cast[i===undefined?p.cast.length:i]=s;else if(i===undefined)index=p.scenes.push(scene(s))-1;else p.scenes[i].title=s;modal.close();touch();render()}
+function touch(){p.edited=true;projects.splice(projects.indexOf(p),1);projects.unshift(p)}
+Object.assign(icons,{"file-text":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z\"/></svg>","book-open":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z\"/></svg>","arrow-go-back":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5.82843 6.99955L8.36396 9.53509L6.94975 10.9493L2 5.99955L6.94975 1.0498L8.36396 2.46402L5.82843 4.99955H13C17.4183 4.99955 21 8.58127 21 12.9996C21 17.4178 17.4183 20.9996 13 20.9996H4V18.9996H13C16.3137 18.9996 19 16.3133 19 12.9996C19 9.68584 16.3137 6.99955 13 6.99955H5.82843Z\"/></svg>","arrow-down":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z\"/></svg>","arrow-up-s":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z\"/></svg>","subtract":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 11V13H19V11H5Z\"/></svg>","focus-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13 1L13.001 4.06201C16.6192 4.51365 19.4869 7.38163 19.9381 11L23 11V13L19.938 13.001C19.4864 16.6189 16.6189 19.4864 13.001 19.938L13 23H11L11 19.9381C7.38163 19.4869 4.51365 16.6192 4.06201 13.001L1 13V11L4.06189 11C4.51312 7.38129 7.38129 4.51312 11 4.06189L11 1H13ZM12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6ZM12 10C13.1046 10 14 10.8954 14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10Z\"/></svg>","layout-left":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM7 5H4V19H7V5ZM20 5H9V19H20V5Z\"/></svg>","arrow-down-s":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"/></svg>","search":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z\"/></svg>","arrow-up":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z\"/></svg>","question":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM13 13.3551V14H11V12.5C11 11.9477 11.4477 11.5 12 11.5C12.8284 11.5 13.5 10.8284 13.5 10C13.5 9.17157 12.8284 8.5 12 8.5C11.2723 8.5 10.6656 9.01823 10.5288 9.70577L8.56731 9.31346C8.88637 7.70919 10.302 6.5 12 6.5C13.933 6.5 15.5 8.067 15.5 10C15.5 11.5855 14.4457 12.9248 13 13.3551Z\"/></svg>","arrow-go-forward":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.1716 6.99955H11C7.68629 6.99955 5 9.68584 5 12.9996C5 16.3133 7.68629 18.9996 11 18.9996H20V20.9996H11C6.58172 20.9996 3 17.4178 3 12.9996C3 8.58127 6.58172 4.99955 11 4.99955H18.1716L15.636 2.46402L17.0503 1.0498L22 5.99955L17.0503 10.9493L15.636 9.53509L18.1716 6.99955Z\"/></svg>","send-plane-2":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3.5 1.34558C3.58425 1.34558 3.66714 1.36687 3.74096 1.40747L22.2034 11.5618C22.4454 11.6949 22.5337 11.9989 22.4006 12.2409C22.3549 12.324 22.2865 12.3924 22.2034 12.4381L3.74096 22.5924C3.499 22.7255 3.19497 22.6372 3.06189 22.3953C3.02129 22.3214 3 22.2386 3 22.1543V1.84558C3 1.56944 3.22386 1.34558 3.5 1.34558ZM5 4.38249V10.9999H10V12.9999H5V19.6174L18.8499 11.9999L5 4.38249Z\"/></svg>","history":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12H4C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C9.25022 4 6.82447 5.38734 5.38451 7.50024L8 7.5V9.5H2V3.5H4L3.99989 5.99918C5.82434 3.57075 8.72873 2 12 2ZM13 7L12.9998 11.585L16.2426 14.8284L14.8284 16.2426L10.9998 12.413L11 7H13Z\"/></svg>","chat-3":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7.29117 20.8242L2 22L3.17581 16.7088C2.42544 15.3056 2 13.7025 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C10.2975 22 8.6944 21.5746 7.29117 20.8242ZM7.58075 18.711L8.23428 19.0605C9.38248 19.6745 10.6655 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 13.3345 4.32549 14.6175 4.93949 15.7657L5.28896 16.4192L4.63416 19.3658L7.58075 18.711Z\"/></svg>"})
+let tab=0,outline=true,chatOpen=true
+const kinds={slug:'عنوان صحنه',action:'شرح کنش',speaker:'نام شخصیت',dialogue:'دیالوگ',paren:'توضیح در پرانتز',transition:'انتقال',shot:'نما'}
+const nextKind={slug:'action',speaker:'dialogue',paren:'dialogue',transition:'slug'}
+function editor(){
+ const a=p.scenes[index]
+ return `<div class="writer"><header>
+ <div class="flex">${B('پروژه‌ها','arrow-right',"go('پروژه‌ها')")}<span class="dim">/</span><h2>${esc(p.name)}</h2>${I('مشخصات پروژه','file-text','projectForm(projects.indexOf(p))')}</div>
+ <div class="flex">${I('راهنمای نگارش','question','guide()')}${I(focusMode?'خروج از تمرکز':'تمرکز',focusMode?'fullscreen-exit':'fullscreen','focusMode=!focusMode;render()')}${B('خروجی PDF','file-pdf-2','printAll()','primary')}</div></header>
+ ${focusMode?'':'<div class="tabs"></div><div class="ribbon"></div>'}
+ <div class="findbar" hidden><input id="needle" placeholder="جستجو در این صحنه" oninput="searchPos=0;findHits()" onkeydown="if(event.key==='Enter')findHits(event.shiftKey?-1:1)"><small id="matchCount"></small>${I('نتیجه قبلی','arrow-up','findHits(-1)')}${I('نتیجه بعدی','arrow-down','findHits(1)')}<div class="replaceBox"><input id="replacement" placeholder="متن جایگزین">${B('جایگزینی','','replaceHits(false)')}${B('جایگزینی همه','','replaceHits(true)')}</div>${I('بستن جستجو','close','closeFind()')}</div>
+ <div class="desk">
+ ${!focusMode&&!p.reading&&outline?`<aside><div class="flex between"><h2>صحنه‌ها</h2>${I('صحنه جدید','add','editItem()')}</div>
+ <input type="search" placeholder="جستجوی صحنه" oninput="document.querySelectorAll('.scene').forEach(n=>n.hidden=!n.textContent.includes(this.value.trim()))">
+ <div>${p.scenes.map((v,i)=>{
+ let temp=document.createElement('div');temp.innerHTML=v.html
+ const parts=(temp.firstElementChild?.textContent||'').split(/\s+[ـ–—-]\s+/)
+ return `<button class="scene ${index===i?'active':''}" onclick="index=${i};render()"><b>${fa(i+1).padStart(2,'۰')}</b><div>${v.mark?ic('bookmark-fill'):''}${esc(v.title)}<small>${parts.length>=3?esc(parts[0]+' · '+parts.at(-1)):''}</small></div></button>`}).join('')}</div>
+ <div class="flex between">${I('ویرایش نام صحنه','edit','editItem(index)')}${index?I('انتقال به قبل','arrow-up','moveScene(-1)'):''}${index<p.scenes.length-1?I('انتقال به بعد','arrow-down','moveScene(1)'):''}</div></aside>`:''}
+ <section class="canvas"><div class="sheet"><div class="script" contenteditable="${!p.reading}" spellcheck="false" ondrop="event.preventDefault()" onpaste="event.preventDefault();document.execCommand('insertText',false,event.clipboardData.getData('text/plain'))" onkeydown="lineKey(event)" oninput="update(this)" onkeyup="remember()" onclick="remember()">${a.html}</div></div></section>
+ ${!focusMode&&!p.reading&&chatOpen?'<aside class="chat"></aside>':''}</div></div>`
+}
+function guide(){show('از کجا شروع کنم؟','<p>اول مکان و زمان را بنویس. مثلاً «داخلی ـ آشپزخانه ـ شب». با Enter به شرح اتفاق‌ها برو.</p><p>برای شروع گفت‌وگو در خط کنش Tab بزن، اسم را بنویس و Enter بزن. جای دیالوگ خودکار تنظیم می‌شود.</p><p>نوع هر بند از منوی نگارش قابل تغییر است. برای خروج از متن با صفحه‌کلید Escape بزن.</p><p>با بازخوانی صفحه، نوشته‌ها و گفتگوها پاک می‌شوند.</p>')}
+Object.assign(icons,{"bookmark-fill":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 2H19C19.5523 2 20 2.44772 20 3V22.1433C20 22.4194 19.7761 22.6434 19.5 22.6434C19.4061 22.6434 19.314 22.6168 19.2344 22.5669L12 18.0313L4.76559 22.5669C4.53163 22.7136 4.22306 22.6429 4.07637 22.4089C4.02647 22.3293 4 22.2373 4 22.1433V3C4 2.44772 4.44772 2 5 2Z\"/></svg>","align-center":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM5 19H19V21H5V19ZM3 14H21V16H3V14ZM5 9H19V11H5V9Z\"/></svg>","arrow-down-s-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z\"/></svg>","strikethrough":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.1538 14C17.3846 14.5161 17.5 15.0893 17.5 15.7196C17.5 17.0625 16.9762 18.1116 15.9286 18.867C14.8809 19.6223 13.4335 20 11.5862 20C9.94674 20 8.32335 19.6185 6.71592 18.8555V16.6009C8.23538 17.4783 9.7908 17.917 11.3822 17.917C13.9333 17.917 15.2128 17.1846 15.2208 15.7196C15.2208 15.0939 15.0049 14.5598 14.5731 14.1173C14.5339 14.0772 14.4939 14.0381 14.4531 14H3V12H21V14H17.1538ZM13.076 11H7.62908C7.4566 10.8433 7.29616 10.6692 7.14776 10.4778C6.71592 9.92084 6.5 9.24559 6.5 8.45207C6.5 7.21602 6.96583 6.165 7.89749 5.299C8.82916 4.43299 10.2706 4 12.2219 4C13.6934 4 15.1009 4.32808 16.4444 4.98426V7.13591C15.2448 6.44921 13.9293 6.10587 12.4978 6.10587C10.0187 6.10587 8.77917 6.88793 8.77917 8.45207C8.77917 8.87172 8.99709 9.23796 9.43293 9.55079C9.86878 9.86362 10.4066 10.1135 11.0463 10.3004C11.6665 10.4816 12.3431 10.7148 13.076 11H13.076Z\"/></svg>","moon-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z\"/></svg>","align-right":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM7 19H21V21H7V19ZM3 14H21V16H3V14ZM7 9H21V11H7V9Z\"/></svg>","page-separator":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17 21V17H7V21H5V16C5 15.4477 5.44772 15 6 15H18C18.5523 15 19 15.4477 19 16V21H17ZM7 3V7H17V3H19V8C19 8.55228 18.5523 9 18 9H6C5.44772 9 5 8.55228 5 8V3H7ZM2 9L6 12L2 15V9ZM22 9V15L18 12L22 9Z\"/></svg>","indent-decrease":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM3 19H21V21H3V19ZM11 14H21V16H11V14ZM11 9H21V11H11V9ZM3 12.5L7 9V16L3 12.5Z\"/></svg>","zoom-out-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748ZM7 10H15V12H7V10Z\"/></svg>","align-left":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM3 19H17V21H3V19ZM3 14H21V16H3V14ZM3 9H17V11H3V9Z\"/></svg>","arrow-up-s-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z\"/></svg>","bookmark-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 2H19C19.5523 2 20 2.44772 20 3V22.1433C20 22.4194 19.7761 22.6434 19.5 22.6434C19.4061 22.6434 19.314 22.6168 19.2344 22.5669L12 18.0313L4.76559 22.5669C4.53163 22.7136 4.22306 22.6429 4.07637 22.4089C4.02647 22.3293 4 22.2373 4 22.1433V3C4 2.44772 4.44772 2 5 2ZM18 4H6V19.4324L12 15.6707L18 19.4324V4Z\"/></svg>","zoom-in-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748ZM10 10V7H12V10H15V12H12V15H10V12H7V10H10Z\"/></svg>","align-justify":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM3 19H21V21H3V19ZM3 14H21V16H3V14ZM3 9H21V11H3V9Z\"/></svg>","mark-pen-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M15.2427 4.5115L8.50547 11.2487L7.79836 13.37L6.7574 14.411L9.58583 17.2394L10.6268 16.1985L12.7481 15.4914L19.4853 8.75414L15.2427 4.5115ZM21.6066 8.04704C21.9972 8.43756 21.9972 9.07073 21.6066 9.46125L13.8285 17.2394L11.7071 17.9465L10.2929 19.3607C9.90241 19.7513 9.26925 19.7513 8.87872 19.3607L4.63608 15.1181C4.24556 14.7276 4.24556 14.0944 4.63608 13.7039L6.0503 12.2897L6.7574 10.1684L14.5356 2.39018C14.9261 1.99966 15.5593 1.99966 15.9498 2.39018L21.6066 8.04704ZM15.2427 7.33993L16.6569 8.75414L11.7071 13.7039L10.2929 12.2897L15.2427 7.33993ZM4.28253 16.8859L7.11096 19.7143L5.69674 21.1285L1.4541 19.7143L4.28253 16.8859Z\"/></svg>","indent-increase":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 4H21V6H3V4ZM3 19H21V21H3V19ZM11 14H21V16H11V14ZM11 9H21V11H11V9ZM7 12.5L3 16V9L7 12.5Z\"/></svg>","sun-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z\"/></svg>","file-list-3-line":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 22H5C3.34315 22 2 20.6569 2 19V3C2 2.44772 2.44772 2 3 2H17C17.5523 2 18 2.44772 18 3V15H22V19C22 20.6569 20.6569 22 19 22ZM18 17V19C18 19.5523 18.4477 20 19 20C19.5523 20 20 19.5523 20 19V17H18ZM16 20V4H4V19C4 19.5523 4.44772 20 5 20H16ZM6 7H14V9H6V7ZM6 11H14V13H6V11ZM6 15H11V17H6V15Z\"/></svg>","format-clear":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12.6512 14.0654L11.6047 20H9.57389L10.9247 12.339L3.51465 4.92892L4.92886 3.51471L20.4852 19.0711L19.071 20.4853L12.6512 14.0654ZM11.7727 7.53009L12.0425 5.99999H10.2426L8.24257 3.99999H19.9999V5.99999H14.0733L13.4991 9.25652L11.7727 7.53009Z\"/></svg>"})
+let folded=false
+const group=(label,items)=>'<section class="toolGroup"><div>'+items+'</div><small>'+label+'</small></section>'
+function wordTools(kind,pick){
+ const a=p.scenes[index],toggle=(name,icon,flag)=>B(name,icon,"changeView('"+flag+"')",p[flag]?'active':'')
+ const find=B('جستجو','search','openFind()')+B('جایگزینی','','openFind(true)')
+ const mark=B(a.mark?'برداشتن نشانک':'نشانک',a.mark?'bookmark-fill':'bookmark-line','toggleMark()')
+ const contents=B('فهرست صحنه‌ها','file-list-3-line','directory()')
+ const select=(title,values,key,def)=>'<select aria-label="'+title+'" onchange="p.'+key+'=this.value;paginate()">'+values.map(([k,v])=>'<option value="'+k+'" '+((p[key]??def)==k?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+ return [
+ group('ویرایش',I('واگرد','arrow-go-back',"command('undo')")+I('انجام دوباره','arrow-go-forward',"command('redo')"))+
+ group('قالب فیلمنامه',kind)+
+ group('قلم','<div class="stack"><div>'+pick('قلم',['Dana','Tahoma','Arial'],'font','Dana')+pick('اندازه قلم',[14,16,17,18,20,22,24],'size','17')+'</div><div>'+
+ [['پررنگ','bold','<b>B</b>'],['مورب','italic','<i>I</i>'],['زیرخط','underline','<u>U</u>']].map(([s,k,v])=>'<button title="'+s+'" onclick="command(\''+k+'\')">'+v+'</button>').join('')+
+ I('خط‌خورده','strikethrough',"command('strikeThrough')")+I('برجسته‌سازی','mark-pen-line',"command('hiliteColor','#ffe598')")+I('پاک کردن قالب متن','format-clear',"command('removeFormat')")+'</div></div>')+
+ group('بند',[['راست','right'],['وسط','center'],['چپ','left'],['دو طرف','justify']].map(([s,v])=>I('تراز '+s,'align-'+v,"blockStyle('"+v+"')")).join('')+I('افزایش تورفتگی','indent-increase','blockStyle(1)')+I('کاهش تورفتگی','indent-decrease','blockStyle(-1)'))+
+ group('یافتن متن','<div class="stack">'+find+'</div>'),
+ group('صفحات',B('صفحه عنوان','book-open','coverForm()')+B('شکست صفحه','page-separator','pageBreak()'))+
+ group('فیلمنامه',B('صحنه جدید','add','editItem()')+['speaker','paren','transition','shot'].map(k=>B(kinds[k],'',"insertLine('"+k+"')")).join(''))+group('دسترسی سریع',mark),
+ group('اندازه کاغذ',select('اندازه کاغذ',[['A4','A4'],['Letter','Letter']],'paperSize','A4'))+
+ group('حاشیه کاغذ',['کم','معمولی','زیاد'].map((v,i)=>B(v,'','marginSize('+[6,10,14][i]+')',(p.margin||10)===[6,10,14][i]?'active':'')).join(''))+
+ group('فاصله خطوط',pick('فاصله خطوط',[1.5,1.8,2,2.2],'leading','2'))+
+ group('فاصله بعد از بند',select('فاصله بعد از بند',[0,8,15,22,30].map(n=>[n,fa(n)+' پیکسل']),'spacing',15))+
+ group('صفحه‌بندی',B('شکست صفحه','page-separator','pageBreak()')),
+ group('پیمایش',contents+B('نشانک‌ها','bookmark-line','directory(true)'))+group('صحنه جاری',mark)+group('ویرایش',find),
+ group('حالت نمایش',toggle('مطالعه','book-open','reading')+toggle(p.flow?'صفحه‌بندی':'پیش‌نویس','file-text','flow')+B('تمرکز','fullscreen','focusMode=true;render()'))+
+ group('کاغذ',toggle(p.dark?'روشن':'تاریک',p.dark?'sun-line':'moon-line','dark'))+
+ group('بزرگ‌نمایی',I('کوچک‌تر','zoom-out-line','zoomBy(-10)')+B(fa(p.zoom||100)+'٪','','zoomBy(0)')+I('بزرگ‌تر','zoom-in-line','zoomBy(10)')+B('عرض صفحه','','zoomBy(null)'))+
+ group('راهنما',B('راهنمای نگارش','question','guide()'))]
+}
+function toggleMark(){const a=p.scenes[index];a.mark=!a.mark;const c=document.querySelector('.canvas'),y=c.scrollTop;render();document.querySelector('.canvas').scrollTop=y}
+function directory(only=false){
+ const rows=p.scenes.map((a,i)=>only&&!a.mark?'':B(fa(i+1)+' · '+esc(a.title),a.mark?'bookmark-fill':'file-text','modal.close();index='+i+';render()',i===index?'active':'')).join('')
+ show(only?'نشانک‌ها':'فهرست صحنه‌ها','<div class="directory">'+(rows||'هنوز صحنه‌ای را نشان نکرده‌ای.')+'</div>')
+}
+function changeView(key){p[key]=!p[key];if(key==='reading')render();else{paginate();ribbon(tab)}}
+function zoomBy(v){p.fit=v===null;p.zoom=v?Math.min(160,Math.max(60,(p.zoom||100)+v)):100;paginate();ribbon(tab)}
+function coverForm(){
+ show('صفحه عنوان',`<form onsubmit="event.preventDefault();p.cover=this.include.checked;p.credit=this.credit.value.trim();modal.close()">
+ <div class="titlePage"><h2>${esc(p.name)}</h2><p>${esc(p.author||'')}</p></div>
+ <label>توضیح نسخه<input name="credit" maxlength="80" placeholder="مثلاً نسخه دوم، بهار ۱۴۰۵" value="${esc(p.credit||'')}"></label>
+ <label class="flex"><input type="checkbox" style="width:auto;margin:0" name="include" ${p.cover?'checked':''}>افزودن به ابتدای خروجی PDF</label>
+ <button class="primary">ثبت</button></form>`)
+}
+function pageBreak(){
+ if(!lastBlock||p.reading)return
+ if(!lastBlock.previousElementSibling){show('شکست صفحه','ابتدا روی بندی بعد از اولین بند کلیک کن.');return}
+ lastBlock.toggleAttribute('data-break');p.flow=false;update(lastBlock.parentElement);lastBlock.scrollIntoView({block:'center'})
+}
+function blockStyle(v){
+ if(!lastBlock||p.reading)return
+ const el=lastBlock.parentElement,sel=getSelection()
+ const blocks=!sel.isCollapsed&&el.contains(sel.anchorNode)?[...el.children].filter(b=>sel.containsNode(b,true)):[lastBlock]
+ for(const b of blocks){
+ if(typeof v==='number')b.style.paddingInlineStart=Math.max(0,Math.min(30,(parseInt(b.style.paddingInlineStart)||0)+v*5))+'%'
+ else b.style.textAlign=v
+ }
+ update(el)
+}
+let searchPos=0
+function openFind(replace=false){
+ if(!p||focusMode)return
+ const panel=document.querySelector('.findbar')
+ panel.hidden=false
+ panel.querySelector('.replaceBox').hidden=!replace||!!p.reading
+ panel.querySelector('input').focus()
+ searchPos=0;findHits()
+}
+function closeFind(){CSS.highlights.delete('found');document.querySelector('.findbar').hidden=true}
+function matches(el,s){
+ const hits=[]
+ if(!s)return hits
+ for(const block of el.children){
+ const walk=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),nodes=[]
+ let n,text=''
+ while((n=walk.nextNode())){nodes.push([text.length,n]);text+=n.data}
+ for(let i=text.indexOf(s);i>=0;i=text.indexOf(s,i+s.length)){
+ const [a,start]=nodes.findLast(([k])=>k<=i)
+ const [b,end]=nodes.findLast(([k])=>k<i+s.length)
+ const r=new Range();r.setStart(start,i-a);r.setEnd(end,i+s.length-b);hits.push(r)
+ }
+ }
+ return hits
+}
+function findHits(delta=0){
+ const s=document.querySelector('#needle').value
+ const hits=matches(document.querySelector('.sheet .script'),s)
+ searchPos=hits.length?(searchPos+delta+hits.length)%hits.length:0
+ document.querySelector('#matchCount').textContent=!s?'صحنه جاری':hits.length?fa(searchPos+1)+' از '+fa(hits.length):'پیدا نشد'
+ CSS.highlights.delete('found')
+ if(hits.length){
+ const range=hits[searchPos]
+ CSS.highlights.set('found',new Highlight(range))
+ range.startContainer.parentElement.scrollIntoView({block:'center'})
+ }
+ return hits
+}
+function replaceHits(all){
+ const hits=findHits()
+ if(p.reading||!hits.length)return
+ const value=document.querySelector('#replacement').value
+ if(all&&hits.length>1&&!confirm('همه '+fa(hits.length)+' مورد در همین صحنه جایگزین شوند؟'))return
+ const el=document.querySelector('.sheet .script')
+ for(const r of all?hits.reverse():[hits[searchPos]]){
+ r.deleteContents();r.insertNode(document.createTextNode(value))
+ }
+ update(el);searchPos=0;findHits()
+}
+document.addEventListener('keydown',e=>{
+ if(!p||modal.open||focusMode)return
+ if((e.ctrlKey||e.metaKey)&&['KeyF','KeyH'].includes(e.code)){e.preventDefault();openFind(e.code==='KeyH')}
+ if(e.key==='Escape')closeFind()
+})
+
+function ribbon(t){
+ tab=t
+ if(focusMode)return
+ document.querySelector('.tabs').innerHTML=['نگارش','درج','صفحه‌آرایی','ارجاع‌ها','نمایش'].map((n,i)=>B(n,'','folded=false;ribbon('+i+')',t===i?'chosen':'')).join('')+'<div class="grow"></div>'+B('صحنه‌ها','layout-right','outline=!outline;render()',outline?'panelOn':'')+B('دستیار','chat-3','chatOpen=!chatOpen;render()',chatOpen?'panelOn':'')
+ document.querySelector('.tabs').innerHTML+=I(folded?'باز کردن ابزارها':'جمع کردن ابزارها',folded?'arrow-down-s-line':'arrow-up-s-line','folded=!folded;ribbon(tab)')
+ const pick=(title,vals,key,def)=>'<select aria-label="'+title+'" onchange="document.body.style.setProperty(\'--'+key+'\',this.value);paginate()">'+vals.map(x=>'<option '+(String(x)===(document.body.style.getPropertyValue('--'+key)||def)?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+ const kind='<select id="kind" aria-label="نوع بند" onchange="format(this.value)">'+Object.entries(kinds).map(([v,s])=>'<option value="'+v+'">'+s+'</option>').join('')+'</select>'
+ const r=document.querySelector('.ribbon');r.innerHTML=wordTools(kind,pick)[t];r.hidden=folded
+ if(p.reading&&t!==4)r.querySelectorAll('button,select').forEach(n=>n.disabled=!['جستجو','فهرست صحنه‌ها','نشانک‌ها','نشانک','برداشتن نشانک'].includes(n.title))
+ r.onmousedown=e=>{if(e.target.closest('button'))e.preventDefault()}
+ syncKind()
+}
+function marginSize(v){p.margin=v;paginate();ribbon(tab)}
+function printAll(){
+ let el=document.createElement('div');el.className='printScript';el.hidden=true
+ el.innerHTML='<style>@page{size:'+(p.paperSize||'A4')+';margin:20mm}</style>'+(p.cover?'<section class="titlePage"><h1>'+esc(p.name)+'</h1><p>'+esc(p.author||'')+'</p><p>'+esc(p.credit||'')+'</p></section>':'')+p.scenes.map(a=>'<div class="script">'+a.html+'</div>').join('')
+ document.querySelector('.writer').append(el);try{window.print()}finally{el.remove()}
+}
+function paginate(){
+ const sheet=document.querySelector('.sheet');if(!sheet)return
+ sheet.classList.toggle('night',!!p.dark)
+ sheet.classList.toggle('flow',!!p.flow)
+ sheet.style.width=p.fit?'100%':'min(100%,740px)'
+ sheet.style.zoom=(p.zoom||100)/100
+ sheet.style.setProperty('--space',(p.spacing??15)+'px')
+ sheet.style.paddingInline=Math.round(sheet.offsetWidth*(p.margin||10)/100)+'px'
+ const page=Math.round(sheet.offsetWidth*(p.paperSize==='Letter'?1.294:1.414)),gap=22,pad=Math.round(page*.065)
+ sheet.style.setProperty('--page',page+gap+'px')
+ const script=sheet.firstElementChild
+ script.style.paddingTop=pad+'px'
+ let y=pad,pages=1
+ for(const block of script.children){
+ block.style.marginTop=''
+ const h=block.offsetHeight
+ if(!p.flow&&(y+h>page-pad||block.hasAttribute("data-break"))&&y>pad){block.style.marginTop=(page+gap-y+pad)+'px';pages++;y=pad}
+ y+=h
+ }
+ sheet.style.minHeight=p.flow?"100%":(pages*(page+gap)-gap)+'px'
+}
+window.addEventListener('resize',paginate)
+document.fonts.ready.then(paginate);document.fonts.addEventListener("loadingdone",paginate)
+function syncKind(){const k=document.getElementById('kind');if(k)k.value=lastBlock?.className||'action'}
+function remember(){
+ const el=document.querySelector('.sheet .script')
+ let n=getSelection().anchorNode
+ if(!el||!el.contains(n))return
+ while(n&&n.parentNode!==el)n=n.parentNode
+ if(n?.nodeType===1){lastBlock=n;syncKind()}
+}
+function command(key,value){if(p.reading)return;const el=document.querySelector('.sheet .script');el.focus();document.execCommand(key,false,value);remember();paginate()}
+function caret(n,start=false){
+ const r=document.createRange();r.selectNodeContents(n);r.collapse(start)
+ const s=getSelection();s.removeAllRanges();s.addRange(r);lastBlock=n;syncKind()
+}
+function format(k){if(!lastBlock)return;lastBlock.className=k;update(lastBlock.parentElement);caret(lastBlock)}
+function update(el){
+ if(p.reading)return
+ if(!el.firstElementChild){let div=document.createElement('div');div.textContent=el.textContent;if(!div.textContent)div.append(document.createElement('br'));el.replaceChildren(div);caret(div)}
+ remember()
+ const copy=el.cloneNode(true)
+ for(const b of copy.children){b.style.marginTop='';b.removeAttribute('data-hint')}
+ p.scenes[index].html=copy.innerHTML;touch();paginate()
+}
+function insertLine(k,tail){
+ const n=document.createElement('div');n.className=k
+ if(tail?.textContent)n.append(tail);else n.append(document.createElement('br'))
+ lastBlock.after(n);caret(n,true);update(n.parentElement);n.scrollIntoView({block:'nearest'})
+}
+function lineKey(e){
+ if(p.reading)return
+ if(e.isComposing)return
+ remember()
+ if(e.key==='Escape'){e.currentTarget.blur();return}
+ if(!lastBlock)return
+ const k=lastBlock.className||'action'
+ if(e.key==='Tab'){
+ e.preventDefault();const ks=Object.keys(kinds)
+ format(e.shiftKey?ks[(ks.indexOf(k)+ks.length-1)%ks.length]:ks[(ks.indexOf(k)+1)%ks.length]);return
+ }
+ if(e.key!=='Enter'||e.shiftKey)return
+ let r=getSelection().getRangeAt(0)
+ if(!lastBlock.contains(r.endContainer)||!lastBlock.contains(r.startContainer))return
+ e.preventDefault();r.deleteContents();r.setEnd(lastBlock,lastBlock.childNodes.length);const tail=r.extractContents()
+ if(!lastBlock.textContent)lastBlock.innerHTML='<br>'
+ insertLine(nextKind[k]||'action',tail)
+}
+
+const sample=`عنوان: صدای طبقه چهارم
+ژانر: درام معمایی
+
+# اتاقک آسانسور
+داخلی ـ ساختمان آفتاب ـ صبح
+روی دیوار، جای چهار پیچ مانده و مستطیلی روشن‌تر از رنگ راهرو. تابلوی طبقات را برده‌اند.
+لیلا روی زانو نشسته و با نوک پیچ‌گوشتی، دکمه‌های آسانسور را یکی‌یکی بیرون می‌آورد. یک ضبط کوچک کنار جعبه ابزار روشن است.
+@صدای زن
+طبقه سوم. لطفاً از جلوی در کنار بروید.
+لیلا لبخند می‌زند. دکمه چهار را فشار می‌دهد.
+@صدای زن
+لیلا جان، کلید زیرِ...
+صدای تقه. در باز می‌شود. پشت در، دیواری آجری است.
+
+# راه‌پله
+داخلی ـ پاگرد طبقه سوم ـ صبح
+نادر کیسه‌ای از پلاک‌های برنجی را روی پله می‌کشد. لیلا ضبط را جلوی گوش او می‌گیرد.
+@نادر
+مادرت هر دفعه که صداشو ضبط می‌کردیم، یه چیزی یادش می‌افتاد.
+@لیلا
+طبقه چهار رو کی بستن؟
+@نادر
+همون سالی که تو رفتی.
+از پایین صدای بوق کامیون می‌آید. نادر ساعتش را نشان می‌دهد.
+@نادر
+تا ظهر برق داریم. بعدش دیگه با پله بیا پایین.
+
+# موتورخانه
+داخلی ـ پشت‌بام ـ پیش از ظهر
+لیلا با چراغ گوشی ردیف سیم‌ها را دنبال می‌کند. روی جعبه پخش صدا، چهار کلید ریز هست. کنار چهارمی، با لاک قرمز یک نقطه گذاشته‌اند.
+کلید را نگه می‌دارد.
+@صدای زن
+لیلا جان، کلید زیرِ...
+لیلا انگشتش را برنمی‌دارد. صدای کشیده شدن صندلی. سرفه‌ای کوتاه.
+@صدای زن
+...زیر گلدون نیست دیگه. زنگ بزن خودم بیام پایین.
+از توی بلندگو صدای خنده‌ی دختربچه‌ای می‌آید.
+@لیلا
+یه بار دیگه.
+
+# لابی
+داخلی ـ ورودی ساختمان ـ ظهر
+برق قطع می‌شود. نادر با دو فنجان چای پشت در شیشه‌ای مانده. با آرنج به شیشه می‌زند.
+لیلا از کنار گلدان خالی رد می‌شود و در را باز می‌کند. ضبط را روی پیشخوان می‌گذارد.
+@نادر
+پیداش کردی؟
+لیلا دکمه پخش را می‌زند. خنده‌ی دختربچه فضای خالی لابی را پر می‌کند.
+@لیلا
+صدای خودمو یادم رفته بود.
+نادر یک فنجان را به او می‌دهد. لیلا دکمه ضبط را می‌زند. دو فنجان به هم می‌خورند.
+> قطع به سیاهی`
+function readScript(raw,fallback=""){
+ const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+ const item={name:'',genre:'',color:'#37697c',scenes:[],cast:[]}
+ let a,dialogue=false
+ for(const line of lines){
+  if(!a&&line.startsWith('عنوان:')){item.name=line.slice(6).trim();continue}
+  if(!a&&line.startsWith('ژانر:')){item.genre=line.slice(5).trim();continue}
+  if(line.startsWith('# ')){a={title:line.slice(2),html:'',note:''};item.scenes.push(a);dialogue=false;continue}
+  if(!a)throw Error('شروع هر صحنه را با # و یک فاصله مشخص کن.')
+  const speaker=line.startsWith('@'),transition=line.startsWith('> ')
+  const value=speaker?line.slice(1).trim():transition?line.slice(2):line
+  const cls=speaker?'speaker':transition?'transition':dialogue?'dialogue':!a.html?'slug':'action'
+  if(speaker&&!item.cast.includes(value))item.cast.push(value)
+  a.html+='<div class="'+cls+'">'+esc(value)+'</div>';dialogue=speaker
+ }
+ item.name ||= fallback
+ if(!item.name||!a||item.scenes.some(x=>!x.html))throw Error('عنوان یا متن صحنه‌ها کامل نیست.')
+ return item
+}
+projects.unshift(readScript(sample))
+projects[0].logline='لیلا پیش از تخریب ساختمان کودکی‌اش دنبال ادامه پیام ضبط‌شده مادرش می‌گردد.'
+projects[0].locationText='ساختمان آفتاب'
+async function docText(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer)
+ const word=i=>view.getUint16(i,true),long=i=>view.getUint32(i,true)
+ const decoder=new TextDecoder('utf-8',{fatal:true})
+ let end=bytes.length-22
+ while(end>=0&&long(end)!==0x06054b50)end--
+ if(end<0)throw Error()
+ let off=long(end+16)
+ for(let j=0;j<word(end+10);j++){
+  if(long(off)!==0x02014b50)throw Error()
+  const nameLength=word(off+28)
+  if(decoder.decode(bytes.subarray(off+46,off+46+nameLength))==='word/document.xml'){
+   const h=long(off+42),method=word(off+10),len=long(off+20)
+   if(long(h)!==0x04034b50||word(off+8)&1||![0,8].includes(method))throw Error()
+   const start=h+30+word(h+26)+word(h+28)
+   let stream=new Blob([bytes.subarray(start,start+len)]).stream()
+   if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+   const reader=stream.getReader(),chunks=[]
+   let size=0
+   while(true){
+    const {value,done}=await reader.read();if(done)break
+    size+=value.length;if(size>8000000){await reader.cancel();throw Error()}
+    chunks.push(value)
+   }
+   if(size!==long(off+24))throw Error()
+   const xml=decoder.decode(await new Blob(chunks).arrayBuffer())
+   if(/<!DOCTYPE/i.test(xml))throw Error()
+   const doc=new DOMParser().parseFromString(xml,'application/xml')
+   if(doc.querySelector('parsererror'))throw Error()
+   return Array.from(doc.getElementsByTagNameNS('*','p'),n=>Array.from(n.getElementsByTagNameNS('*','*')).map(t=>t.localName==='t'?t.textContent:t.localName==='tab'?' ':t.localName==='br'?'\n':'').join('')).join('\n')
+  }
+  off+=46+nameLength+word(off+30)+word(off+32)
+ }
+ throw Error()
+}
+function fromText(raw,name){
+ if(!raw.trim()||raw.length>500000||raw.includes('\0'))throw Error()
+ if(!/^#\s+/m.test(raw)){
+ let found=false
+ raw=raw.split(/\r?\n/).map(s=>{
+ const t=s.trim()
+ if(!t||(!found&&/^(عنوان|ژانر):/.test(t)))return t
+ if(/^(داخلی|خارجی)(?:\s|[ـ.\-–])/.test(t)){
+ found=true;return '# '+(t.split(/\s*[ـ–—-]+\s*/)[1]||t)+'\n'+t
+ }
+ if(!found){found=true;return '# صحنه اول\n'+t}
+ return t
+ }).join('\n')
+ }
+ const item=readScript(raw,name)
+ if(item.scenes.length>600)throw Error()
+ return item
+}
+async function loadFile(input){
+ const f=input.form,file=input.files[0],status=f.querySelector('#fileStatus'),btn=f.querySelector('[type=submit]')
+ f.imported=null;status.textContent=''
+ if(!file)return
+ if(file.size>5000000||!/[.](docx|txt)$/i.test(file.name)){status.textContent='فایل DOCX یا TXT تا ۵ مگابایت انتخاب کن.';input.value='';return}
+ btn.disabled=input.disabled=true
+ try{
+ const raw=/\.docx$/i.test(file.name)?await docText(file):new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+ const a=fromText(raw,file.name.replace(/\.[^.]+$/,''))
+ f.imported=a
+ if(!f.titleText.value||f.titleText.value===f.prevName)f.titleText.value=f.prevName=a.name.slice(0,90)
+ if(!f.genre.value||f.genre.value===f.prevGenre)f.genre.value=f.prevGenre=a.genre.slice(0,70)
+ status.textContent=file.name+' · '+fa(a.scenes.length)+' صحنه'
+ const remove=document.createElement('button');remove.type='button';remove.textContent='حذف فایل'
+ remove.onclick=()=>{input.value='';f.imported=null;status.textContent=''}
+ status.append(remove)
+ }catch{input.value='';status.textContent='متن خوانده نشد. یک فایل Word بدون رمز یا TXT با کدگذاری UTF-8 انتخاب کن.'}
+ finally{btn.disabled=input.disabled=false}
+}
+function startThread(){
+ p.threads.unshift({messages:[],draft:''});p.thread=0;chat()
+}
+function historyList(){
+ show('گفتگوهای این پروژه',p.threads.map((t,i)=>B(esc(t.messages[0]?.q.slice(0,34)||'گفتگوی تازه'),'chat-3','modal.close();p.thread='+i+';chat()')).join(''))
+}
+function chat(){
+ const panel=document.querySelector('.chat');if(!panel)return
+ if(!p.threads){p.threads=[{messages:[],draft:''}];p.thread=0}
+ const thread=p.threads[p.thread]
+ panel.innerHTML=`<div class="flex between"><h2>دستیار نگارش</h2><div class="flex">${I('تاریخچه','history','historyList()')}${I('گفتگوی تازه','add','startThread()')}</div></div>
+ <small>راهنمای محلی · هوش مصنوعی متصل نیست</small><div class="rule"></div>
+ <div class="log" role="log">${thread.messages.length?thread.messages.map(m=>'<div class="mine">'+esc(m.q)+'</div><div class="reply"><small>'+esc(m.scene)+'</small><p>'+esc(m.a)+'</p></div>').join(''):`<h2>روی کدام بخش کار کنیم؟</h2><p class="dim">یک موضوع انتخاب کن یا درباره قالب نگارش بپرس.</p>${['چطور صحنه را شروع کنم؟','چطور دیالوگ بنویسم؟','ریتم صحنه را چطور بهتر کنم؟'].map(v=>B(v,'arrow-left',"ask('"+v+"')",'panel')).join('')}`}</div>
+ <form class="panel" onsubmit="event.preventDefault();ask(this.elements[0].value)"><textarea rows="2" placeholder="سؤالت را بنویس…" aria-label="پیام" oninput="p.threads[p.thread].draft=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.form.requestSubmit()}">${esc(thread.draft)}</textarea>${I('ارسال','send-plane-2','')}</form>`
+ const log=panel.querySelector('.log');log.scrollTop=log.scrollHeight
+}
+function ask(q){
+ if(!q.trim())return
+ const t=p.threads[p.thread]
+ const a=/دیالوگ|شخصیت/.test(q)?'در خط شرح کنش، Tab بزن تا به نام شخصیت برسی. نام را بنویس و Enter بزن. برای مکث یا لحن، در خط خالی دیالوگ Tab بزن و مثلاً «(با تردید)» بنویس.':/ریتم/.test(q)?'صحنه را بلند بخوان. کنار هر مکث از خودت بپرس چه چیزی عوض شد. اگر دو کنش پشت سر هم یک حس را می‌رسانند، یکی را حذف کن و دوباره بخوان.':/صحنه|شروع/.test(q)?'عنوان صحنه را با داخلی یا خارجی شروع کن، بعد مکان و زمان را بیاور. مثلاً «داخلی ـ کتابخانه ـ شب». Enter بزن و چیزی را بنویس که دوربین می‌بیند.':'راهنمای محلی فقط درباره شروع صحنه، دیالوگ و ریتم راهنمایی دارد. برای تحلیل متن به اتصال هوش مصنوعی نیاز داری.'
+ t.messages.push({q,a,scene:p.scenes[index].title});t.draft='';chat();document.querySelector('.chat textarea').focus()
+}
+function moveScene(d){const arr=p.scenes,n=index+d;if(n<0||n>=arr.length)return;arr.splice(n,0,arr.splice(index,1)[0]);index=n;touch();render()}
+
+render()
+</script></html>

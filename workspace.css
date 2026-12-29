@@ -1,7 +1,7 @@
 :root{--electric:#006dff;--action:#0562ef;--primary:#005bd5}
 :root[data-tone=dark]{--surface:#040811;--container:#0a1322;--low:#080f1c;--selected:#0a315a;--on-selected:#9edbff;--electric:#21adff;--primary:#56c2ff;--signal:#63ecff;--action:#0566ea;--grid:#19334f}
 body{grid-template-columns:240px minmax(0,1fr);transition:grid-template-columns .32s var(--ease),background-color .25s}
-aside{padding:16px 12px;gap:3px;overflow:auto;scrollbar-width:thin}
+aside{padding:16px 12px;gap:3px;overflow:auto}
 aside>*{flex-shrink:0}
 aside button{min-height:38px;padding:6px 12px;gap:12px}
 aside .brand{margin:0 6px 16px;white-space:nowrap;gap:8px;min-height:40px}

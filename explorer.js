@@ -115,20 +115,28 @@ function beatChart(root,points,label,selectPoint,counts=false,initial=0){
  ${points.map((p,i)=>`<button style="left:${x(i)}%;top:${y(i)}%"><b>${num(p.value)}</b></button>`).join('')}
  <small>آغاز</small><small>پایان</small></div><output></output>`
  const buttons=[...root.querySelectorAll('button')]
- let selected=initial
+ let hovered=-1
  function pick(i,scroll){
-  if(scroll)selected=i
+  hovered=i
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
   root.querySelector('output').textContent=points[i].label+' · '+label+' '+num(points[i].value)
   selectPoint?.(i,scroll)
  }
  buttons.forEach((b,i)=>{
   b.setAttribute('aria-label',points[i].label+'، '+num(points[i].value))
-  b.onpointerenter=()=>pick(i,false)
   b.onfocus=b.onclick=()=>pick(i,true)
  })
- root.querySelector('.beatGrid').onpointerleave=()=>pick(selected,false)
+ const grid=root.querySelector('.beatGrid')
+ grid.onpointerleave=()=>{hovered=-1}
+ grid.onpointermove=event=>{
+  if(event.pointerType==='touch')return
+  const rect=grid.getBoundingClientRect()
+  const fraction=((event.clientX-rect.left)/rect.width-.06)/.88
+  const index=Math.round(Math.max(0,Math.min(1,fraction))*(points.length-1))
+  if(hovered!==index)pick(index,true)
+ }
  pick(initial,false)
+ hovered=-1
 }
 function openScene(i){
  const s=film[i],rows=sampleText.split('\n# ')[i+1].trim().split('\n')
@@ -136,7 +144,16 @@ function openScene(i){
  const dialog=$('sceneDialog'),text=$('sceneText'),selector=$('beatMetric')
  const beats=sampleBeats[i]
  const blocks=beats.map(([line],j)=>rows.slice(line,beats[j+1]?.[0]))
- text.innerHTML='<strong>'+escapeText(rows[1])+'</strong>'+blocks.map(block=>'<p>'+escapeText(block.join('\n').replace(/^[@>] ?/gm,''))+'</p>').join('')
+ text.innerHTML='<strong>'+escapeText(rows[1])+'</strong>'+blocks.map((block,j)=>{
+  // Prefer the cue for the named line when a beat contains several speakers.
+  const exact=block.findIndex((line,k)=>line.startsWith('@')&&block[k+1]?.includes(beats[j][1]))
+  const cue=exact>=0?exact:block.findIndex(line=>line.startsWith('@'))
+  return '<p>'+block.map((line,k)=>{
+   const value=escapeText(line.replace(/^[@>] ?/,''))
+   if(k===cue)return '<span class="cue">'+value
+   return cue>=0&&k===cue+1?value+'</span>':value
+  }).join('\n')+'</p>'
+ }).join('')
  const paragraphs=[...text.querySelectorAll('p')]
  $('sceneJump').replaceChildren(...film.map((scene,j)=>new Option(num(j+1)+' · '+scene.title,j,false,i===j)))
  if(!dialog.open){
@@ -151,7 +168,12 @@ function openScene(i){
    paragraphs.forEach((p,j)=>p.classList.toggle('selected',j===index))
    if(scroll){
     selectedBeat=index
-    text.scrollTop=index?paragraphs[index].offsetTop-12:0
+    const paragraph=paragraphs[index]
+    const target=paragraph.querySelector('.cue')||paragraph
+    const top=target.getBoundingClientRect().top-text.getBoundingClientRect().top+text.scrollTop
+    const center=Math.min(target.offsetHeight,text.clientHeight*.65)/2
+    const instant=reduced.matches||document.body.classList.contains('calm')
+    text.scrollTo({top:top+center-text.clientHeight*.45,behavior:instant?'instant':'smooth'})
    }
   },counts,selectedBeat)
  }

@@ -20,11 +20,27 @@
 .chartBox:has(.scrub) svg{cursor:grab}
 .sceneTip{position:absolute;top:0;background:var(--ink);color:var(--surface);padding:10px 16px;pointer-events:none;border-radius:10px;font-size:14px;line-height:1.75}
 .scrub{width:100%;accent-color:var(--electric)}
-#sceneDialog{background:var(--container);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:630px;max-height:80vh;padding:0 26px 26px}
+#sceneDialog{background:var(--container);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(1080px,94vw);max-height:94vh;padding:0 26px 26px}
 #sceneDialog>div{position:sticky;top:0;background:inherit;padding-block:14px;border-bottom:1px solid var(--line)}
 #sceneDialog::backdrop{background:#010610b8}
 #sceneText,#thread p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2}
-#sceneText{padding-top:16px}
+.sceneLayout{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding-top:20px}
+.sceneChart{min-width:0;display:grid;gap:12px;align-content:start}
+.sceneChart select{min-width:0;max-width:100%}
+.sceneChart footer{border-top:1px solid var(--line);padding-top:12px}
+#sceneText{position:relative;overflow:auto;max-height:clamp(340px,64vh,640px);padding-inline:14px;border-inline-start:1px solid var(--line)}
+#sceneText p{padding:10px 14px;border-inline-start:3px solid transparent;margin:6px 0;border-radius:8px;transition:background .16s}
+#sceneText p.selected{background:var(--selected);border-color:var(--electric)}
+.beatLinks{flex-wrap:wrap;gap:6px 18px}
+.beatGrid{position:relative;height:clamp(165px,27vh,255px);display:flex;align-items:end;justify-content:space-between;padding-inline:3%;margin-block:8px}
+.beatGrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.beatGrid button{position:absolute;translate:-50% -50%;width:30px;height:30px;min-height:0;padding:0;display:grid;place-items:center;background:transparent;color:var(--ink);border:0}
+.beatGrid button:after{content:'';border-radius:50%;background:var(--container);border:2px solid var(--electric);width:9px;height:9px}
+.beatGrid button[aria-pressed=true]:after{background:var(--electric);outline:6px solid color-mix(in srgb,var(--electric) 18%,transparent)}
+.beatGrid b{position:absolute;bottom:90%;font:var(--caption);font-weight:700}
+.beatGrid button[aria-pressed=true] b{color:var(--primary)}
+.beatGrid+output{display:block;color:var(--primary);padding:10px 0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:850px){.sceneLayout{grid-template-columns:1fr}#sceneText{max-height:38vh}}
 .preference{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
 #settings{max-width:740px;margin:auto}
 #calm{width:21px;height:21px;accent-color:var(--action)}

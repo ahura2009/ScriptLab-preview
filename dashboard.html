@@ -107,7 +107,15 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
 
 <button class="border" id="defaults">بازگرداندن تنظیمات پیش‌فرض</button></section>
 <section class="library" id="assistant" hidden></section>
-<dialog id="sceneDialog"><div class="row spread"><h2 id="sceneTitle"></h2><button aria-label="بستن" onclick="this.closest('dialog').close()"><i class="ri-close-line"></i></button></div><p id="sceneText"></p></dialog>
+<dialog id="sceneDialog" aria-labelledby="sceneTitle"><div class="row spread"><h2 id="sceneTitle"></h2><button aria-label="بستن" onclick="this.closest('dialog').close()"><i class="ri-close-line"></i></button></div><article class="sceneLayout">
+ <section class="sceneChart">
+ <select id="sceneJump" aria-label="انتخاب صحنه" onchange="openScene(+this.value)"></select>
+ <label class="row spread">روند صحنه<select id="beatMetric" aria-label="معیار داخل صحنه"></select></label>
+ <div id="beatPlot"></div>
+ <footer class="row spread"></footer>
+ </section>
+ <div id="sceneText" tabindex="0" aria-label="متن صحنه"></div>
+</article></dialog>
 <section id="empty" hidden><h1></h1></section>
 <section id="report" hidden><h1>مامان، یه هیولا توی کمدمه!</h1>
 <div class="row spread"><small>دیوید براگ · ترجمهٔ فارسی · ترسناک · ۳ صفحه</small><button class="text" onclick="openScene(0)">خواندن فیلمنامه <i class="ri-book-open-line"></i></button></div>

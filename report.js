@@ -27,7 +27,7 @@ function stats(){
  <div class="ruler">${Array.from({length:5},(_,i)=>'<small>'+clock(elapsed*i/4)+'</small>').join('')}</div>
  <div class="rail">${film.map((s,i)=>`<button style="flex:${s.len};background:${colors[i]}" aria-label="صحنه ${num(i+1)}، ${s.title}، ${clock(s.start)} تا ${clock(s.start+s.len)}" onclick="pinScene(${i})"><span>صحنه ${num(i+1)} · ${s.title}<br><b dir="ltr">${clock(s.start)} – ${clock(s.start+s.len)}</b></span></button>`).join('')}</div>
  <div class="legend">${film.map((s,i)=>`<button onclick="pinScene(${i})"><i style="background:${colors[i]}"></i>${num(i+1)}. ${s.title}</button>`).join('')}</div></section>
- <section><h2>کنش و گفتار</h2><table><thead><tr><th>صحنه</th><th>فضا</th><th>کنش</th><th>دیالوگ</th><th>نوبت گفتار</th></tr></thead><tbody>${film.map((s,i)=>`<tr><td>${num(i+1)} · ${s.title}</td><td>${s.place}</td><td>${share(s.action,s.action+s.spoken)}</td><td>${share(s.spoken,s.action+s.spoken)}</td><td>${num(s.dialog.length)}</td></tr>`).join('')}</tbody></table></section>`
+ <section><h2>کنش و گفتار</h2><table><thead><tr><th>صحنه</th><th>فضا</th><th>کنش</th><th>دیالوگ</th><th>نوبت گفتار</th></tr></thead><tbody>${film.map((s,i)=>`<tr><td><button class="text" onclick="openScene(${i})"><i class="ri-line-chart-line"></i>${num(i+1)} · ${s.title}</button></td><td>${s.place}</td><td>${share(s.action,s.action+s.spoken)}</td><td>${share(s.spoken,s.action+s.spoken)}</td><td>${num(s.dialog.length)}</td></tr>`).join('')}</tbody></table></section>`
 }
 function pinScene(i){
  const buttons=document.querySelectorAll('.rail button')
@@ -53,7 +53,7 @@ function castPreview(){
 function charts(){
  const [name,vals]=series[metric]
  return `<section class="stack"><div class="row spread"><h2>کاوش نمودارها</h2>${link(3,'نمودار شخصیت‌ها')}</div>${choose(series.map(a=>a[0]),'metric',metric)}
- ${curve(vals,true,name==='دیالوگ')}</section>${castPreview()}`
+ ${curve(vals,true,name==='دیالوگ')}<div class="row beatLinks">${film.map((s,i)=>`<button class="text" onclick="openScene(${i})"><i class="ri-line-chart-line"></i>صحنه ${num(i+1)} · ${s.title}</button>`).join('')}</div></section>${castPreview()}`
 }
 function selectPerson(i){person=i;draw();document.querySelector('#personToggle').focus({preventScroll:true})}
 function profile(){

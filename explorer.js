@@ -91,17 +91,73 @@ function sceneHint(target){
 }
 document.addEventListener('focusin',e=>{if(e.target.matches('[data-scene]'))sceneHint(e.target)})
 for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{if(e.target.matches('[data-scene]'))e.target.closest('.chartBox').querySelector('.sceneTip').hidden=true})
-function openScene(i){
- const s=film[i],part=sampleText.split('\n# ')[i+1].trim().split('\n').slice(1).join('\n')
- $('sceneTitle').textContent='صحنه '+num(i+1)+' · '+s.title
- $('sceneText').textContent=part.replace(/^[@>]/gm,'')
- const dialog=$('sceneDialog')
- let nav=dialog.querySelector('footer')
- if(!nav){
-  nav=document.createElement('footer')
-  nav.className='row spread'
-  dialog.append(nav)
+// Screenplay line, beat, interest, suspense, fear, surprise, anxiety.
+// The dialogue series is counted from speaker cues, not scored.
+const sampleBeats=[
+ [[2,'نور ستاره‌ها',4,2,1,1,1],[4,'تماشای ویدئو',5,2,1,1,1],[6,'اولین جیرجیر',7,6,4,6,5],[8,'گوش دادن',7,8,6,3,7],[9,'تکرار صدا',8,9,8,5,8],[11,'تاریکی و جیغ',9,10,9,9,9]],
+ [[2,'ورود مادر به راهرو',6,7,5,4,8],[3,'صدای ایوی از پشت در',7,8,6,4,9],[6,'پاسخ مادر',6,6,4,2,7]],
+ [[2,'ورود مادر',6,5,4,3,6],[5,'پناه گرفتن ایوی',7,7,7,4,8],[9,'تردید مادر',6,5,4,2,5],[17,'باز کردن کمد',8,8,6,4,7],[27,'خم شدن در تاریکی',9,10,8,3,9],[30,'ناپدید شدن مادر',10,10,10,10,10],[34,'سکوت',9,9,9,4,10],[37,'بازگشت مادر',9,8,7,9,8],[40,'هیس',10,10,10,8,10],[46,'آخرین صدا',9,9,9,5,9]]
+]
+function beatChart(root,points,label,selectPoint,counts=false,initial=0){
+ const max=counts?Math.max(1,...points.map(p=>p.value)):10
+ const x=i=>6+88*i/(points.length-1)
+ const y=i=>83-64*(points[i].value-(counts?0:1))/(max-(counts?0:1))
+ let path='M6 '+y(0)
+ for(let i=1;i<points.length;i++){
+  const mid=(x(i-1)+x(i))/2
+  path+=' C'+mid+' '+y(i-1)+' '+mid+' '+y(i)+' '+x(i)+' '+y(i)
  }
+ root.innerHTML=`<div class="beatGrid" dir="ltr" role="group" aria-label="${escapeText(label)}">
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+ ${[19,51,83].map(v=>'<path d="M6 '+v+'H94" stroke="var(--line)" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/>').join('')}
+ <path d="${path} V83 H6 Z" fill="var(--electric)" opacity=".08"/>
+ <path d="${path}" fill="none" stroke="var(--electric)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+ ${points.map((p,i)=>`<button style="left:${x(i)}%;top:${y(i)}%"><b>${num(p.value)}</b></button>`).join('')}
+ <small>آغاز</small><small>پایان</small></div><output></output>`
+ const buttons=[...root.querySelectorAll('button')]
+ let selected=initial
+ function pick(i,scroll){
+  if(scroll)selected=i
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  root.querySelector('output').textContent=points[i].label+' · '+label+' '+num(points[i].value)
+  selectPoint?.(i,scroll)
+ }
+ buttons.forEach((b,i)=>{
+  b.setAttribute('aria-label',points[i].label+'، '+num(points[i].value))
+  b.onpointerenter=()=>pick(i,false)
+  b.onfocus=b.onclick=()=>pick(i,true)
+ })
+ root.querySelector('.beatGrid').onpointerleave=()=>pick(selected,false)
+ pick(initial,false)
+}
+function openScene(i){
+ const s=film[i],rows=sampleText.split('\n# ')[i+1].trim().split('\n')
+ $('sceneTitle').textContent='صحنه '+num(i+1)+' · '+s.title
+ const dialog=$('sceneDialog'),text=$('sceneText'),selector=$('beatMetric')
+ const beats=sampleBeats[i]
+ const blocks=beats.map(([line],j)=>rows.slice(line,beats[j+1]?.[0]))
+ text.innerHTML='<strong>'+escapeText(rows[1])+'</strong>'+blocks.map(block=>'<p>'+escapeText(block.join('\n').replace(/^[@>] ?/gm,''))+'</p>').join('')
+ const paragraphs=[...text.querySelectorAll('p')]
+ $('sceneJump').replaceChildren(...film.map((scene,j)=>new Option(num(j+1)+' · '+scene.title,j,false,i===j)))
+ if(!dialog.open){
+  selector.replaceChildren(...series.map(([label],j)=>new Option(label,j,false,j===(current===2?metric:current===0?0:1))))
+ }
+ let selectedBeat=0
+ text.scrollTop=0
+ function plot(){
+  const m=+selector.value,counts=series[m][0]==='دیالوگ'
+  const points=beats.map((beat,j)=>({label:beat[1],value:counts?blocks[j].filter(line=>line.startsWith('@')).length:beat[m+2]}))
+  beatChart($('beatPlot'),points,counts?'نوبت گفتار':series[m][0],(index,scroll)=>{
+   paragraphs.forEach((p,j)=>p.classList.toggle('selected',j===index))
+   if(scroll){
+    selectedBeat=index
+    text.scrollTop=index?paragraphs[index].offsetTop-12:0
+   }
+  },counts,selectedBeat)
+ }
+ selector.onchange=plot
+ plot()
+ const nav=dialog.querySelector('footer')
  nav.innerHTML=['قبلی','بعدی'].map((label,j)=>{
   const next=i+(j?1:-1)
   return film[next]?'<button class="text" onclick="openScene('+next+')">صحنه '+label+'</button>':'<span></span>'

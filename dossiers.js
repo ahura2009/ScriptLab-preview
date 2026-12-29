@@ -23,8 +23,51 @@ function readBio(k,i){
 function bookButtons(){
  return '<div class="books">'+works.map((w,k)=>`<button onclick="showPerson(${k},0)"><i class="ri-group-line"></i><span>${w.title}<small>${num(w.cast.length)} شخصیت · ${w.genre}</small></span><i class="ri-arrow-left-s-line"></i></button>`).join('')+'</div>'
 }
-function castList(){
- $('cast').innerHTML='<h1>شخصیت‌ها</h1><p class="intro">برای دیدن و ویرایش پرونده شخصیت‌ها، فیلمنامه را انتخاب کن.</p>'+bookButtons()
+let castKey=''
+function castList(reports=null){
+ const books=reports?reports.filter(r=>r.analysis?.cast?.length).map(r=>({
+  key:r.id,title:r.title+' · نسخه '+num(r.revision),members:r.analysis.cast,report:r
+ })):works.map((w,k)=>({key:String(k),title:w.title,members:w.cast.map(([name,role,,ids],i)=>({
+  name,role,arc:readBio(k,i)[12],scenes:ids.length
+ }))}))
+ const root=$('cast')
+ root.innerHTML='<div class="row spread"><h1>شخصیت‌ها</h1>'+newAnalysis+'</div>'
+ if(!books.length){
+  root.insertAdjacentHTML('beforeend','<div class="firstStory"><i class="ri-group-line"></i><h2>هنوز پرونده‌ای نداری</h2><p>بعد از تحلیل فیلمنامه، شخصیت‌ها و مسیر تغییرشان اینجا نمایش داده می‌شوند.</p></div>')
+  return
+ }
+ root.insertAdjacentHTML('beforeend',`<div class="castControls">
+ <label>فیلمنامه<select id="castBook" aria-label="انتخاب فیلمنامه"></select></label>
+ <label>جستجو<input id="castFind" type="search" placeholder="نام شخصیت یا نقش"></label></div>
+ <div class="row spread"><h2 id="castTotal"></h2><button id="castDiscuss" class="text"><i class="ri-sparkling-2-line"></i>گفتگو با دستیار</button></div>
+ <div class="castCards"></div>`)
+ const select=$('castBook'),search=$('castFind'),grid=root.querySelector('.castCards')
+ for(const b of books)select.add(new Option(b.title,b.key))
+ if(books.some(b=>b.key===castKey))select.value=castKey
+ function paint(){
+  castKey=select.value
+  const b=books[select.selectedIndex]
+  const key=reports?b.key:String(historyRows.indexOf(versions(+b.key)[0]))
+  $('castDiscuss').onclick=()=>discuss(key)
+  grid.replaceChildren()
+  b.members.forEach((c,i)=>{
+   if(!normalize(c.name+(c.role||'')).includes(normalize(search.value)))return
+   const card=document.createElement('article')
+   card.innerHTML='<div class="row"><b class="initial">'+escapeText(c.name[0])+'</b><div><h3>'+escapeText(c.name)+'</h3><small>'+(reports?'نسخه '+num(b.report.revision):c.role+' · '+num(c.scenes)+' صحنه')+'</small></div></div><p>'+escapeText(c.arc)+'</p><div class="row spread"><button class="text">'+(reports?'خروجی TXT':'پرونده کامل')+'<i class="ri-'+(reports?'download':'arrow-left')+'-line"></i></button><button class="tonal">بررسی با دستیار</button></div>'
+   card.querySelector('.text').onclick=()=>{
+    if(!reports)return showPerson(+b.key,i)
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([b.title+'\\n'+c.name+'\\n'+c.arc],{type:'text/plain;charset=utf-8'}))
+    a.download=c.name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   }
+   card.querySelector('.tonal').onclick=()=>discuss(key,'مسیر شخصیت '+c.name+' چطور است؟')
+   grid.append(card)
+  })
+  $('castTotal').textContent=grid.children.length?num(grid.children.length)+' شخصیت':'شخصیتی پیدا نشد'
+ }
+ select.onchange=()=>{search.value='';paint()}
+ search.oninput=paint
+ paint()
 }
 function showPerson(k,i){
  const w=works[k], [name,role,,ids]=w.cast[i],data=readBio(k,i)
@@ -35,7 +78,7 @@ function showPerson(k,i){
  <article><div class="row spread"><h2>${name} <small> · ${role}</small></h2><div class="row"><button id="editBio" class="tonal" onclick="editBio(${k},${i})"><i class="ri-pencil-line"></i>ویرایش</button><button id="exportBio" class="border" onclick="exportBio(${k},${i})"><i class="ri-download-line"></i>خروجی TXT</button></div></div>
  <small id="saveStatus" role="status"></small>
  ${group('مشخصات فردی',0,5)}${group('انگیزه و جهان درونی',5,9)}${group('رفتار و ارتباط',9,12)}${group('نقش در داستان',12,15)}
- <section><h3>حضور در صحنه‌ها</h3><p>${scenes.map(n=>num(n)+(k?'':' · '+film[n-1].title)).join('، ')}</p></section>
+ <section><h3>حضور در صحنه‌ها</h3><div class="row beatLinks">${scenes.map(n=>k?num(n):'<button class="text" onclick="openScene('+(n-1)+')">'+num(n)+' · '+film[n-1].title+'</button>').join(' ')}</div></section>
  </article></div>`
  if($('dossier').hidden)go('dossier')
  else{scrollTo(0,0);reveal($('dossier').querySelector('article'),0,8)}

@@ -53,4 +53,53 @@
 .castLine .on{background:var(--electric)}
 .castLine small{text-align:left}
 @media(max-width:1180px){.folder{gap:20px}.folder dl{grid-template-columns:105px 1fr}.folder article .row{gap:6px}.folder article button{padding-inline:10px}.books button{padding:14px}}
-
+.dashHero.nightCover{position:relative;overflow:hidden;isolation:isolate;grid-template-columns:1fr;padding:30px 36px;background:radial-gradient(ellipse at 18% 80%,#064981,transparent 52%),linear-gradient(110deg,#0b203f,#0a152a 75%);color:#fff;margin:20px 0}
+.nightCover svg{position:absolute;left:0;bottom:0;height:100%;width:40%;z-index:-1}
+.nightCover small,.nightCover span{color:#bfd5f4}
+.nightCover h2{font-size:clamp(23px,2.1vw,34px);line-height:1.55}
+.nightCover .stars{color:#ffda8b;font-size:19px}
+.nightCover .heroActions{margin-top:22px;gap:14px}
+.nightCover .heroActions button:last-child{color:#d5eaff}
+.deskLinks,.castCards,.castControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 34px}
+.deskLinks button,.castCards article{background:var(--container);border:1px solid var(--line);border-radius:16px;padding:18px;gap:14px;text-align:right}
+.deskLinks button{justify-content:start;font-size:17px}
+.deskLinks button:hover,.castCards article:hover{border-color:var(--primary)}
+.deskLinks button i:first-child,.initial,.chatWelcome i{display:grid;place-items:center;color:var(--primary);background:var(--selected);width:46px;height:46px;border-radius:14px;font-size:23px}
+.deskLinks button i:last-child{margin-inline-start:auto;color:var(--muted)}
+.deskLinks small{display:block;color:var(--muted);font-weight:400}
+.castControls{grid-template-columns:1fr 1fr;margin-top:24px}
+.castControls label{display:grid;gap:6px;color:var(--muted);font:var(--caption)}
+.castControls :is(select,input){width:100%;max-width:100%}
+.castControls input:focus{outline:2px solid var(--primary)}
+.castCards{grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr))}
+.castCards article{display:flex;flex-direction:column;overflow-wrap:anywhere;padding:24px}
+.castCards article p{flex:1;line-height:2;margin:0}
+.castCards article>.row:last-child{border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}
+.initial{font-size:26px;flex-shrink:0}
+.castCards article:nth-child(even) .initial{background:var(--secondary-bg);color:var(--secondary)}
+#personalList .mine{flex:1;min-width:0;grid-template-columns:28px minmax(0,1fr) 120px 120px 18px;border:0}
+#assistant .chatContext select{min-width:0}
+#assistant #thread{border:0;min-height:110px;overscroll-behavior:contain}
+.chatWelcome{display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;min-height:100%}
+.chatWelcome h2{font-size:25px;line-height:1.6;overflow-wrap:anywhere}
+.chatWelcome i{font-size:34px;width:62px;height:62px;border-radius:20px}
+#thread .chatWelcome p{color:var(--muted);padding:0;background:none;margin:0}
+#assistant #prompts{flex-wrap:wrap;gap:8px;justify-content:center}
+#assistant #prompts button{font-size:14px;border-radius:22px;padding:8px 14px}
+#assistant #prompts button:hover{border-color:var(--primary);color:var(--primary)}
+#assistant #chatForm{border-color:var(--line);border-radius:20px}
+#assistant #chatForm:focus-within{border-color:var(--primary);outline:3px solid var(--selected)}
+#assistant #chatForm textarea{flex:1;min-width:0}
+#thread p.asked{border-bottom-left-radius:3px}
+#thread p.answered{border-bottom-right-radius:3px}
+#thread p.answered:before{content:"دستیار";display:block;color:var(--primary);font-weight:bold;font-size:14px}
+@media(max-width:1150px){.deskLinks button{padding:12px;gap:8px}.deskLinks button i:last-child{display:none}.nightCover svg{width:33%}}
+#oldThreads{margin:12vh auto auto;width:min(460px,80vw);max-height:68vh;overflow:auto;background:var(--container);color:var(--ink);padding:24px;border:1px solid var(--line);border-radius:16px}
+#oldThreads::backdrop{background:#01061099}
+#oldThreads button{display:block;width:100%;text-align:right;padding:14px 8px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#oldThreads button:hover{background:var(--selected)}
+#chatActions button:disabled{opacity:.55}
+#chatActions .text{padding:8px}
+#castBook,#chatBook{justify-content:space-between}
+#chatInfo{color:var(--muted)}
+#projectRows .mine{white-space:normal}

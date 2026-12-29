@@ -140,6 +140,14 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
   for(const name of ['surface','ink','container','line','muted','primary','selected','high','action'])root.style.setProperty('--app-'+name,css.getPropertyValue('--'+name))
  }
  studioFrame.addEventListener('load',syncStudio)
+ function openSample(k,page){
+  const v=versions(k)[0]
+  castKey=String(k)
+  chatKey=String(historyRows.indexOf(v))
+  if(page==='report')openVersion(k,v.i)
+  else navigate(page)
+ }
+ window.addEventListener('load',()=>studioFrame.contentWindow.loadSampleProject(sampleText,film.map(s=>s.title),people.map(p=>p[0])))
  new MutationObserver(syncStudio).observe(document.documentElement,{attributes:true,attributeFilter:['data-tone']})
  </script><script src="short-film.js"></script><script src="coverage.js"></script><script src="report.js"></script><script src="motion.js"></script><script>
 const $=id=>document.getElementById(id)

@@ -76,12 +76,14 @@ function go(id,restore=false){
    $('empty').firstChild.textContent=el.textContent
   }else el.removeAttribute('aria-current')
  }
- if(id==='assistant')chatView()
+ const personal=window.signedWorkspace&&!window.signedWorkspace.preview
+ if(id==='assistant'&&!personal)chatView()
+ else if(id!=='assistant')chatGeneration++
  if(id==='system')$('crumb').textContent='سیستم طراحی'
  $('back').hidden=(window.signedWorkspace?['dashboard','progress']:['home','progress']).includes(id)
  $('demo').hidden=!['report','progress','dashboard','reports','archive','compare','cast','dossier','assistant'].includes(id)
  $('demo').textContent=['report','progress'].includes(id)?'گزارش نمونه':'داده نمونه'
- if(window.signedWorkspace&&!window.signedWorkspace.preview&&['dashboard','reports'].includes(id)){
+ if(personal&&['dashboard','reports','cast','assistant'].includes(id)){
   $('demo').hidden=true
   window.signedWorkspace.load(id)
  }else if(!restore)({dashboard:dashboardView,reports:reportList,cast:castList})[id]?.()

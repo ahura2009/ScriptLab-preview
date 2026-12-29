@@ -107,6 +107,53 @@ body.calm,body.calm *,body.calm *:after,body.calm *:before{animation:none!import
 #reportData .cv p{margin:0}
 .cv table{table-layout:fixed}
 .cv th,.cv td{white-space:normal}
+/* Shared choice fields */
+body :is(.library,.cv,.graphTools) select,.picker summary{
+ border:1px solid var(--outline);border-radius:11px;min-height:46px;
+ background-color:var(--container);color:var(--ink);font:var(--body);
+ padding:8px 14px;cursor:pointer;transition:background-color .2s,border-color .2s,outline-color .2s
+}
+body :is(.library,.cv,.graphTools) select:hover,.picker summary:hover{border-color:var(--primary);background-color:var(--low)}
+body :is(.library,.cv,.graphTools) select:is(:focus-visible,:open),.picker[open] summary{
+ border-color:var(--electric);outline:3px solid color-mix(in srgb,var(--electric) 15%,transparent);outline-offset:1px
+}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select::picker-icon{content:"";width:8px;height:8px;align-self:center;border:solid var(--muted);border-width:0 1.8px 1.8px 0;rotate:45deg;translate:0 -2px;margin-inline:14px 4px;transition:rotate .2s}
+ select:open::picker-icon{rotate:225deg;translate:0 2px;border-color:var(--primary)}
+ select::picker(select){padding:6px;border:1px solid var(--outline);border-radius:14px;background:var(--container);color:var(--ink);margin-block:6px;max-height:min(350px,48vh);min-width:anchor-size(width);max-width:420px;scrollbar-width:thin;direction:rtl;font:var(--body)}
+ select:open::picker(select){animation:choiceMenu .18s var(--ease)}
+ select option{padding:9px 12px;min-height:42px;border-radius:8px;display:flex;align-items:center;gap:12px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+ select option:hover,select option:focus-visible{background:var(--high);outline:none}
+ select option:checked{background:var(--selected);color:var(--on-selected);font-weight:bold}
+ select option::checkmark{order:2;margin-inline-start:auto;color:var(--primary)}
+ select option:disabled{opacity:.45}
+ select option.metricChoice:before{content:'';width:7px;height:7px;background:var(--outline);border-radius:50%}
+ select option.metricChoice:checked:before{background:var(--electric)}
+}
+@keyframes choiceMenu{from{opacity:0;translate:0 -5px}}
+body.calm select:open::picker(select){animation:none}
+@media(prefers-reduced-motion:reduce){select:open::picker(select){animation:none}select::picker-icon{transition:none}}
+.graphTools,.rangeNav,.panPair{display:flex;gap:14px;align-items:end}
+.graphTools{justify-content:space-between;margin-block:4px 8px}
+.chartField{display:grid;gap:6px;color:var(--muted);font:var(--caption)}
+.chartField>div{position:relative}
+.chartField i{position:absolute;inset-inline-start:14px;top:50%;translate:0 -50%;color:var(--primary);pointer-events:none;z-index:1}
+body .graphTools select{padding-inline-start:46px;min-width:208px;justify-content:space-between;align-items:center;font-weight:700}
+body .rangeNav select{min-width:182px;font-weight:400}
+.panPair{direction:ltr;gap:4px}
+.panPair button{width:42px;height:46px;border:1px solid var(--line);background:var(--container);color:var(--primary)}
+.panPair button:enabled:hover{background:var(--selected)}
+#evidence .plot circle{fill:var(--surface);stroke:var(--electric);stroke-width:3}
+#evidence .plot circle:has(+text+rect:hover){fill:var(--signal)}
+#evidence .plot rect:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+#evidence .sceneTip{background:var(--container);color:var(--ink);border:1px solid var(--outline);border-radius:12px}
+#evidence .sceneTip b{color:var(--primary)}
+.picker summary i{transition:rotate .2s;color:var(--primary)}
+.picker[open] summary i{rotate:180deg}
+.picker>div{border-radius:14px;animation:choiceMenu .18s var(--ease)}
+.options .tonal:after{content:'✓';color:var(--primary)}
+
 
 
 

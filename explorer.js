@@ -1,9 +1,13 @@
 let chartOffset=0,zoom=0,plotState
 function choose(labels,key,value){
- return `<div class="row spread graphTools"><select aria-label="معیار نمودار" onchange="${key}=+this.value;draw()">${labels.map((s,i)=>'<option value="'+i+'" '+(i===value?'selected':'')+'>'+s+'</option>').join('')}</select>
- <div class="row"><button ${!zoom||!chartOffset?'disabled':''} title="صحنه‌های قبلی" aria-label="صحنه‌های قبلی" onclick="pan(-1)"><i class="ri-arrow-right-s-line"></i></button>
- <select aria-label="مقیاس نمودار" onchange="zoom=+this.value;chartOffset=0;draw()">${[0,10,5].map(n=>'<option value="'+n+'" '+(zoom===n?'selected':'')+'>'+(n?num(n)+' صحنه':'نمای کامل')+'</option>').join('')}</select>
- <button ${!zoom||chartOffset+zoom>=film.length?'disabled':''} title="صحنه‌های بعدی" aria-label="صحنه‌های بعدی" onclick="pan(1)"><i class="ri-arrow-left-s-line"></i></button></div></div>`
+ const icons=key==='metric'?['line-chart','pulse','flashlight','timer','heart-pulse','chat-quote']:['chat-quote','eye','emotion-unhappy','emotion-happy','footprint']
+ const arrow=(direction,caption,disabled)=>`<button ${disabled?'disabled':''} title="${caption}" aria-label="${caption}" onclick="pan(${direction})"><i class="ri-arrow-${direction===1?'right':'left'}-s-line"></i></button>`
+ return `<div class="graphTools">
+ <label class="chartField"><span>معیار نمودار</span><div><i class="ri-${icons[value]}-line"></i>
+ <select aria-label="معیار نمودار" onchange="${key}=+this.value;draw()">${labels.map((s,i)=>'<option class="metricChoice" value="'+i+'" '+(i===value?'selected':'')+'>'+s+'</option>').join('')}</select></div></label>
+ <div class="rangeNav"><label class="chartField"><span>بازه نمایش</span><div><i class="ri-focus-3-line"></i>
+ <select aria-label="مقیاس نمودار" onchange="zoom=+this.value;chartOffset=0;draw()">${[0,10,5].map(n=>'<option value="'+n+'" '+(zoom===n?'selected':'')+'>'+(n?num(n)+' صحنه':'همه صحنه‌ها')+'</option>').join('')}</select></div></label>
+ <div class="panPair" ${!zoom||zoom>=film.length?'hidden':''}>${arrow(-1,'صحنه‌های قبلی',!chartOffset)}${arrow(1,'صحنه‌های بعدی',chartOffset+zoom>=film.length)}</div></div></div>`
 }
 function curve(values,detail=true,talk=false,presence=false){
  const size=detail&&zoom?Math.min(zoom,values.length):values.length
@@ -29,6 +33,7 @@ function chartSVG(){
  })
  return `<svg class="plot" viewBox="0 0 794 280" dir="ltr" aria-label="نمودار به ترتیب صحنه">
  ${[32,98,164,230].map(y=>'<path stroke="var(--line)" stroke-dasharray="4 6" d="M34 '+y+'H760"/>').join('')}
+ ${detail&&size>1&&values.slice(start,start+size).every(v=>v!=null)?`<defs><linearGradient id="plotTint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--electric)" stop-opacity=".2"/><stop offset="1" stop-color="var(--electric)" stop-opacity="0"/></linearGradient></defs><path class="areaTint" fill="url(#plotTint)" d="${path} L760 230 H34 Z"/>`:''}
  <path stroke="var(--electric)" stroke-linejoin="round" fill="none" d="${path}"/>${dots}</svg>
  <div class="sceneTip" hidden></div><small class="axis">شماره صحنه${size<values.length?' · '+num(start+1)+' تا '+num(start+size)+' از '+num(values.length):''}</small>
  ${size<values.length?'<input class="scrub" aria-label="شروع بازه صحنه‌ها" dir="ltr" type="range" min="0" max="'+(values.length-size)+'" value="'+start+'" oninput="movePlot(+this.value)">':''}`
@@ -79,9 +84,10 @@ function sceneHint(target){
  const box=target.closest('.chartBox'),tip=box.querySelector('.sceneTip')
  tip.hidden=false
  tip.style.top=Math.max(0,document.querySelector('#topics').getBoundingClientRect().bottom+6-box.getBoundingClientRect().top)+'px'
- tip.innerHTML='<b>'+num(i+1)+' · '+s.title+'</b><br>'+s.place+' · '+num(s.dialog.length)+' نوبت گفتار<br><bdi>'+clock(s.start)+' – '+clock(s.start+s.len)+'</bdi> · '+(v==null?'غایب':plotState.presence?(v?'حاضر':'غایب'):num(v))
+ const label=document.querySelector('.graphTools select')?.selectedOptions[0].textContent||'جذابیت'
+ tip.innerHTML='<b>'+num(i+1)+' · '+s.title+'</b><br>'+s.place+' · '+num(s.dialog.length)+' نوبت گفتار<br><bdi>'+clock(s.start)+' – '+clock(s.start+s.len)+'</bdi><br>'+label+' · '+(v==null?'غایب':plotState.presence?(v?'حاضر':'غایب'):num(v))
  const rect=target.getBoundingClientRect()
- tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,rect.left+rect.width/2-box.getBoundingClientRect().left-tip.offsetWidth/2))+'px'
+ tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,rect.left-box.getBoundingClientRect().left+(rect.left>box.getBoundingClientRect().left+box.clientWidth/2?-tip.offsetWidth-8:rect.width+8)))+'px'
 }
 document.addEventListener('focusin',e=>{if(e.target.matches('[data-scene]'))sceneHint(e.target)})
 for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{if(e.target.matches('[data-scene]'))e.target.closest('.chartBox').querySelector('.sceneTip').hidden=true})

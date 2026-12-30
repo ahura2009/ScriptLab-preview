@@ -136,9 +136,11 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
  function syncStudio(){
   const root=studioFrame.contentDocument?.documentElement
   if(!root)return
+  root.ownerDocument.body?.classList.toggle("calm",document.body.classList.contains("calm"))
   const css=getComputedStyle(document.documentElement)
   for(const name of ['surface','ink','container','line','muted','primary','selected','high','action'])root.style.setProperty('--app-'+name,css.getPropertyValue('--'+name))
  }
+ new MutationObserver(syncStudio).observe(document.body,{attributes:true,attributeFilter:['class']})
  studioFrame.addEventListener('load',syncStudio)
  function openSample(k,page){
   const v=versions(k)[0]
@@ -170,7 +172,7 @@ function tabs(id,index){
  Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
  indicator($(id))
 }
-</script><script src="imports.js"></script><script src="workspace.js"></script><script src="library.js"></script><script src="dossiers.js"></script><script src="filters.js"></script><script src="explorer.js"></script><script src="extras.js"></script><link rel="stylesheet" href="desk.css"><script src="desk.js"></script><script>
+</script><script src="imports.js"></script><script src="workspace.js"></script><script src="library.js"></script><script src="dossiers.js"></script><script src="filters.js"></script><script src="explorer.js"></script><script src="extras.js"></script><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="actions.css"><script src="desk.js"></script><script>
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>navigate(el.dataset.page))
 for(const [id,fn] of [['sources',source],['topics',report]])Array.from($(id).children).forEach((el,i)=>el.onclick=()=>fn(i))
 document.addEventListener('drop',e=>e.preventDefault())

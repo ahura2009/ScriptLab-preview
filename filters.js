@@ -39,7 +39,7 @@ function filterReports(changed){
  const priority=v=>[v.day,-v.day,v.score,works[v.k].versions.length,v.scenes,v.talk][order]
  matches.sort((a,b)=>priority(b)-priority(a))
  $('showCount').textContent='نمایش '+num(matches.length)+' گزارش'
- $('results').innerHTML=reportRows(matches)||'<div class="nothing">گزارشی پیدا نشد. <button class="text" onclick="reportList()">پاک کردن فیلترها</button></div>'
+ sortedMotion($('results'),reportRows(matches)||'<div class="nothing">گزارشی پیدا نشد. <button class="text" onclick="reportList()">پاک کردن فیلترها</button></div>')
 }
 document.addEventListener('click',e=>document.querySelectorAll('.tool[open]').forEach(t=>{if(!t.contains(e.target))t.open=false}))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tool[open]').forEach(t=>t.open=false)})

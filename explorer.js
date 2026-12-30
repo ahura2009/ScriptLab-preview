@@ -177,14 +177,15 @@ function openScene(i){
    }
   },counts,selectedBeat)
  }
- selector.onchange=plot
+ selector.onchange=()=>{plot();reveal($('beatPlot'),0,3,200)}
  plot()
  const nav=dialog.querySelector('footer')
  nav.innerHTML=['قبلی','بعدی'].map((label,j)=>{
   const next=i+(j?1:-1)
   return film[next]?'<button class="text" onclick="openScene('+next+')">صحنه '+label+'</button>':'<span></span>'
  }).join('')
- if(!dialog.open)dialog.showModal()
+ if(!dialog.open){dialog.showModal();animateDialog(dialog)}
+ else{reveal(text,0,5,220);reveal($('beatPlot'),0,3,230)}
  $('sceneDialog').scrollTop=0
 }
 document.addEventListener('click',e=>{if(e.target.matches('[data-scene]'))openScene(+e.target.dataset.scene)})

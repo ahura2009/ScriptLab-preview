@@ -156,7 +156,7 @@ function castShelf(){
    .filter(c=>(!castKey||c.k===+castKey)&&(!filter||(filter==='lead')===c.role.includes('اصلی'))&&normalize(c.name+c.role).includes(term))
   if(sort)entries.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'fa'):(b.total-a.total)*(sort==='many'?1:-1))
   $('castTotal').textContent=entries.length?num(entries.length)+' شخصیت':'شخصیتی پیدا نشد'
-  grid.innerHTML=entries.map(c=>`<article><div class="row"><b class="initial">${c.name[0]}</b><div><h3>${c.name}</h3><small>${c.role} · ${num(c.total)} صحنه</small></div></div><div class="row spread"><small>${castKey?'':works[c.k].title}</small><button class="text" onclick="showPerson(${c.k},${c.i})">بررسی <i class="ri-arrow-left-line"></i></button></div></article>`).join('')
+  sortedMotion(grid,entries.map(c=>`<article data-motion-key="${c.k}-${c.i}"><div class="row"><b class="initial">${c.name[0]}</b><div><h3>${c.name}</h3><small>${c.role} · ${num(c.total)} صحنه</small></div></div><div class="row spread"><small>${castKey?'':works[c.k].title}</small><button class="text" onclick="showPerson(${c.k},${c.i})">بررسی <i class="ri-arrow-left-line"></i></button></div></article>`).join(''))
  }
  $('findCast').onclick=()=>{
   const f=$('castFind')

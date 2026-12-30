@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #52bfff;outline-offset:3p
 .account button[type=submit]{margin-top:10px}
 @media(max-width:420px){.authBox{padding:22px}}
 </style>
-<body>
+<link rel="stylesheet" href="actions.css"><body>
 <main class="authPage">
 <div class="authBox">
 
@@ -100,6 +100,8 @@ const form=document.querySelector('form'),panel=form.querySelector('fieldset')
 const heading=panel.querySelector('h1'),extra=document.getElementById('extra')
 const submit=document.getElementById('continue'),mode=document.getElementById('mode'),link=document.getElementById('switch')
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+try{document.body.classList.toggle('calm',!!JSON.parse(localStorage.getItem('sl.prefs'))?.[2])}catch{}
+const skipMotion=()=>quiet.matches||document.body.classList.contains('calm')
 let otp=false
 function render(){
  heading.textContent=otp?'تأیید شماره':register?'ثبت‌نام':'ورود'
@@ -115,7 +117,7 @@ function render(){
 function toggle(){
  otp=!otp
  render()
- if(!quiet.matches)panel.animate([{opacity:0,translate:(otp?'-10px':'10px')+' 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'ease-out'})
+ if(!skipMotion())panel.animate([{opacity:0,translate:(otp?'-10px':'10px')+' 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'ease-out'})
 }
 mode.onclick=toggle
 form.onsubmit=e=>{
@@ -125,7 +127,7 @@ form.onsubmit=e=>{
  panel.disabled=true
  document.querySelector('.authBox').dataset.success='true'
  submit.innerHTML='<i class="ri-check-line"></i> ورود موفق'
- setTimeout(()=>location.assign('dashboard.html'),quiet.matches?0:300)
+ setTimeout(()=>location.assign('dashboard.html'),skipMotion()?0:300)
 }
 render()
 </script>

@@ -6,6 +6,7 @@ function prefs(save=true){
  $('theme').title=document.documentElement.dataset.tone==='dark'?'حالت روشن':'حالت تاریک'
  $('theme').setAttribute('aria-label',$('theme').title)
  document.body.classList.toggle('calm',$('calm').checked)
+ stopWorkspaceMotion()
  document.documentElement.style.setProperty('--reading',$('reading').value+'px')
  if(save)try{localStorage.setItem('sl.prefs',JSON.stringify([$('paletteMode').value,$('reading').value,$('calm').checked]))}catch{}
 }
@@ -194,9 +195,10 @@ async function chatView(reports=chatReports){
   $('chatForm').querySelector('[type=submit]').disabled=value;list.inert=value
   $('prompts').querySelectorAll('button').forEach(b=>b.disabled=value)
  }
- function add(text,user=false){
+ function add(text,user=false,fresh=false){
   const p=document.createElement('p')
   p.className=user?'asked':'answered';p.textContent=text
+  if(fresh)p.classList.add("fresh")
   log.append(p)
  }
  function historyList(){
@@ -222,6 +224,7 @@ async function chatView(reports=chatReports){
   input.value=chatDrafts.get(draftKey())||''
   if(active){
    for(const t of active.turns){add(t.question,true);add(t.answer)}
+   reveal(log,0,4,210)
    status.textContent=''
   }else{
    status.textContent=''
@@ -272,8 +275,13 @@ async function chatView(reports=chatReports){
   const b=document.createElement('button');b.textContent=prompt;b.onclick=()=>{input.value=prompt;$('chatForm').requestSubmit()};$('prompts').append(b)
  }
  function resizeInput(){
+  const oldHeight=input.offsetHeight
   input.style.height='auto'
   input.style.height=Math.min(160,input.scrollHeight)+'px'
+  if(oldHeight&&oldHeight!==input.offsetHeight&&!reduced.matches&&!document.body.classList.contains('calm')){
+   input.getAnimations().filter(a=>a.id==='resize').forEach(a=>a.cancel())
+   input.animate([{height:oldHeight+'px'},{height:input.offsetHeight+'px'}],{id:'resize',duration:145,easing:ease})
+  }
   $('prompts').hidden=!!active||!!input.value||windowDeskPrefs().hints===false
  }
  input.oninput=()=>{chatDrafts.set(draftKey(),input.value);resizeInput()}
@@ -285,7 +293,7 @@ async function chatView(reports=chatReports){
   lock(true)
   log.querySelector('.chatWelcome')?.remove()
   input.value=''
-  add(q,true)
+  add(q,true,true)
   const pending=log.lastChild
   log.scrollTop=log.scrollHeight
   resizeInput();status.textContent='در حال پاسخ…'
@@ -300,7 +308,7 @@ async function chatView(reports=chatReports){
    if(gen!==chatGeneration)return
    rows=[updated,...rows.filter(t=>t.id!==updated.id)]
    active=updated;historyList();resizeInput()
-   add(answer)
+   add(answer,false,true)
    status.textContent=num(updated.turns.length)+' پرسش · ذخیره شده'
    log.scrollTop=log.scrollHeight
   }catch(error){

@@ -1,7 +1,5 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-reduced.addEventListener('change',()=>{
- if(document.body.classList.contains("calm")||reduced.matches)document.getAnimations().filter(a=>['reveal','trace','resize'].includes(a.id)).forEach(a=>a.cancel())
-})
+reduced.addEventListener('change',stopWorkspaceMotion)
 const ease='cubic-bezier(.22,.75,.22,1)'
 function reveal(node,x=0,y=0,duration=280,delay=0){
  if(!node||document.body.classList.contains("calm")||reduced.matches||!node.getClientRects().length)return
@@ -50,4 +48,38 @@ function animateDialog(dialog){
  if(content)Array.from(content.children).slice(0,7).forEach((el,i)=>reveal(el,0,7,230,30+i*28))
 }
 
+
+
+// Retain visual continuity when a filter recreates a list in a different order.
+function sortedMotion(root,html){
+ const quiet=reduced.matches||document.body.classList.contains('calm')
+ const previous=new Map()
+ if(!quiet)for(const el of root.children){
+  if(el.dataset.motionKey)previous.set(el.dataset.motionKey,el.getBoundingClientRect())
+ }
+ root.innerHTML=html
+ if(quiet||!root.offsetWidth)return
+ const rows=Array.from(root.children).slice(0,40).map(el=>[el,el.getBoundingClientRect()])
+ for(const [el,rect] of rows){
+  const before=previous.get(el.dataset.motionKey)
+  if(!before){reveal(el,0,6,220);continue}
+  const x=before.left-rect.left,y=before.top-rect.top
+  if(Math.abs(x)+Math.abs(y)<1)continue
+  el.animate([{translate:x+'px '+y+'px',opacity:.68},{translate:'0px 0px',opacity:1}],{duration:270,easing:ease,id:'reveal'})
+ }
+}
+function stopWorkspaceMotion(){
+ if(!reduced.matches&&!document.body.classList.contains('calm'))return
+ document.getAnimations().filter(a=>['reveal','trace','resize','action'].includes(a.id)).forEach(a=>a.cancel())
+}
+document.addEventListener('click',event=>{
+ if(reduced.matches||document.body.classList.contains('calm'))return
+ const item=event.target.closest('button:not(:disabled),summary,a[href]')
+ if(!item||!item.isConnected||item.closest('.plot,.beatGrid,#tracePlot,.rail')||!item.offsetWidth)return
+ const icon=item.querySelector(':scope > i')
+ const target=icon||item
+ const amount=icon ? 0.86 : item.offsetWidth>185 ? 0.99 : 0.96
+ target.getAnimations().filter(a=>a.id==='action').forEach(a=>a.cancel())
+ target.animate([{scale:amount},{scale:1}],{duration:210,easing:ease,id:'action'})
+},true)
 

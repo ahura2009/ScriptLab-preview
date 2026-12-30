@@ -1,0 +1,93 @@
+/* Motion is scoped to the static workspace and its embedded project list. */
+:root{--settle:cubic-bezier(.2,.8,.25,1);--slide:cubic-bezier(.3,0,.15,1)}
+@keyframes slAppear{from{opacity:0;translate:0 6px}}
+@keyframes slMenu{from{opacity:0;scale:.98;translate:0 -4px}}
+@keyframes slSheet{from{opacity:0;scale:.985;translate:0 10px}}
+@keyframes slConfirm{from{opacity:.3;scale:.76}65%{scale:1.04}}
+@keyframes slBubble{from{opacity:0;translate:0 8px;scale:.987}}
+@keyframes slDraw{from{clip-path:inset(0 0 0 100%)}}
+@keyframes slPulse{50%{opacity:.52}}
+@keyframes slWelcome{from{opacity:0;scale:.95;rotate:-6deg}}
+@keyframes slVeil{from{opacity:0}}
+
+@media(prefers-reduced-motion:no-preference){
+ body:not(.calm) :is(button,a,summary,[role=button],select,.body #results .row,.castCards article,.historyRow,.preference,.settingGroup,.journey li,.traceBlock,.chatRail,.tree span,.tree b,.picker summary){
+  transition-property:background-color,color,border-color,opacity,outline-color,scale,filter;
+  transition-duration:180ms;transition-timing-function:var(--settle)
+ }
+ body:not(.calm) :is(button,a,summary) :is(i,svg:not(.plot)){
+  transition:color 160ms,opacity 160ms,scale 190ms var(--settle),rotate 220ms var(--settle),transform 190ms var(--settle)
+ }
+ body:not(.calm) :is(button,a,summary):not(:disabled):active{scale:.975;transition-duration:70ms}
+ body:not(.calm) :is(.tabs,.rail,.plot,#tracePlot,.beatGrid) button:active{scale:1}
+ body:not(.calm) :is(.recentAnalysis button,.revision,aside button,.deskRow,.castLine):active{scale:.992}
+ :is(#myProfile,#toggleHistory,#findCast,#filterCast,#sortCast,#back,#collapse):hover i{scale:1.1}
+ #chatPlus:has(+ #attachMenu:popover-open) i{rotate:45deg}
+ #collapse[aria-expanded=false] i{rotate:180deg}
+ .picker[open] summary i,details[open] summary .ri-arrow-down-s-line{rotate:180deg}
+ body:not(.calm) #settings input[type=checkbox]{
+  direction:ltr;justify-content:flex-end;align-items:center;
+  transition:background-color 210ms var(--slide),outline-color 160ms
+ }
+ body:not(.calm) #settings input[type=checkbox]::before{
+  flex:0 0 17px;translate:0 0;
+  transition:translate 230ms var(--slide),scale 140ms var(--settle)
+ }
+ body:not(.calm) #settings input[type=checkbox]:checked::before{translate:-19px 0}
+ #settings input[type=checkbox]:hover::before{scale:1.07}
+ body:not(.calm) :is(#profileSheet,#editSheet,#modal)[open]{animation:slSheet .24s var(--settle)}
+ dialog[open]::backdrop{animation:slVeil .2s ease-out}
+ details[open]>.fly,.picker[open]>div,details[open]>summary~.pair,[popover]:popover-open{animation:slMenu .19s var(--settle);transform-origin:top center}
+ #attachMenu:popover-open{transform-origin:bottom right}
+ #avatar img,#myProfile img,.authBox[data-success=true] .ri-check-line{animation:slConfirm .28s var(--settle)}
+ #profileStatus:not(:empty),#saveChat:not(:empty),#confirm:not([hidden]),#fileStatus:not(:empty),#extra:not(:empty),.nothing,.empty,.chatWelcome{animation:slAppear .2s var(--settle)}
+ .chatWelcome>i{animation:slWelcome .38s var(--settle)}
+ #chatForm button[type=submit]:disabled i{animation:slPulse 1s ease-in-out infinite}
+ .chatRail,#assistant .chatBody{animation:slVeil .25s ease-out}
+ #thread p.fresh{animation:slBubble .22s var(--settle)}
+ #thread .asked{transform-origin:right bottom}
+ #thread .answered{transform-origin:left bottom}
+ #threadList button[aria-current=true],.beatGrid button[aria-pressed=true]{transition:background-color .2s,color .2s}
+ #threadList button[aria-current=true] span{animation:slVeil .22s ease-out}
+ .recentAnalysis button,.settingGroup,.journey li{animation:slAppear .32s var(--settle) backwards}
+ .journey li:nth-child(2),.recentAnalysis button:nth-child(2),.settingGroup:nth-of-type(2){animation-delay:.045s}
+ .journey li:nth-child(3){animation-delay:.09s}
+ .journey li:nth-child(n+4){animation-delay:.135s}
+ .tree ul,.dashStart svg,.share em,#tracePlot svg path:nth-of-type(2){animation:slDraw .48s var(--settle) backwards}
+ .dashStart svg{animation-duration:.65s}
+ #tracePlot svg circle,.dashStart svg circle{transform-box:fill-box;transform-origin:center;animation:slConfirm .3s .12s var(--settle) backwards}
+ #tracePlot button{transition:background-color .16s}
+ .body #results .row,.shelf #results .row,.body .tools,.project,.sceneLayout>article{animation:slAppear .2s var(--settle)}
+ #sceneText :is(.cue,.selected),.castLine span i,.legend button,.rail button,.plot circle{transition:background-color .16s,color .16s,opacity .16s,fill .16s}
+ #chatSearch,#castFind{transition:opacity .16s,clip-path .22s var(--settle),display .22s allow-discrete}
+ @starting-style{
+  #chatSearch:not([hidden]),#castFind:not([hidden]){opacity:0;clip-path:inset(0 100% 0 0)}
+ }
+ #chatSearch[hidden],#castFind[hidden]{opacity:0;clip-path:inset(0 100% 0 0)}
+}
+body.calm,body.calm *,body.calm *::before,body.calm *::after,body.calm ::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.calm :is(button,a,summary):hover i{scale:none!important;rotate:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after,::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ @supports (transition-behavior:allow-discrete){
+  body:not(.calm) :is(dialog:not([open]),[popover]:not(:popover-open)){
+   opacity:0;translate:0 4px;pointer-events:none;
+   transition:opacity .14s ease,translate .14s ease,display .14s allow-discrete,overlay .14s allow-discrete
+  }
+  body:not(.calm) dialog:not([open])::backdrop{
+   opacity:0;pointer-events:none;
+   transition:opacity .14s ease,display .14s allow-discrete,overlay .14s allow-discrete
+  }
+ }
+ #settings input[type=checkbox]:active::before{scale:.87}
+ #settings .preference:has(input[type=checkbox]){cursor:pointer}
+ #settings .preference:has(input[type=checkbox]):hover{color:var(--primary)}
+ #settings .preference input[type=checkbox]{cursor:pointer}
+ body:not(.calm) #prompts:not([hidden]){animation:slAppear .2s var(--settle)}
+ #profileForm button[type=submit]:disabled{animation:slPulse .85s ease-in-out infinite}
+ .rangeSet input::-webkit-slider-thumb,.scrub::-webkit-slider-thumb{transition:scale .16s ease}
+ .rangeSet input:active::-webkit-slider-thumb,.scrub:active::-webkit-slider-thumb{scale:1.16}
+}

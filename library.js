@@ -17,7 +17,7 @@ const normalize=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').repla
 const scoreText=n=>'<strong class="stars"><i class="ri-star-fill"></i>'+num(n)+'</strong>'
 const newAnalysis='<button class="solid" onclick="navigate(\'home\')"><i class="ri-add-line"></i>تحلیل جدید</button>'
 function reportRows(rows){
- return rows.map(v=>`<div class="historyRow">
+ return rows.map(v=>`<div class="historyRow" data-motion-key="${v.k}-${v.i}">
  <button class="openReport ${v===historyRows[0]?'saved':''}" onclick="openVersion(${v.k},${v.i})"><i class="ri-file-chart-line"></i><span>${v.title}</span></button>
  <span>${versionLabel(v)}</span><small>${v.date}</small>${scoreText(v.score)}
  ${versions(v.k).length===1?`<button class="text" onclick="openVersion(${v.k},${v.i})">مشاهده</button>`:`<button class="text" onclick="compareView(${v.k},${v.i})"><i class="ri-arrow-left-right-line"></i>مقایسه</button>`}</div>`).join('')

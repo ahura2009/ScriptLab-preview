@@ -37,9 +37,9 @@ function castList(reports=null){
   return
  }
  root.insertAdjacentHTML('beforeend',`<div class="castControls">
- <label>فیلمنامه<select id="castBook" aria-label="انتخاب فیلمنامه"></select></label>
+ <div class="bookSelect"><small>فیلمنامه</small><select id="castBook" aria-label="انتخاب فیلمنامه"></select></div>
  <label>جستجو<input id="castFind" type="search" placeholder="نام شخصیت یا نقش"></label></div>
- <div class="row spread"><h2 id="castTotal"></h2><button id="castDiscuss" class="text"><i class="ri-sparkling-2-line"></i>گفتگو با دستیار</button></div>
+ <div class="row spread"><h2 id="castTotal"></h2></div>
  <div class="castCards"></div>`)
  const select=$('castBook'),search=$('castFind'),grid=root.querySelector('.castCards')
  for(const b of books)select.add(new Option(b.title,b.key))
@@ -47,20 +47,17 @@ function castList(reports=null){
  function paint(){
   castKey=select.value
   const b=books[select.selectedIndex]
-  const key=reports?b.key:String(historyRows.indexOf(versions(+b.key)[0]))
-  $('castDiscuss').onclick=()=>discuss(key)
   grid.replaceChildren()
   b.members.forEach((c,i)=>{
    if(!normalize(c.name+(c.role||'')).includes(normalize(search.value)))return
    const card=document.createElement('article')
-   card.innerHTML='<div class="row"><b class="initial">'+escapeText(c.name[0])+'</b><div><h3>'+escapeText(c.name)+'</h3><small>'+(reports?'نسخه '+num(b.report.revision):c.role+' · '+num(c.scenes)+' صحنه')+'</small></div></div><p>'+escapeText(c.arc)+'</p><div class="row spread"><button class="text">'+(reports?'خروجی TXT':'پرونده کامل')+'<i class="ri-'+(reports?'download':'arrow-left')+'-line"></i></button><button class="tonal">بررسی با دستیار</button></div>'
+   card.innerHTML='<div class="row"><b class="initial">'+escapeText(c.name[0])+'</b><div><h3>'+escapeText(c.name)+'</h3><small>'+(reports?'نسخه '+num(b.report.revision):c.role+' · '+num(c.scenes)+' صحنه')+'</small></div></div><p>'+escapeText(c.arc)+'</p><div class="row spread"><button class="text">'+(reports?'خروجی TXT':'بررسی')+'<i class="ri-'+(reports?'download':'arrow-left')+'-line"></i></button></div>'
    card.querySelector('.text').onclick=()=>{
     if(!reports)return showPerson(+b.key,i)
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([b.title+'\\n'+c.name+'\\n'+c.arc],{type:'text/plain;charset=utf-8'}))
     a.download=c.name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
    }
-   card.querySelector('.tonal').onclick=()=>discuss(key,'مسیر شخصیت '+c.name+' چطور است؟')
    grid.append(card)
   })
   $('castTotal').textContent=grid.children.length?num(grid.children.length)+' شخصیت':'شخصیتی پیدا نشد'
@@ -70,6 +67,7 @@ function castList(reports=null){
  paint()
 }
 function showPerson(k,i){
+ if(typeof soloPerson==='function')return soloPerson(k,i)
  const w=works[k], [name,role,,ids]=w.cast[i],data=readBio(k,i)
  const scenes=[...ids].map(n=>parseInt(n,16))
  const group=(title,start,end)=>'<section><h3>'+title+'</h3><dl>'+fields.slice(start,end).map((field,j)=>'<dt>'+field+'</dt><dd>'+escapeText(data[start+j]||'—')+'</dd>').join('')+'</dl></section>'

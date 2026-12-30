@@ -29,7 +29,7 @@ aside [aria-current=page]::before{content:'';position:absolute;right:0;width:3px
 .solid{background:var(--action);color:white}
 .solid:hover:not(:disabled){background:#0047c8;color:white}
 .solid i,.text i,.role i{transition:transform .24s var(--ease)}
-.solid:hover i,.text:hover i,.role:hover i{transform:translateX(-4px)}
+.solid:hover i,.text:hover i,.role:hover i{transform:scale(1.06)}
 
 
 

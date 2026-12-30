@@ -2,7 +2,7 @@
  .body .primary{background:var(--app-action,#0566ea);color:white}
  .body input,.body select,.body .panel{color:inherit;background:var(--panel)}
  .body .row:hover{background:var(--app-high)}
- .body{max-width:1170px}
+ .body{max-width:1170px}.body .manage{color:var(--blue);background:var(--app-selected);justify-self:start;padding:7px 14px;border-radius:10px}.body .list:not(.shelf) .row{grid-template-columns: minmax(0,2fr) .7fr .8fr .9fr 42px}
  </style><title>ScriptLab — استودیو</title>
 <link rel="stylesheet" href="scrollbars.css">
 <style>
@@ -159,7 +159,7 @@ function resume(){
  const a=projects.includes(recent)?recent:projects[0]
  if(!a)return ''
  const i=a.last||0
- return `<section class="resume flex" style="cursor:pointer" onclick="if(!event.target.closest('button'))enter(${projects.indexOf(a)})"><div class="cover" style="background:${a.color}"></div><div class="grow"><small>ادامه نگارش</small><h2>${esc(a.name)}</h2><span>صحنه ${fa(i+1)} · ${esc(a.scenes[i].title)}</span>${a.sourceReport?`<div class="flex"><button onclick="parent.openSample(${a.sourceReport-1},'report')">گزارش نسخه اصلی</button><button onclick="parent.openSample(${a.sourceReport-1},'cast')">شخصیت‌ها</button><button onclick="parent.openSample(${a.sourceReport-1},'assistant')">دستیار</button></div>`:''}</div>${B('ادامه نوشتن','arrow-left','enter('+projects.indexOf(a)+')','primary')}</section>`
+ return `<section class="resume flex" style="cursor:pointer" onclick="if(!event.target.closest('button'))enter(${projects.indexOf(a)})"><div class="cover" style="background:${a.color}"></div><div class="grow"><small>ادامه نگارش</small><h2>${esc(a.name)}</h2><span>صحنه ${fa(i+1)} · ${esc(a.scenes[i].title)}</span>${a.savedKey?`<div class="flex"><button onclick="parent.discuss('${a.savedKey}')">ادامه گفتگو</button></div>`:a.sourceReport?`<div class="flex"><button onclick="parent.openSample(${a.sourceReport-1},'report')">گزارش نسخه اصلی</button><button onclick="parent.openSample(${a.sourceReport-1},'cast')">شخصیت‌ها</button><button onclick="parent.openSample(${a.sourceReport-1},'assistant')">دستیار</button></div>`:''}</div>${B('ادامه نوشتن','arrow-left','enter('+projects.indexOf(a)+')','primary')}</section>`
 }
 function list(){
  const head=''
@@ -167,10 +167,10 @@ function list(){
  if(view==='داشبورد')return head+'<section class="body">'+resume()+B('مشاهده پروژه‌ها','folder-3',"go('پروژه‌ها')")+'</section>'
  return head+`<section class="body">
  <div class="flex between"><h1>پروژه‌ها</h1><button class="primary" onclick="projectForm()">پروژه جدید</button></div>
- ${resume()}
+ ${parent===window?resume():""}
  <div class="flex tools"><input type="search" aria-label="جستجو در پروژه‌ها" placeholder="جستجو در پروژه‌ها" value="${esc(q)}" oninput="q=this.value;rows()">
  ${listControls()}<button class="panel" id="layoutSwitch" aria-label="نمای کارتی" aria-pressed="${shelf}" onclick="shelf=!shelf;document.querySelector('.list').classList.toggle('shelf',shelf);this.setAttribute('aria-pressed',shelf);this.textContent=shelf?'فهرست':'کارت‌ها'">${shelf?'فهرست':'کارت‌ها'}</button></div>
- <div class="list panel ${shelf?'shelf':''}"><div class="row thead dim"><span>نام فیلمنامه</span><span>ژانر</span><span>نویسنده</span><span>صحنه‌ها</span></div><div id="results"></div></div></section>`
+ <div class="list panel ${shelf?'shelf':''}"><div class="row thead dim"><span>نام فیلمنامه</span><span>صحنه‌ها</span><span>گزارش</span><span>مدیریت</span></div><div id="results"></div></div></section>`
 }
 
 function nav(){return `<nav class="${slim?'slim':''}"><div class="flex between" style="height:46px"><div class="brand">${ic('clapperboard')}</div><h2>اسکریپت‌لب</h2>${I('تغییر عرض منو','layout-right','slim=!slim;render()')}</div>${navItems.map(t=>t===null?'<div class="grow"></div><div class="rule"></div>':typeof t=='string'?'<label>'+t+'</label>':B(t[0],t[1],`go('${t[0]}')`,t[0]==view?'active':'')).join('')}</nav>`}
@@ -195,14 +195,34 @@ function rows(){
  document.getElementById('sortButton').classList.toggle('active',!!sort)
  let arr=projects.filter(a=>[a.name,a.author,a.genre,a.logline].some(t=>t?.includes(q.trim()))&&(!filter||projectGenres(a).includes(filter)))
  if(sort)arr.sort((a,b)=>sort==1?a.name.localeCompare(b.name,'fa'):sort==2?b.scenes.length-a.scenes.length:(a.author||'ییی').localeCompare(b.author||'ییی','fa'))
-results.innerHTML=arr.map(a=>{let i=projects.indexOf(a);return `<div class="row" tabindex="0" onclick="enter(${i})" onkeydown="if(event.target===this&&event.key==='Enter')enter(${i})"><h3><span class="bookSpine" style="background:${a.color}"></span>${esc(a.name)}</h3><span>${esc(a.genre)||'—'}</span><span>${esc(a.author||'—')}</span><span>${fa(a.scenes.length)}</span>${I('گزینه‌ها','more',`event.stopPropagation();options(${i})`)}</div>`}).join('')||'<div class="empty">پروژه‌ای پیدا نشد</div>'}
+results.innerHTML=arr.map(a=>{let i=projects.indexOf(a);return `<div class="row" tabindex="0" onclick="enter(${i})" onkeydown="if(event.target===this&&event.key==='Enter')enter(${i})"><h3><span class="bookSpine" style="background:${a.color}"></span>${esc(a.name)}</h3><span>${fa(a.scenes.length)}</span><span>${a.sourceReport?'<button onclick="event.stopPropagation();parent.openSample('+(a.sourceReport-1)+',&quot;report&quot;)">مشاهده</button>':'—'}</span><button class="manage" onclick="event.stopPropagation();manageBook(${i})">مدیریت</button>${I('گزینه‌ها','more',`event.stopPropagation();options(${i})`)}</div>`}).join('')||'<div class="empty">پروژه‌ای پیدا نشد</div>'}
 
+function projectId(a){return a.sourceReport?'work.'+a.sourceReport:a.savedKey||(a.planId ||= crypto.randomUUID())}
+function bookName(id){return projects.find(a=>projectId(a)===id)?.name}
+function manageBookById(id){
+ const i=projects.findIndex(a=>projectId(a)===id)
+ if(i>=0)manageBook(i)
+ else parent.navigate('projects')
+}
+function manageBook(i){
+ const a=projects[i]
+ if(!parent.manageProject)return enter(i)
+ parent.manageProject(projectId(a),a.name,()=>enter(projects.indexOf(a)))
+}
 function enter(i){folded=false;tab=projects[i].reading?4:0;view='پروژه‌ها';focusMode=false;p=projects[i];slim=true;index=p.last||0;cast=false;render()}
-function options(i){show('گزینه‌های پروژه',B('ویرایش مشخصات','edit','projectForm('+i+')')+B('حذف پروژه','delete-bin',`show('پروژه حذف شود؟',B('تأیید حذف','delete-bin','projects.splice(${i},1);modal.close();render()','primary'))`))}
+async function removeBook(i){
+ const item=projects[i]
+ try{
+  if(item.savedKey)await parent.deletePreviewScript(item.savedKey)
+  if(parent.manageProject)localStorage.removeItem(parent.planPrefixKey(projectId(item)))
+  projects.splice(projects.indexOf(item),1);modal.close();render()
+ }catch{show('حذف انجام نشد','دوباره تلاش کن.')}
+}
+function options(i){show('گزینه‌های پروژه',(projects[i].savedKey?B('ادامه گفتگو','chat-3','modal.close();parent.discuss(projects['+i+'].savedKey)'):'')+B('ویرایش مشخصات','edit','projectForm('+i+')')+B('حذف پروژه','delete-bin',`show('پروژه حذف شود؟',B('تأیید حذف','delete-bin','removeBook(${i})','primary'))`))}
 function projectForm(i){
  const a=projects[i],v=k=>esc(a?.[k]||'')
  show(a?'مشخصات پروژه':'پروژه جدید',`<form class="project" onsubmit="event.preventDefault();saveProject(this,${i})">
- ${a?'':`<label class="upload">${ic('file-text')}<span>وارد کردن فیلمنامه <small>Word (.docx) یا TXT</small></span><input type="file" accept=".docx,.txt" onchange="loadFile(this)"></label>
+ ${a?'':`<label class="upload">${ic('file-text')}<span>وارد کردن فیلمنامه <small>Word، PDF، TXT یا Fountain</small></span><input type="file" accept=".docx,.txt,.fountain,.pdf" onchange="loadFile(this)"></label>
  <div role="status" id="fileStatus"></div>`}
  <label>نام فیلمنامه<input autofocus required maxlength="90" name="titleText" placeholder="عنوان اثر" value="${v('name')}"></label>
  <div class="pair"><label>ژانر<input name="genre" maxlength="70" placeholder="درام، معمایی" value="${v('genre')}"></label>
@@ -214,11 +234,20 @@ function projectForm(i){
  <label>خلاصه داستان<textarea rows="4" name="synopsis" maxlength="5000">${v('synopsis')}</textarea></label></details>
  <div class="flex between"><small>فقط نام فیلمنامه ضروری است.</small><button class="primary" type="submit">${a?'ذخیره':'ساخت و شروع نگارش'}</button></div></form>`)
 }
-function saveProject(f,i){
+async function saveProject(f,i){
  if(!f.titleText.value.trim())return
  let a=projects[i]||f.imported||{scenes:[{title:'صحنه اول',html:'<div class="slug"><br></div>'}],cast:[],color:'#406698'}
  a.name=f.titleText.value.trim()
  for(const key of ['genre','author','logline','era','locationText','synopsis'])a[key]=f.elements.namedItem(key).value.trim()
+ if(a.raw&&typeof parent.savePreviewScript==='function'){
+  const submit=f.querySelector('[type=submit]')
+  submit.disabled=true
+  try{
+   a.savedKey=await parent.savePreviewScript({body:a.raw,title:a.name,genre:a.genre,author:a.author,logline:a.logline,era:a.era,locationText:a.locationText,synopsis:a.synopsis},false)
+   const old=projects.findIndex(item=>item.savedKey===a.savedKey)
+   if(i===undefined&&old>=0)projects.splice(old,1)
+  }catch{submit.disabled=false;submit.textContent='ذخیره نشد، دوباره تلاش کن';return}
+ }
  modal.close();filter=''
  if(i!==undefined)projects.splice(i,1)
  projects.unshift(a)
@@ -243,7 +272,7 @@ const nextKind={slug:'action',speaker:'dialogue',paren:'dialogue',transition:'sl
 function editor(){
  const a=p.scenes[index]
  return `<div class="writer"><header>
- <div class="flex">${B('پروژه‌ها','arrow-right',"go('پروژه‌ها')")}<span class="dim">/</span><h2>${esc(p.name)}</h2>${I('مشخصات پروژه','file-text','projectForm(projects.indexOf(p))')}</div>
+ <div class="flex">${p.savedKey?'<button onclick="parent.discuss(p.savedKey)">ادامه گفتگو</button>':''}${B('پروژه‌ها','arrow-right',"go('پروژه‌ها')")}<span class="dim">/</span><h2>${esc(p.name)}</h2>${I('مشخصات پروژه','file-text','projectForm(projects.indexOf(p))')}</div>
  <div class="flex">${I('راهنمای نگارش','question','guide()')}${I(focusMode?'خروج از تمرکز':'تمرکز',focusMode?'fullscreen-exit':'fullscreen','focusMode=!focusMode;render()')}${B('خروجی PDF','file-pdf-2','printAll()','primary')}</div></header>
  ${focusMode?'':'<div class="tabs"></div><div class="ribbon"></div>'}
  <div class="findbar" hidden><input id="needle" placeholder="جستجو در این صحنه" oninput="searchPos=0;findHits()" onkeydown="if(event.key==='Enter')findHits(event.shiftKey?-1:1)"><small id="matchCount"></small>${I('نتیجه قبلی','arrow-up','findHits(-1)')}${I('نتیجه بعدی','arrow-down','findHits(1)')}<div class="replaceBox"><input id="replacement" placeholder="متن جایگزین">${B('جایگزینی','','replaceHits(false)')}${B('جایگزینی همه','','replaceHits(true)')}</div>${I('بستن جستجو','close','closeFind()')}</div>
@@ -530,6 +559,7 @@ function readScript(raw,fallback=""){
  if(!item.name||!a||item.scenes.some(x=>!x.html))throw Error('عنوان یا متن صحنه‌ها کامل نیست.')
  return item
 }
+if(parent!==window)projects=[]
 projects.unshift(readScript(sample))
 projects[0].logline='لیلا پیش از تخریب ساختمان کودکی‌اش دنبال ادامه پیام ضبط‌شده مادرش می‌گردد.'
 projects[0].locationText='ساختمان آفتاب'
@@ -590,12 +620,12 @@ async function loadFile(input){
  const f=input.form,file=input.files[0],status=f.querySelector('#fileStatus'),btn=f.querySelector('[type=submit]')
  f.imported=null;status.textContent=''
  if(!file)return
- if(file.size>5000000||!/[.](docx|txt)$/i.test(file.name)){status.textContent='فایل DOCX یا TXT تا ۵ مگابایت انتخاب کن.';input.value='';return}
+ if(file.size>5000000||!/[.](docx|txt|fountain|pdf)$/i.test(file.name)){status.textContent='فایل PDF، DOCX، Fountain یا TXT تا ۵ مگابایت انتخاب کن.';input.value='';return}
  btn.disabled=input.disabled=true
  try{
- const raw=/\.docx$/i.test(file.name)?await docText(file):new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+ const raw=typeof parent.importText==='function'?(await parent.importText(file)).body:/\.docx$/i.test(file.name)?await docText(file):new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
  const a=fromText(raw,file.name.replace(/\.[^.]+$/,''))
- f.imported=a
+ a.raw=raw;f.imported=a
  if(!f.titleText.value||f.titleText.value===f.prevName)f.titleText.value=f.prevName=a.name.slice(0,90)
  if(!f.genre.value||f.genre.value===f.prevGenre)f.genre.value=f.prevGenre=a.genre.slice(0,70)
  status.textContent=file.name+' · '+fa(a.scenes.length)+' صحنه'
@@ -630,6 +660,16 @@ function ask(q){
 function moveScene(d){const arr=p.scenes,n=index+d;if(n<0||n>=arr.length)return;arr.splice(n,0,arr.splice(index,1)[0]);index=n;touch();render()}
 
 let shelf=false
+function addStoredScript(item){
+ if(!/^file\.preview\.[0-9a-f]{64}$/.test(item.scope))return
+ if(projects.some(a=>a.savedKey===item.scope))return
+ let book
+ try{book=fromText(item.body,item.title)}
+ catch{book={genre:'',color:'#37697c',scenes:[{title:'متن فیلمنامه',note:'',html:'<div class="action">'+esc(item.body).replaceAll('\n','<br>')+'</div>'}],cast:[]}}
+ for(const field of ['genre','author','logline','era','locationText','synopsis'])if(typeof item[field]==='string')book[field]=item[field]
+ projects.unshift({...book,name:item.title,savedKey:item.scope,raw:item.body})
+ if(!p)render()
+}
 function loadSampleProject(text,titles,names){
  if(projects.some(a=>a.sourceReport))return
  const scenes=text.split('\n# ').slice(1).map((chunk,i)=>{

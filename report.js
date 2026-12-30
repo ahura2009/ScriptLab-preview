@@ -100,7 +100,7 @@ function report(i){
 function start(){
  go('progress')
  let stage=0
- const labels=['آماده‌سازی گزارش نمونه','مرتب‌سازی صحنه‌ها','ترسیم نمودارها']
+ const labels=['آماده‌سازی گزارش','مرتب‌سازی صحنه‌ها','ترسیم نمودارها']
  $('status').textContent=labels[0];$('bar').value=1
  reveal($('progress').querySelector('.loader'),0,8,250)
  timer=setInterval(()=>{

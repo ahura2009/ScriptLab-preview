@@ -82,11 +82,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #52bfff;outline-offset:3p
 <body>
 <main class="authPage">
 <div class="authBox">
-<div class="demo">نسخه نمایشی</div>
+
 <form autocomplete="off">
 <fieldset class="account">
 <h1>ورود</h1>
-<label>شماره نمونه<input type="tel" dir="ltr" value="0900 000 0001" readonly></label>
+<label>شماره ورود<input type="tel" dir="ltr" value="0900 000 0001" readonly></label>
 <div id="extra"></div>
 <button type="submit" id="continue">ورود به داشبورد</button>
 <div class="authLinks"><button id="mode" type="button">ورود با کد</button><a id="switch" href="register.html">ساخت حساب</a></div>
@@ -109,8 +109,8 @@ function render(){
  mode.hidden=register&&!otp
  mode.style.display=mode.hidden?'none':'flex'
  mode.textContent=otp?'بازگشت':'ورود با کد'
- extra.innerHTML=otp?'<label>کد نمونه<input class="otp" dir="ltr" readonly value="123456"></label><small>کد از قبل وارد شده و پیامکی ارسال نمی‌شود.</small>':register?'<small>ثبت‌نام آزمایشی است و حساب واقعی ساخته نمی‌شود.</small>':''
- submit.textContent=otp?'تأیید و ورود':register?'دریافت کد نمونه':'ورود به داشبورد'
+ extra.innerHTML=otp?'<label>کد ورود<input class="otp" dir="ltr" readonly value="123456"></label><small>کد از قبل وارد شده و پیامکی ارسال نمی‌شود.</small>':register?'<small>حساب آنلاین ساخته نمی‌شود.</small>':''
+ submit.textContent=otp?'تأیید و ورود':register?'ادامه':'ورود به داشبورد'
 }
 function toggle(){
  otp=!otp

@@ -88,7 +88,7 @@
 #assistant #prompts button{font-size:14px;border-radius:22px;padding:8px 14px}
 #assistant #prompts button:hover{border-color:var(--primary);color:var(--primary)}
 #assistant #chatForm{border-color:var(--line);border-radius:20px}
-#assistant #chatForm:focus-within{border-color:var(--primary);outline:3px solid var(--selected)}
+
 #assistant #chatForm textarea{flex:1;min-width:0}
 #thread p.asked{border-bottom-left-radius:3px}
 #thread p.answered{border-bottom-right-radius:3px}
@@ -114,3 +114,28 @@
 #castBook,#chatBook{justify-content:space-between}
 #chatInfo{color:var(--muted)}
 #projectRows .mine{white-space:normal}
+
+main #assistant:not([hidden]){display:grid;grid-template-columns:clamp(235px,27%,290px) minmax(0,1fr);max-width:1300px;height:calc(100dvh - 128px);gap:clamp(18px,3vw,54px);min-height:450px}
+.chatRail,.chatBody{display:flex;flex-direction:column;min-height:0;min-width:0;gap:12px}
+.chatRail{border-left:1px solid var(--line);padding-left:18px;overflow:auto}
+.chatRail label{font-size:14px;color:var(--muted);margin-top:10px}
+.chatRail #chatBook{flex:none;font-size:14px;height:48px;overflow:hidden;width:100%;min-width:0;text-overflow:ellipsis;padding-block:10px}
+#assistant #oldThreads{background:transparent;margin:0;padding:0;width:100%;border:0;border-radius:0;overflow:visible;max-height:none}
+#threadList{grid-template-columns:minmax(0,1fr)}
+#threadList button small{font-size:12px}
+#threadList button{padding:10px 12px;line-height:1.6}
+#threadList button:hover{border-color:transparent;background:var(--high)}
+#threadList button span{min-width:0}
+.chatBody{width:100%;max-width:840px;margin:auto;height:100%}
+#thread .answered{background:transparent;padding-inline:0;max-width:96%;font-size:var(--reading,16px)}
+#assistant #thread .asked{margin-right:0;margin-left:auto;border-radius:16px 4px 16px 16px}
+#saveChat:empty{display:none}
+#assistant #chatForm.row,#assistant #chatForm.row:focus-within{border:1px solid var(--outline);border-radius:26px;padding:8px 10px;background:var(--container);gap:8px;align-items:end;box-shadow:none;outline:none}
+#chatForm textarea,#chatForm textarea:focus{border:0!important;box-shadow:none!important;outline:none!important;flex:1;min-width:0;padding:8px;line-height:26px;min-height:42px}
+#chatForm>button{width:42px;height:42px;padding:0;border-radius:50%;font-size:23px;flex-shrink:0}
+#chatPlus{anchor-name:--attach}
+#chatPlus:hover{background:var(--high)}
+#attachMenu{position-anchor:--attach;bottom:calc(anchor(top) + 12px);right:anchor(right)}
+#assistant #prompts button{background:transparent;border:1px solid var(--line)}
+
+#attachMenu{inset:auto;margin:0;padding:8px;min-width:196px;border-radius:14px;border:1px solid var(--outline);background:var(--container);color:var(--ink);bottom:calc(anchor(top) + 12px);right:anchor(right)}

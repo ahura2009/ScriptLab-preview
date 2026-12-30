@@ -1,3 +1,4 @@
+function windowDeskPrefs(){return typeof myPrefs==='undefined'?{enter:true,hints:true}:myPrefs}
 function prefs(save=true){
  $('theme').value=$('paletteMode').value
  tone()
@@ -21,8 +22,8 @@ for(const id of ['reading','paletteMode','calm'])$(id).onchange=()=>prefs()
 media.addEventListener('change',()=>prefs(false))
 
 const chatDrafts=new Map()
-let privateText='',chatKey='',chatGeneration=0
-let pendingQuestion='',chatFileName='',chatReports=null,fileId=''
+let chatKey='',chatGeneration=0
+let pendingQuestion='',chatReports=null
 function discuss(key,q=''){
  chatKey=key;pendingQuestion=q
  navigate('assistant')
@@ -58,7 +59,7 @@ function browserThreads(scope,fileName){
 function accountThreads(id){
  const api=window.signedWorkspace.chat
  return {
-  list:async()=>(await api('chatList',{id})).threads,
+  list:()=>api('chatList',{id}),
   append:(t,turn)=>api('chatAppend',{id,threadId:t?.id,revision:t?.revision,...turn}),
   remove:t=>api('chatDelete',{id,threadId:t.id,revision:t.revision})
  }
@@ -66,86 +67,97 @@ function accountThreads(id){
 async function chatView(reports=chatReports){
  chatReports=reports
  const gen=++chatGeneration
- const books=reports?reports.filter(r=>r.analysis).map(r=>({key:r.id,title:r.title,version:'نسخه '+num(r.revision),r,scope:'report.'+r.id})):
+ const books=reports?reports.filter(r=>r.analysis||r.uploaded).map(r=>({key:r.id,title:r.title,version:'نسخه '+num(r.revision),r,scope:'report.'+r.id})):
  historyRows.map((v,j)=>({key:String(j),title:v.title,version:versionLabel(v),v,scope:'sample.'+(v.k?'fourth':'evie')+'.'+v.i}))
  const question=pendingQuestion
  pendingQuestion=''
  const scope=reports?(await window.signedWorkspace.chat('chatScope').catch(()=>null))?.scope:'preview'
  if(gen!==chatGeneration)return
  const prefix='file.'+scope+'.'
- if(privateText&&fileId.startsWith(prefix))books.push({key:'local',title:chatFileName,version:'متن محلی',scope:fileId})
+ if(!reports){
+  const uploads=await previewScripts().catch(()=>[])
+  if(gen!==chatGeneration)return
+  for(const item of uploads)books.push({key:item.scope,title:item.title,version:'پروژه من',scope:item.scope,body:item.body})
+ }
  if(scope)try{
   const start='scriptlab.chats.v1.'
   for(const key of Object.keys(localStorage)){
    if(!key.startsWith(start+prefix))continue
    const ref=key.slice(start.length)
-   if(ref===fileId)continue
+   if(books.some(b=>b.scope===ref))continue
    const title=JSON.parse(localStorage.getItem(key))?.[0]?.fileName
-   if(typeof title==='string')books.push({key:ref,title,version:'فایل محلی',scope:ref,detached:true})
+   const linked=reports?.find(r=>r.uploaded&&r.id===localStorage.getItem('sl.link.'+ref))
+   if(typeof title==='string')books.push({key:ref,title,version:'گفتگوی محلی',scope:ref,linked,detached:!linked})
   }
  }catch{}
  const last=chatBookmark(reports?'account':'sample')
  const choice=books.find(b=>b.key===chatKey)||books.find(b=>b.scope===last)||books[0]
  chatKey=choice?.key||''
- const local=chatKey==='local',v=choice?.v,analysis=choice?.r?.analysis
+ let privateText=choice?.body
+ const local=!!(privateText||choice?.r?.uploaded||choice?.linked),v=choice?.v,analysis=choice?.r?.analysis
  const detached=choice?.detached
- $('assistant').innerHTML=`<div class="row spread"><h1>دستیار نویسنده</h1>
- <div class="row" id="chatActions" hidden>
- <button class="tonal" id="newChat"><i class="ri-add-line"></i>گفتگوی تازه</button>
- <button class="text" id="pastChats" popovertarget="oldThreads"><i class="ri-history-line"></i>تاریخچه</button>
- <button class="text" id="clearChat" aria-label="پاک کردن گفتگو" title="پاک کردن گفتگو"><i class="ri-delete-bin-line"></i></button>
- <div popover id="oldThreads"><div class="row spread"><h3>تاریخچه گفتگو</h3><button popovertarget="oldThreads" popovertargetaction="hide" aria-label="بستن تاریخچه"><i class="ri-close-line"></i></button></div>
- <small id="historyTitle"></small><input type="search" id="chatSearch" placeholder="جستجو در پرسش‌ها و پاسخ‌ها" aria-label="جستجوی گفتگو"><div id="threadList"></div></div></div></div>
- <div class="row chatContext"><select id="chatBook" aria-label="گزارش مبنا"></select>
- <input id="chatFile" type="file" accept=".txt,.fountain" hidden><button class="border" id="attachChat"><i class="ri-attachment-2"></i>افزودن فایل</button></div>
- <div class="row spread chatStatus"><small id="chatInfo"></small><small id="saveChat" role="status"></small></div>
- <div id="thread" role="log"></div>
- <div id="prompts" class="row"></div>
- <form id="chatForm" class="row" hidden><textarea rows="2" maxlength="4000" aria-label="پرسش" placeholder="درباره فیلمنامه بپرس…"></textarea><button class="solid" aria-label="ارسال"><i class="ri-send-plane-line"></i></button></form>`
- for(const book of books)$('chatBook').add(new Option(book.title+' · '+book.version,book.key))
- $('chatBook').value=chatKey
+ $('assistant').innerHTML=`<div class="chatRail">
+ <button class="tonal" id="newChat"><i class="ri-edit-box-line"></i>گفتگوی جدید</button>
+ <label for="chatBook">پروژه</label><select id="chatBook" aria-label="انتخاب پروژه"></select>
+ <div id="oldThreads"><div class="row spread"><strong>گفتگوها</strong><button id="clearChat" aria-label="حذف گفتگو" title="حذف گفتگوی جاری" disabled><i class="ri-delete-bin-line"></i></button></div>
+ <input type="search" id="chatSearch" placeholder="جستجو در گفتگوها" aria-label="جستجوی گفتگو"><div id="threadList"></div></div></div>
+ <div class="chatBody"><div id="thread" role="log"></div>
+ <div id="prompts" class="row"></div><small id="saveChat" role="status"></small>
+ <input id="chatFile" type="file" accept=".txt,.fountain,.docx,.pdf" hidden>
+ <form id="chatForm" class="row">
+ <button type="button" id="chatPlus" aria-label="ابزارهای گفتگو" popovertarget="attachMenu"><i class="ri-add-line"></i></button>
+ <div popover id="attachMenu"><button type="button" id="attachChat"><i class="ri-attachment-2"></i>افزودن فیلمنامه</button><button type="button" id="pasteChat"><i class="ri-clipboard-line"></i>ورود متن</button><button type="button" id="chooseChat"><i class="ri-folder-3-line"></i>انتخاب پروژه</button></div>
+ <textarea rows="1" maxlength="4000" aria-label="پرسش" placeholder="پیام بنویس…"></textarea>
+ <button type="submit" class="solid" aria-label="ارسال"><i class="ri-arrow-up-line"></i></button></form></div>`
+ $('pasteChat').onclick=()=>{$('attachMenu').hidePopover();navigate('home');source(1)}
+ $('chooseChat').onclick=()=>{$('attachMenu').hidePopover();$('chatBook').focus();$('chatBook').showPicker?.()}
+ for(const book of books)$('chatBook').add(new Option(book.title+(book.v&&versions(book.v.k).length===1?'':' · '+book.version),book.key))
+ $('chatBook').value=chatKey; $('chatBook').title=$('chatBook').selectedOptions[0]?.text||''
  $('chatBook').onchange=e=>{chatKey=e.target.value;chatView()}
- $('demo').textContent=local?'متن محلی':'گفتگوی نمونه'
- if(detached){
-  $('chatInfo').textContent='برای ادامه، فایل همین فیلمنامه را دوباره انتخاب کن.'
-  $('attachChat').textContent='اتصال دوباره فایل'
- }else $('chatInfo').textContent=local?'گفتگو و نقل‌قول‌ها در مرورگر می‌مانند. فایل ذخیره نمی‌شود.':(reports?'ذخیره در حساب شما':'ذخیره در این مرورگر')+' · TXT یا Fountain تا ۱٫۵ مگابایت'
- $('attachChat').onclick=()=>$('chatFile').click()
+ $('demo').hidden=true
+ $('attachChat').onclick=()=>{$('attachMenu').hidePopover();$('chatFile').click()}
  const status=$('saveChat')
  $('chatFile').onchange=async e=>{
   const file=e.target.files[0]
   e.target.value=''
   if(!file)return
-  if(!/\.(txt|fountain)$/i.test(file.name)||file.size>1500000||!file.size){status.textContent='فایل متنی غیرخالی تا ۱٫۵ مگابایت انتخاب کن.';return}
+  const attach=$('attachChat')
+  attach.disabled=true;status.textContent='در حال ذخیره پروژه…'
   try{
-   const text=(await file.text()).trim()
-   if(!text||text.includes('\0'))throw Error()
-   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
-   if(!scope)throw Error()
-   if(gen!==chatGeneration)return
-   const next=prefix+Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
-   if(detached&&next!==choice.scope){status.textContent='محتوای فایل با این گفتگو فرق دارد.';return}
-   fileId=next
-   chatFileName=file.name;privateText=text;chatKey='local';chatView()
-  }catch{status.textContent='فایل خوانده نشد. یک فایل متنی UTF-8 انتخاب کن.'}
+   const data=await importText(file)
+   if(detached&&await scriptKey(data.body,scope)!==choice.scope){status.textContent='محتوای فایل با این گفتگو فرق دارد.';return}
+   if(reports){
+    const saved=await window.signedWorkspace.chat('importScript',data)
+    if(detached)localStorage.setItem('sl.link.'+choice.scope,saved.id)
+    if(gen!==chatGeneration)return
+    chatKey=detached?choice.scope:saved.id
+    chatView([saved,...reports.filter(r=>r.id!==saved.id)])
+   }else{
+    const key=await savePreviewScript(data)
+    if(gen!==chatGeneration)return
+    chatKey=key;chatView()
+   }
+  }catch{status.textContent='ذخیره انجام نشد. فایل متنی تا ۱۰ مگابایت و ۵۰ هزار نویسه انتخاب کن.'}
+  finally{attach.disabled=false}
  }
  if(!choice){
+  $('newChat').hidden=true; $('chatForm').querySelector('textarea').disabled=$('chatForm').querySelector('[type=submit]').disabled=true
   $('chatBook').hidden=true
   $('thread').innerHTML='<div class="chatWelcome"><i class="ri-sparkling-2-line"></i><h2>از کدام متن شروع کنیم؟</h2><p>یک فایل متنی اضافه کن یا اولین گزارش تحلیلت را بساز.</p>'+newAnalysis+'</div>'
   return
  }
- const store=analysis?accountThreads(choice.key):browserThreads(choice.scope,local||detached?choice.title:undefined)
+ const store=choice.r?accountThreads(choice.key):browserThreads(choice.scope,local||detached?choice.title:undefined)
  const mark='last.'+choice.scope
  const draftKey=()=>choice.scope+'.'+(active?.id||'new')
  chatBookmark(reports?'account':'sample',choice.scope)
- const input=$('chatForm').querySelector('textarea'),log=$('thread'),panel=$('oldThreads'),list=$('threadList')
+ const input=$('chatForm').querySelector('textarea'),log=$('thread'),list=$('threadList')
  let rows=[],active=null,busy=false
  function lock(value){
   busy=value
-  for(const id of ['chatBook','attachChat','newChat','pastChats','clearChat'])$(id).disabled=value
+  for(const id of ['chatBook','attachChat','newChat','chatPlus','clearChat'])$(id).disabled=value
   $('newChat').disabled=$('clearChat').disabled=value||!active
   input.disabled=value
-  $('chatForm').querySelector('button').disabled=value
+  $('chatForm').querySelector('[type=submit]').disabled=value;list.inert=value
   $('prompts').querySelectorAll('button').forEach(b=>b.disabled=value)
  }
  function add(text,user=false){
@@ -164,10 +176,10 @@ async function chatView(reports=chatReports){
    label.textContent=row.turns[0].question
    meta.textContent=(active?.id===row.id?'باز · ':'')+num(row.turns.length)+' پرسش · '+new Date(row.updatedAt).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'})
    button.append(label,meta)
-   button.onclick=()=>{panel.hidePopover();open(row);input.focus()}
+   button.onclick=()=>{open(row);input.focus()}
    list.append(button)
   }
-  if(!list.children.length)list.textContent=term?'گفتگویی پیدا نشد.':'اولین پرسشت را بنویس تا گفتگو اینجا ذخیره شود.'
+  if(!list.children.length)list.textContent=term?'گفتگویی پیدا نشد.':'هنوز گفتگویی نداری.'
  }
  function open(thread){
   active=thread||null
@@ -176,24 +188,28 @@ async function chatView(reports=chatReports){
   input.value=chatDrafts.get(draftKey())||''
   if(active){
    for(const t of active.turns){add(t.question,true);add(t.answer)}
-   status.textContent=num(active.turns.length)+' پرسش · ذخیره شده'
+   status.textContent=''
   }else{
-   status.textContent='گفتگوی تازه'
+   status.textContent=''
    log.innerHTML='<div class="chatWelcome"><i class="ri-sparkling-2-line"></i><h2>'+escapeText(choice.title)+'</h2><p>'+(local?'یک عبارت را در متن پیدا کن یا آمار نوشته را ببین.':'از کجای داستان شروع کنیم؟')+'</p></div>'
   }
   log.scrollTop=log.scrollHeight
-  lock(false)
+  lock(false);historyList();resizeInput()
  }
 
  try{
   status.textContent='در حال دریافت گفتگوها…'
-  rows=await store.list()
+  const result=await store.list()
+  rows=choice.r?result.threads:result
+  if(choice.r?.uploaded)privateText=result.sourceText
+  if(choice.linked)privateText=(await accountThreads(choice.linked.id).list()).sourceText
+  if(local&&!privateText)throw Error()
   if(gen!==chatGeneration)return
-  $('chatActions').hidden=$('chatForm').hidden=false
+
   const lastId=chatBookmark(mark)
   open(lastId===''&&!detached?null:rows.find(t=>t.id===lastId)||rows[0])
   if(detached){
-   $('chatForm').hidden=$('newChat').hidden=true
+   $('newChat').hidden=input.disabled=$('chatForm').querySelector('[type=submit]').disabled=true;status.textContent='برای ادامه، همین فایل را دوباره پیوست کن.'
   }
  }catch{
   if(gen!==chatGeneration)return
@@ -202,14 +218,7 @@ async function chatView(reports=chatReports){
   retry.textContent='تلاش دوباره';retry.className='tonal';retry.onclick=()=>chatView();log.append(retry)
   return
  }
- $('historyTitle').textContent=choice.title+' · '+choice.version
  $('chatSearch').oninput=historyList
- panel.onbeforetoggle=e=>{
-  if(e.newState!=='open')return
-  $('chatSearch').value=''
-  historyList()
- }
- panel.ontoggle=e=>{if(e.newState==='open')$('chatSearch').focus()}
  $('newChat').onclick=()=>{open(null);input.focus()}
  $('clearChat').onclick=async()=>{
   if(!active||!confirm('این گفتگو از تاریخچه حذف شود؟'))return
@@ -224,12 +233,17 @@ async function chatView(reports=chatReports){
   }catch{status.textContent='حذف انجام نشد. دوباره تلاش کن.';lock(false)}
  }
  if(detached)return
- const prompts=local?['خلاصه آماری']:analysis?['نقاط قوت','شخصیت‌ها','پیشنهاد بازنویسی','تعلیق صحنه‌ها']:['ریتم چطوره؟','شخصیت‌ها','پیشنهاد بازنویسی',v.k?'مقایسه نسخه‌ها':'پایان چه معنایی داره؟']
+ const prompts=analysis?['نقاط قوت','شخصیت‌ها','پیشنهاد بازنویسی','تعلیق صحنه‌ها']:local?['خلاصه آماری']:['ریتم چطوره؟','شخصیت‌ها','پیشنهاد بازنویسی',v.k?'مقایسه نسخه‌ها':'پایان چه معنایی داره؟']
  for(const prompt of prompts){
   const b=document.createElement('button');b.textContent=prompt;b.onclick=()=>{input.value=prompt;$('chatForm').requestSubmit()};$('prompts').append(b)
  }
- input.oninput=()=>chatDrafts.set(draftKey(),input.value)
- input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chatForm').requestSubmit()}}
+ function resizeInput(){
+  input.style.height='auto'
+  input.style.height=Math.min(160,input.scrollHeight)+'px'
+  $('prompts').hidden=!!active||!!input.value||windowDeskPrefs().hints===false
+ }
+ input.oninput=()=>{chatDrafts.set(draftKey(),input.value);resizeInput()}
+ input.onkeydown=e=>{if(e.key==='Enter'&&(windowDeskPrefs().enter||e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chatForm').requestSubmit()}}
  $('chatForm').onsubmit=async e=>{
   e.preventDefault()
   const q=input.value.trim()
@@ -240,18 +254,18 @@ async function chatView(reports=chatReports){
   add(q,true)
   const pending=log.lastChild
   log.scrollTop=log.scrollHeight
-  status.textContent='در حال پاسخ…'
+  resizeInput();status.textContent='در حال پاسخ…'
   try{
    const messages=(active?.turns||[]).slice(-3).flatMap(t=>[[t.question,true],[t.answer,false]])
    messages.push([q,true])
-   const answer=local?await localReply(q,messages):analysis?fromAnalysis(analysis,q):reportReply(v,q)
+   const answer=analysis&&(!local||/شخصیت|ریتم|دیالوگ|صحنه|بازنویسی|قوت|تعلیق/.test(q))?fromAnalysis(analysis,q):local?await localReply(q,messages,privateText):reportReply(v,q)
    status.textContent='در حال ذخیره…'
    const updated=await store.append(active,{question:q,answer})
    chatDrafts.delete(draftKey())
    chatBookmark(mark,updated.id)
    if(gen!==chatGeneration)return
    rows=[updated,...rows.filter(t=>t.id!==updated.id)]
-   active=updated
+   active=updated;historyList();resizeInput()
    add(answer)
    status.textContent=num(updated.turns.length)+' پرسش · ذخیره شده'
    log.scrollTop=log.scrollHeight
@@ -292,7 +306,7 @@ function reportReply(v,q){
  if(/بازنویسی|بهتر|پیشنهاد|اصلاح/.test(q))return v.note+'\n'+(v.k?'یک بار پایان را بدون جمله آخر لیلا بخوان. آیا برخورد فنجان‌ها به‌تنهایی تغییر او را نشان می‌دهد؟':cvExample.rewrite)
  return versionLabel(v)+' · امتیاز '+num(v.score)+' از ۱۰\n'+v.note
 }
-async function localReply(q,messages){
+async function localReply(q,messages,privateText){
  const paragraphs=privateText.split(/\n+/).filter(Boolean)
  if(q==='خلاصه آماری')return num(privateText.split(/\s+/).length)+' واژه · '+num(paragraphs.length)+' خط غیرخالی'
  const words=normalizeWords(q)

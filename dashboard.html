@@ -1,5 +1,5 @@
 <!doctype html><html data-tone="dark" dir="rtl" lang="fa"><meta charset="utf-8">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="vazirmatn.css"><style>@font-face{font-family:Dana;font-weight:400;font-style:normal;font-display:swap;src:url("./Dana-Regular.woff2") format("woff2")}@font-face{font-family:Dana;font-weight:700;font-style:normal;font-display:swap;src:url("./Dana-Bold.woff2") format("woff2")}</style><title>اسکریپت‌لب | نسخه نمایشی</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="vazirmatn.css"><style>@font-face{font-family:Dana;font-weight:400;font-style:normal;font-display:swap;src:url("./Dana-Regular.woff2") format("woff2")}@font-face{font-family:Dana;font-weight:700;font-style:normal;font-display:swap;src:url("./Dana-Bold.woff2") format("woff2")}</style><title>اسکریپت‌لب</title>
 <link rel="stylesheet" href="remixicon.css">
 <link rel="stylesheet" href="material.css">
 <link rel="stylesheet" href="scrollbars.css">
@@ -77,22 +77,22 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
 
 </aside>
 <main><header class="row spread"><div class="row"><button id="back" aria-label="بازگشت" title="بازگشت" hidden><i class="ri-arrow-right-line"></i></button><strong id="crumb"></strong><span class="badge" id="demo">گزارش نمونه</span></div>
-<div class="row"><button id="theme"></button><a class="userLink" id="exitPreview" href="./" title="خروج از نسخه نمایشی" aria-label="خروج از نسخه نمایشی"><i class="ri-logout-box-r-line"></i></a></div></header>
+<div class="row"><button id="theme" hidden></button><button id="myProfile" aria-label="پروفایل" popovertarget="profileMenu"><i class="ri-user-3-line"></i></button><div popover id="profileMenu"><strong id="myName"></strong><button onclick="this.parentNode.hidePopover();navigate(&quot;settings&quot;)">ویرایش پروفایل</button><a id="exitPreview" href="./">خروج</a></div></div></header>
 <section id="projects" hidden><iframe title="پروژه‌های استودیو" src="studio.html"></iframe></section>
  <style>main:has(#projects:not([hidden])){width:100%;padding:0}main:has(#projects:not([hidden])) header{margin:0 5%}#projects iframe{display:block;width:100%;height:calc(100vh - 64px);border:0}</style><section id="home">
 <h1>تحلیل <span class="electric">فیلمنامه کوتاه</span></h1>
-<p class="intro">بعد از ورود فیلمنامه، امتیاز، ریتم صحنه‌ها و مسیر شخصیت‌ها را در یک گزارش می‌بینی.</p>
+<p class="intro">فیلمنامه را به پروژه‌ها اضافه کن و درباره‌اش گفتگو کن.</p>
 <div class="entry">
 <div class="tabs" id="sources"><button><i class="ri-upload-cloud-line"></i>بارگذاری فایل</button><button><i class="ri-text"></i>نوشتن متن</button></div>
 <div id="source">
-<div id="upload"><input id="file" type="file" accept=".txt,.pdf,.docx" hidden>
-<button class="drop" id="drop"><i class="ri-file-upload-line"></i><span id="filename" aria-live="polite">فایل فیلمنامه را اینجا رها کن</span><small dir="ltr">PDF · Word (DOCX) · TXT</small><span id="browse">انتخاب فایل</span></button></div>
+<div id="upload"><input id="file" type="file" accept=".txt,.fountain,.pdf,.docx" hidden>
+<button class="drop" id="drop"><i class="ri-file-upload-line"></i><span id="filename" aria-live="polite">فایل فیلمنامه را اینجا رها کن</span><small dir="ltr">PDF · Word (DOCX) · TXT · Fountain</small><span id="browse">انتخاب فایل</span></button></div>
 <textarea hidden aria-label="متن فیلمنامه" autocomplete="off" spellcheck="false" placeholder="فیلمنامه‌ات را اینجا بنویس یا بچسبان…"></textarea>
 </div>
-<div id="confirm" class="row spread" hidden><button onclick="resetInput()">پاک کردن</button><button class="solid" onclick="start()">ادامه با گزارش نمونه<i class="ri-arrow-left-line"></i></button></div>
+<div id="confirm" class="row spread" hidden><button onclick="resetInput()">پاک کردن</button><button class="solid" onclick="openImport()">گفتگو درباره متن<i class="ri-arrow-left-line"></i></button></div>
 </div>
-<div class="row spread below"><small class="row"><i class="ri-shield-check-line"></i>فایل خوانده نمی‌شود و متن شما ذخیره یا ارسال نمی‌شود.</small>
-<button class="text" id="sample" onclick="start()"><i class="ri-play-circle-line"></i>شروع تحلیل نمونه</button></div>
+<div class="row spread below"><small class="row"><i class="ri-shield-check-line"></i>فایل فقط در این مرورگر می‌ماند.</small>
+<button class="text" id="sample" onclick="start()"><i class="ri-play-circle-line"></i>تحلیل «مامان، یه هیولا توی کمدمه!»</button></div>
 </section>
 <section class="library" id="dashboard" hidden></section>
 <section class="library" id="reports" hidden></section>
@@ -147,7 +147,11 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
   if(page==='report')openVersion(k,v.i)
   else navigate(page)
  }
- window.addEventListener('load',()=>studioFrame.contentWindow.loadSampleProject(sampleText,film.map(s=>s.title),people.map(p=>p[0])))
+ window.addEventListener('load',async()=>{
+  const studio=studioFrame.contentWindow
+  studio.loadSampleProject(sampleText,film.map(s=>s.title),people.map(p=>p[0]))
+  for(const item of (await previewScripts().catch(()=>[])).reverse())studio.addStoredScript(item)
+ })
  new MutationObserver(syncStudio).observe(document.documentElement,{attributes:true,attributeFilter:['data-tone']})
  </script><script src="short-film.js"></script><script src="coverage.js"></script><script src="report.js"></script><script src="motion.js"></script><script>
 const $=id=>document.getElementById(id)
@@ -166,7 +170,7 @@ function tabs(id,index){
  Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
  indicator($(id))
 }
-</script><script src="workspace.js"></script><script src="library.js"></script><script src="dossiers.js"></script><script src="filters.js"></script><script src="explorer.js"></script><script src="extras.js"></script><script>
+</script><script src="imports.js"></script><script src="workspace.js"></script><script src="library.js"></script><script src="dossiers.js"></script><script src="filters.js"></script><script src="explorer.js"></script><script src="extras.js"></script><link rel="stylesheet" href="desk.css"><script src="desk.js"></script><script>
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>navigate(el.dataset.page))
 for(const [id,fn] of [['sources',source],['topics',report]])Array.from($(id).children).forEach((el,i)=>el.onclick=()=>fn(i))
 document.addEventListener('drop',e=>e.preventDefault())

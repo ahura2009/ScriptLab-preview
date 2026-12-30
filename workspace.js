@@ -108,6 +108,7 @@ function go(id,restore=false){
  if(id==='assistant'&&!personal)chatView()
  else if(id!=='assistant')chatGeneration++
  if(typeof deskHome==='function'){
+  deskLayout(id,from)
   if(id==='dashboard')deskHome()
   if(id==='assistant')$('crumb').textContent=''
   if(id==='planDesk')$('crumb').textContent='مدیریت پروژه'
@@ -119,7 +120,7 @@ function go(id,restore=false){
  if(personal&&['dashboard','reports','cast','assistant'].includes(id)){
   $('demo').hidden=true
   window.signedWorkspace.load(id)
- }else if(!restore)({dashboard:typeof deskHome==="function"?null:dashboardView,reports:reportList,cast:castList})[id]?.()
+ }else if(!restore)({dashboard:typeof deskHome==="function"?null:dashboardView,reports:reportList,cast:typeof castShelf==="function"?castShelf:castList})[id]?.()
  if(id==='progress'||id==='report'){
   editor.value=''
   if($('file')){$('file').value='';pick(null)}

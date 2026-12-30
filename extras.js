@@ -34,10 +34,34 @@ function chatBookmark(key,value){
   return sessionStorage.getItem('sl.chat.'+key)
  }catch{return null}
 }
+function exampleThreads(scope){
+ const dialogs=scope==='sample.evie.0'?[
+ ['نقش صدای جیرجیر در شروع','صدای جیرجیر خندهٔ ایوی را قطع می‌کند. اگر لحظه‌ای بعد از خاموش شدن تبلت مکث کنی، تماشاگر هم مثل او منتظر تکرار صدا می‌ماند.'],
+ ['چرا مادر عینکش را مرتب می‌کند؟','اولین بار از عجله است. بار دوم همین حرکت آشنا، رفتار سرد مادر را ترسناک‌تر می‌کند.'],
+ ['پیشنهاد برای نور اتاق','نور ستاره‌ها را ثابت نگه دار. با باز شدن در، نور راهرو شکل اتاق را عوض می‌کند و پناهگاه ایوی برای اولین بار دیده می‌شود.']
+ ]:scope==='free.preview'?[
+ ['ایده برای یک فیلم کوتاه تک‌لوکیشن','صاحب یک عکاسی در آخرین ساعت کارش عکسی از فردای همان مغازه پیدا می‌کند. چه چیزی در آن عکس می‌تواند تصمیم او برای تعطیلی را عوض کند؟'],
+ ['چطور دیالوگ را کوتاه کنم؟','جمله‌هایی را که فقط تصویر را توضیح می‌دهند حذف کن. یک بار صحنه را با صدای بلند بخوان و ببین کجای آن سکوت جواب بهتری است.']
+ ]:[]
+ return dialogs.map(([question,answer],i)=>({id:'example-'+i,revision:1,updatedAt:new Date(Date.UTC(2026,11,26-i)).toISOString(),turns:[{question,answer}]}))
+}
+async function generalReply(q,messages){
+ let session
+ try{
+  if(window.LanguageModel&&await LanguageModel.availability()==='available'){
+   session=await LanguageModel.create()
+   return await session.prompt('در یک گفتگوی آزاد به فارسی پاسخ بده.\n'+messages.map(([text,user])=>(user?'کاربر: ':'دستیار: ')+text).join('\n'))
+  }
+ }catch{}finally{session?.destroy()}
+ if(/ایده|طرح/.test(q))return 'یک نامه‌رسان آخرین نامهٔ یک محلهٔ در حال تخریب را به نشانی خودش می‌برد. اگر فرستنده کسی باشد که او سال‌ها منتظر بازگشتش بوده، اولین تصمیمش چیست؟'
+ if(/دیالوگ|گفتگو/.test(q))return 'برای هر نفر یک خواسته و یک حرف ناگفته بنویس. بعد صحنه را طوری بازنویسی کن که هر دو برای رسیدن به خواسته‌شان تلاش کنند، بدون اینکه مستقیم اسمش را ببرند.'
+ if(/شخصیت/.test(q))return 'شخصیت را با یک انتخاب معرفی کن. چه چیزی می‌خواهد، برای رسیدن به آن از چه چیزی می‌گذرد و از چه خطی عبور نمی‌کند؟'
+ return 'مدل محلی این مرورگر در دسترس نیست. فعلاً می‌تونم برای ایده، شخصیت‌پردازی و دیالوگ تمرین پیشنهاد بدم.'
+}
 function browserThreads(scope,fileName){
  const key='scriptlab.chats.v1.'+scope
  function read(){
-  const rows=JSON.parse(localStorage.getItem(key)||'[]')
+  const rows=JSON.parse(localStorage.getItem(key)||'null')??exampleThreads(scope)
   if(!Array.isArray(rows)||rows.some(t=>!t?.id||!Array.isArray(t.turns)||!t.turns.length||
     t.turns.some(pair=>typeof pair?.question!=='string'||typeof pair.answer!=='string')))throw Error('تاریخچه این مرورگر خوانده نشد.')
   return rows
@@ -50,7 +74,7 @@ function browserThreads(scope,fileName){
   const updated=turn?{fileName,id:old?.id||crypto.randomUUID(),updatedAt:new Date().toISOString(),
     revision:(old?.revision||0)+1,turns:[...(old?.turns||[]),turn]}:null
   if(updated)rest.unshift(updated)
-  if(rest.length)localStorage.setItem(key,JSON.stringify(rest))
+  if(rest.length||exampleThreads(scope).length)localStorage.setItem(key,JSON.stringify(rest))
   else localStorage.removeItem(key)
   return updated
  }
@@ -90,6 +114,7 @@ async function chatView(reports=chatReports){
    if(typeof title==='string')books.push({key:ref,title,version:'گفتگوی محلی',scope:ref,linked,detached:!linked})
   }
  }catch{}
+ if(!reports)books.push({key:'free',title:'گفتگوی آزاد',scope:'free.preview',free:true})
  const last=chatBookmark(reports?'account':'sample')
  const choice=books.find(b=>b.key===chatKey)||books.find(b=>b.scope===last)||books[0]
  chatKey=choice?.key||''
@@ -98,10 +123,11 @@ async function chatView(reports=chatReports){
  const detached=choice?.detached
  $('assistant').innerHTML=`<div class="chatRail">
  <button class="tonal" id="newChat"><i class="ri-edit-box-line"></i>گفتگوی جدید</button>
+ <button id="freeChat" class="text" ${reports?"hidden":""}><i class="ri-chat-new-line"></i>آغاز گفتگوی آزاد</button>
  <label for="chatBook">پروژه</label><select id="chatBook" aria-label="انتخاب پروژه"></select>
- <div id="oldThreads"><div class="row spread"><strong>گفتگوها</strong><button id="clearChat" aria-label="حذف گفتگو" title="حذف گفتگوی جاری" disabled><i class="ri-delete-bin-line"></i></button></div>
- <input type="search" id="chatSearch" placeholder="جستجو در گفتگوها" aria-label="جستجوی گفتگو"><div id="threadList"></div></div></div>
- <div class="chatBody"><div id="thread" role="log"></div>
+ <div id="oldThreads"><div class="row spread"><strong>گفتگوهای اخیر</strong><button id="toggleHistory" aria-label="جستجوی گفتگوها" aria-expanded="false"><i class="ri-search-line"></i></button></div>
+ <input type="search" id="chatSearch" hidden placeholder="جستجو در گفتگوها" aria-label="جستجوی گفتگو"><div id="threadList"></div></div></div>
+ <div class="chatBody"><div class="threadActions"><button id="clearChat" hidden>حذف این گفتگو</button></div><div id="thread" role="log"></div>
  <div id="prompts" class="row"></div><small id="saveChat" role="status"></small>
  <input id="chatFile" type="file" accept=".txt,.fountain,.docx,.pdf" hidden>
  <form id="chatForm" class="row">
@@ -111,7 +137,15 @@ async function chatView(reports=chatReports){
  <button type="submit" class="solid" aria-label="ارسال"><i class="ri-arrow-up-line"></i></button></form></div>`
  $('pasteChat').onclick=()=>{$('attachMenu').hidePopover();navigate('home');source(1)}
  $('chooseChat').onclick=()=>{$('attachMenu').hidePopover();$('chatBook').focus();$('chatBook').showPicker?.()}
- for(const book of books)$('chatBook').add(new Option(book.title+(book.v&&versions(book.v.k).length===1?'':' · '+book.version),book.key))
+ if(choice?.free)$('chatBook').add(new Option('انتخاب پروژه','free'))
+ $('freeChat').onclick=()=>{chatBookmark('last.free.preview','');discuss('free')}
+ $('toggleHistory').onclick=()=>{
+  const f=$('chatSearch')
+  f.hidden=!f.hidden;$('toggleHistory').setAttribute('aria-expanded',String(!f.hidden))
+  if(f.hidden){f.value='';f.oninput?.()}else f.focus()
+ }
+ $('chatSearch').onkeydown=e=>{if(e.key==='Escape')$('toggleHistory').click()}
+ for(const book of books)if(!book.free)$('chatBook').add(new Option(book.title+(book.v&&versions(book.v.k).length===1?'':' · '+book.version),book.key))
  $('chatBook').value=chatKey; $('chatBook').title=$('chatBook').selectedOptions[0]?.text||''
  $('chatBook').onchange=e=>{chatKey=e.target.value;chatView()}
  $('demo').hidden=true
@@ -154,8 +188,8 @@ async function chatView(reports=chatReports){
  let rows=[],active=null,busy=false
  function lock(value){
   busy=value
-  for(const id of ['chatBook','attachChat','newChat','chatPlus','clearChat'])$(id).disabled=value
-  $('newChat').disabled=$('clearChat').disabled=value||!active
+  for(const id of ['chatBook','attachChat','newChat','chatPlus','clearChat','freeChat'])$(id).disabled=value
+  $('clearChat').hidden=!active
   input.disabled=value
   $('chatForm').querySelector('[type=submit]').disabled=value;list.inert=value
   $('prompts').querySelectorAll('button').forEach(b=>b.disabled=value)
@@ -191,7 +225,7 @@ async function chatView(reports=chatReports){
    status.textContent=''
   }else{
    status.textContent=''
-   log.innerHTML='<div class="chatWelcome"><i class="ri-sparkling-2-line"></i><h2>'+escapeText(choice.title)+'</h2><p>'+(local?'یک عبارت را در متن پیدا کن یا آمار نوشته را ببین.':'از کجای داستان شروع کنیم؟')+'</p></div>'
+   log.innerHTML='<div class="chatWelcome"><i class="ri-sparkling-2-line"></i><h2>'+escapeText(choice.title)+'</h2><p>'+(choice.free?'امروز درباره چی صحبت کنیم؟':local?'یک عبارت را در متن پیدا کن یا آمار نوشته را ببین.':'از کجای داستان شروع کنیم؟')+'</p></div>'
   }
   log.scrollTop=log.scrollHeight
   lock(false);historyList();resizeInput()
@@ -207,7 +241,7 @@ async function chatView(reports=chatReports){
   if(gen!==chatGeneration)return
 
   const lastId=chatBookmark(mark)
-  open(lastId===''&&!detached?null:rows.find(t=>t.id===lastId)||rows[0])
+  open(lastId===''&&!detached?null:rows.find(t=>t.id===lastId)||rows.find(t=>!t.id.startsWith("example-")))
   if(detached){
    $('newChat').hidden=input.disabled=$('chatForm').querySelector('[type=submit]').disabled=true;status.textContent='برای ادامه، همین فایل را دوباره پیوست کن.'
   }
@@ -233,7 +267,7 @@ async function chatView(reports=chatReports){
   }catch{status.textContent='حذف انجام نشد. دوباره تلاش کن.';lock(false)}
  }
  if(detached)return
- const prompts=analysis?['نقاط قوت','شخصیت‌ها','پیشنهاد بازنویسی','تعلیق صحنه‌ها']:local?['خلاصه آماری']:['ریتم چطوره؟','شخصیت‌ها','پیشنهاد بازنویسی',v.k?'مقایسه نسخه‌ها':'پایان چه معنایی داره؟']
+ const prompts=choice.free?['ایده برای فیلم کوتاه','ساخت شخصیت','تمرین دیالوگ']:analysis?['نقاط قوت','شخصیت‌ها','پیشنهاد بازنویسی','تعلیق صحنه‌ها']:local?['خلاصه آماری']:['ریتم چطوره؟','شخصیت‌ها','پیشنهاد بازنویسی',v.k?'مقایسه نسخه‌ها':'پایان چه معنایی داره؟']
  for(const prompt of prompts){
   const b=document.createElement('button');b.textContent=prompt;b.onclick=()=>{input.value=prompt;$('chatForm').requestSubmit()};$('prompts').append(b)
  }
@@ -258,7 +292,7 @@ async function chatView(reports=chatReports){
   try{
    const messages=(active?.turns||[]).slice(-3).flatMap(t=>[[t.question,true],[t.answer,false]])
    messages.push([q,true])
-   const answer=analysis&&(!local||/شخصیت|ریتم|دیالوگ|صحنه|بازنویسی|قوت|تعلیق/.test(q))?fromAnalysis(analysis,q):local?await localReply(q,messages,privateText):reportReply(v,q)
+   const answer=choice.free?await generalReply(q,messages):analysis&&(!local||/شخصیت|ریتم|دیالوگ|صحنه|بازنویسی|قوت|تعلیق/.test(q))?fromAnalysis(analysis,q):local?await localReply(q,messages,privateText):reportReply(v,q)
    status.textContent='در حال ذخیره…'
    const updated=await store.append(active,{question:q,answer})
    chatDrafts.delete(draftKey())

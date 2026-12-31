@@ -28,25 +28,14 @@ button:hover i{translate:none!important}
 #settings input:checked{background:var(--action);justify-content:flex-end}
 #defaults{margin-top:20px}
 main:has(#dashboard:not([hidden])){width:100%;padding:0 clamp(28px,4vw,82px) 26px}
-#dashboard:not([hidden]){display:grid;max-width:none;grid-template-rows:auto minmax(210px,1.4fr) auto minmax(145px,1fr) auto;gap:clamp(14px,2.3vh,30px);min-height:calc(100dvh - 114px);margin:0}
 #dashboard :is(h1,h2,h3){margin:0}
-.dashStart,.recentAnalysis button,.revision{border:1px solid var(--line);border-radius:18px;background:var(--container);text-align:right}
-.dashStart{background:linear-gradient(112deg,#082756,#06162e 72%);color:white;display:flex;align-items:center;justify-content:space-between;padding:18px 4%;gap:16px;overflow:hidden}
-#dashboard .dashStart h2{font-size:clamp(24px,2vw,36px);line-height:1.55}
-.dashStart p{color:#c6d9f6;line-height:1.8;margin:8px 0 22px}
-.dashStart .text{color:#a7d7ff}
-.dashStart svg{width:38%;max-height:32vh}
 #startAnalysis{background:#1671f4;color:white;font-size:17px;padding:14px 22px}
 #startAnalysis:hover{background:#0759d4}
 .recentAnalysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .recentAnalysis button{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:20px 24px;gap:12px}
 .recentAnalysis h3{font-size:21px}
-.recentAnalysis .ri-arrow-left-line,.revision>i,.revision b{color:var(--primary)}
-.recentAnalysis button:hover,.revision:hover{background:var(--high);border-color:var(--outline)}
-.revision{padding:18px 24px;justify-content:start;gap:18px;white-space:normal}
-.revision>i{font-size:26px}
-.revision b{margin-inline-start:auto}
-.revision small{display:block;color:var(--muted)}
+.recentAnalysis .ri-arrow-left-line{color:var(--primary)}
+.recentAnalysis button:hover{background:var(--high);border-color:var(--outline)}
 #planDesk{max-width:960px;margin:auto;overflow-wrap:anywhere}
 .blockTitle{margin:28px 0 16px}
 main:has(#assistant:not([hidden])){width:100%;padding:0;position:relative}
@@ -87,8 +76,8 @@ body main #assistant:not([hidden]){display:grid;grid-template-columns:clamp(250p
 #tracePlot{position:relative;margin:12px 0}
 #tracePlot svg{width:100%;display:block}
 #tracePlot text{fill:var(--ink);text-anchor:middle;font-size:14px}
-#tracePlot button{position:absolute;top:0;bottom:0;transform:translateX(-50%);background:transparent}
-#tracePlot button:hover,#tracePlot [aria-pressed=true]{background:color-mix(in srgb,var(--primary) 6%,transparent)}
+#tracePlot button{position:absolute;top:0;bottom:0;translate:-50% 0;transform:none!important;padding:0;border-radius:6px;background:transparent}
+#tracePlot button:hover,#tracePlot [aria-pressed=true]{background:color-mix(in srgb,var(--primary) 15%,transparent)}
 #traceDetail{display:block;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
 #dossier table{width:100%;border-collapse:collapse}
 #dossier table :is(th,td){text-align:right;padding:14px;border-bottom:1px solid var(--line);white-space:normal;line-height:1.8}
@@ -120,4 +109,4 @@ body main #assistant:not([hidden]),body main #dashboard:not([hidden]){padding-to
 #assistant #threadList button small{font-size:13px}
 #assistant .chatRail #threadList button{padding:9px 10px}
 #assistant .chatRail #threadList button span{font-size:15px}
-@media(max-height:760px){#profileSheet .profileFields textarea{height:58px;min-height:52px}#profileForm{gap:8px}.profileFields{gap:6px 12px}.dashStart svg{max-height:24vh}#dashboard:not([hidden]){gap:12px;grid-template-rows:auto minmax(190px,1.4fr) auto minmax(130px,1fr) auto}.recentAnalysis button{padding-block:14px}}
+@media(max-height:760px){#profileSheet .profileFields textarea{height:58px;min-height:52px}#profileForm{gap:8px}.profileFields{gap:6px 12px}.dashStart svg{max-height:24vh}.recentAnalysis button{padding-block:14px}}

@@ -51,12 +51,18 @@ function castList(reports=null){
   b.members.forEach((c,i)=>{
    if(!normalize(c.name+(c.role||'')).includes(normalize(search.value)))return
    const card=document.createElement('article')
-   card.innerHTML='<div class="row"><b class="initial">'+escapeText(c.name[0])+'</b><div><h3>'+escapeText(c.name)+'</h3><small>'+(reports?'نسخه '+num(b.report.revision):c.role+' · '+num(c.scenes)+' صحنه')+'</small></div></div><p>'+escapeText(c.arc)+'</p><div class="row spread"><button class="text">'+(reports?'خروجی TXT':'بررسی')+'<i class="ri-'+(reports?'download':'arrow-left')+'-line"></i></button></div>'
+   card.innerHTML='<div class="row">'+avatar(reports?'report-'+b.key+'-'+i:sampleKey(+b.key,i))+'<div><h3>'+escapeText(c.name)+'</h3><small>'+(reports?'نسخه '+num(b.report.revision):c.role+' · '+num(c.scenes)+' صحنه')+'</small></div></div><p>'+escapeText(c.arc)+'</p><div class="row spread"><button class="text">'+(reports?'خروجی TXT':'بررسی')+'<i class="ri-'+(reports?'download':'arrow-left')+'-line"></i></button></div>'
    card.querySelector('.text').onclick=()=>{
     if(!reports)return showPerson(+b.key,i)
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([b.title+'\\n'+c.name+'\\n'+c.arc],{type:'text/plain;charset=utf-8'}))
     a.download=c.name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   }
+   if(reports){
+    const check=document.createElement('button')
+    check.className='tonal';check.textContent='بررسی شخصیت'
+    check.onclick=()=>privatePerson(b.report,i)
+    card.lastElementChild.prepend(check)
    }
    grid.append(card)
   })
@@ -73,11 +79,12 @@ function showPerson(k,i){
  const group=(title,start,end)=>'<section><h3>'+title+'</h3><dl>'+fields.slice(start,end).map((field,j)=>'<dt>'+field+'</dt><dd>'+escapeText(data[start+j]||'—')+'</dd>').join('')+'</dl></section>'
  $('dossier').innerHTML=`<div class="row spread"><h1>${w.title}</h1><button class="text" onclick="navigate('cast')">تغییر فیلمنامه<i class="ri-arrow-down-s-line"></i></button></div>
  <div class="folder"><div class="roster"><input type="search" aria-label="جستجوی نام" placeholder="جستجوی نام" oninput="searchCast(this)"><div>${w.cast.map(([n,r],j)=>`<button aria-pressed="${i===j}" onclick="showPerson(${k},${j})">${n}<small>${r}</small></button>`).join('')}</div><small hidden>نامی پیدا نشد</small></div>
- <article><div class="row spread"><h2>${name} <small> · ${role}</small></h2><div class="row"><button id="editBio" class="tonal" onclick="editBio(${k},${i})"><i class="ri-pencil-line"></i>ویرایش</button><button id="exportBio" class="border" onclick="exportBio(${k},${i})"><i class="ri-download-line"></i>خروجی TXT</button></div></div>
- <small id="saveStatus" role="status"></small>
+ <article><div class="row spread">${avatar(sampleKey(k,i))}<h2>${name}</h2>${photoButton()}<div class="row"><button id="editBio" class="tonal" onclick="editBio(${k},${i})"><i class="ri-pencil-line"></i>ویرایش</button><button id="exportBio" class="border" onclick="exportBio(${k},${i})"><i class="ri-download-line"></i>خروجی TXT</button></div></div>
+ <small id="saveStatus" role="status"></small>${scorePanel(sampleMarks(k,i))}
  ${group('مشخصات فردی',0,5)}${group('انگیزه و جهان درونی',5,9)}${group('رفتار و ارتباط',9,12)}${group('نقش در داستان',12,15)}
  <section><h3>حضور در صحنه‌ها</h3><div class="row beatLinks">${scenes.map(n=>k?num(n):'<button class="text" onclick="openScene('+(n-1)+')">'+num(n)+' · '+film[n-1].title+'</button>').join(' ')}</div></section>
  </article></div>`
+ bindPhoto($('dossier'),sampleKey(k,i),{k,i})
  if($('dossier').hidden)go('dossier')
  else{scrollTo(0,0);reveal($('dossier').querySelector('article'),0,8)}
 }

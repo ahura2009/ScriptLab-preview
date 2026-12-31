@@ -2,59 +2,65 @@
 <html lang="fa" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="vazirmatn.css"><style>@font-face{font-family:Dana;font-weight:400;font-style:normal;font-display:swap;src:url("./Dana-Regular.woff2") format("woff2")}@font-face{font-family:Dana;font-weight:700;font-style:normal;font-display:swap;src:url("./Dana-Bold.woff2") format("woff2")}</style><style>.authPage{--line:#25364e;--bg:#060b14;--dim:#a7bad1;--blue:#52bfff;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#0a2445,transparent 58%),var(--bg);color:#eff7ff;font:16px/1.85 Dana,Vazirmatn,Tahoma;padding:36px}
-.authBox,.account dialog{background:#0b1525;color:inherit;width:min(410px,100%);border:1px solid var(--line);border-radius:22px;padding:32px;animation:arrive .32s ease-out}
-.authBox.wide{width:min(720px,100%)}
-.account{padding:0;border:0;margin:0;min-width:0}
-.account h1,.account h2{font-size:26px;margin-bottom:24px}
-.account p{color:var(--dim);font-size:15px;margin:6px 0 20px}
-.account label{display:block;border:0;padding:0;background:none;color:inherit;font-size:15px;outline:none}
-.account input,.account textarea{display:block;width:100%;margin-top:7px;line-height:1.75;color:#f5fbff;font:inherit;background:var(--bg);border:1px solid #334864;border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-.account input:focus,.account textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #149eff20}
-.account button,.account a{color:var(--blue);justify-content:center;text-decoration:none;padding:9px 5px}
-.account button:hover,.account a:hover{color:white}
-.account button:disabled{opacity:.6;cursor:default}
-.account button[type=submit]{width:100%;margin-block:16px 6px;background:#0664e9;color:white;font-weight:bold;padding:11px;border-radius:10px}
-.account button[type=submit]:hover{background:#1374fc}
-.authLinks,.account>div{display:flex;justify-content:space-between;font-size:15px;gap:12px;flex-wrap:wrap}
-.account [role=status]{color:#ffcca7;margin:10px 0 0}
-.account .otp{font:22px monospace;letter-spacing:10px;text-align:center}
-.secret{position:relative}
-.secret button{position:absolute;right:4px;top:3px;padding:10px}
-.secret input{padding-right:46px}
-.account dialog::backdrop{background:#010610cc}
-@keyframes arrive{from{transform:translateY(12px);opacity:.2}}
-@media(prefers-reduced-motion:reduce){.authBox,.account dialog{animation:none}}
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="vazirmatn.css"><style>@font-face{font-family:Dana;font-weight:400;font-style:normal;font-display:swap;src:url("./Dana-Regular.woff2") format("woff2")}@font-face{font-family:Dana;font-weight:700;font-style:normal;font-display:swap;src:url("./Dana-Bold.woff2") format("woff2")}</style><style>.authPage {
+ --dim:#a4b1c9;--line:#283245;--blue:#70baff;
+ display:grid;place-items:center;min-height:100vh;min-height:100svh;
+ position:relative;isolation:isolate;overflow:hidden;padding:28px 18px;
+ color:#f5f8ff;color-scheme:dark;font:16px/1.7 Dana,Vazirmatn,Tahoma,sans-serif;
+ background:radial-gradient(ellipse at 50% 45%,#0e2043,transparent 62%),#050914
+}
+.authPage .film{position:absolute;inset:0;width:100%;height:100%;opacity:.38;z-index:-2;pointer-events:none}
+.authPage:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 70%,#075fff24,transparent 33%),radial-gradient(ellipse at 90% 30%,#056bff21,transparent 36%)}
+.authBox{width:min(426px,100%);min-width:0;padding:36px 36px 30px;border-radius:26px;border:1px solid #25334c;background:#0c1424;overflow:clip;animation:authStep .4s ease-out}
+.account{margin:0;border:0;min-width:0;padding:0}
+.account i{font-size:19px;line-height:1;color:inherit;margin:0}
+.account button,.account a{justify-content:center;gap:7px;padding:0;border:0;text-decoration:none;color:var(--blue);background:none;transition:color .18s,background-color .2s,transform .18s}
+.account button:enabled:active{transform:scale(.98)}
+.account button:disabled{cursor:default}
+.account button:focus-visible,.account a:focus-visible{outline:2px solid #adbed8;outline-offset:3px}
+.authMark{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#112b51;color:#65baff;margin:0 auto 14px}
+.authMark i{font-size:32px}
+.account h1{font-size:26px;line-height:1.55;text-align:center;margin:0 0 26px}
+.authMode{display:flex;position:relative;isolation:isolate;background:#060d19;padding:4px;border-radius:14px;margin-bottom:24px}
+.authMode:before{content:"";position:absolute;inset:4px 4px 4px auto;width:calc(50% - 4px);background:#1b2b44;border-radius:10px;z-index:-1;transition:transform .32s cubic-bezier(.2,.85,.25,1)}
+.authMode[data-password=true]:before{transform:translateX(-100%)}
+.authMode button{width:50%;height:41px;color:var(--dim);font-size:14px}
+.authMode button[aria-pressed=true],.authMode button:hover{color:white}
+.authMode button[aria-pressed=true] i{color:var(--blue)}
+.account label{display:block;margin:0;padding:0;outline:0;border:0;background:none;font-size:15px;color:#e0e8f8}
+.authInput,.otpRow>span{border-radius:13px;background:#080f1c;border:1px solid #30405a;transition:border-color .2s,background .2s}
+.authInput{display:flex;align-items:center;gap:12px;height:55px;margin-top:8px;padding-inline:15px;color:#93a6c2}
+.authInput:focus-within,.otpRow:focus-within>span[data-current=true]{border-color:#899ab3;background:#0b1422;color:#e0ebff}
+.authInput input{font:17px/1.6 Dana,Vazirmatn,Tahoma,sans-serif;letter-spacing:1.1px;color:#f2f6ff;min-width:0;height:100%;padding:0;border:none;outline:none;text-align:left;background:none}
+.authInput input::placeholder{color:#72829b}
+.authInput input:autofill{-webkit-text-fill-color:#f2f6ff;box-shadow:inset 0 0 0 100px #0b1422}
+.authInput button{color:var(--dim);width:38px;height:38px}
+.passField{margin-top:16px;animation:authStep .25s ease-out}
+.account [role=status]{font-size:14px;color:var(--dim);margin:10px 0 0;animation:authStep .24s ease}
 .account [role=status]:empty{display:none}
-.authLinks{margin-top:10px}
-.authLinks a{margin-inline-start:auto}
-.account .secret i{margin:0;color:var(--blue)}
-.authPage{background:radial-gradient(ellipse at 50% 25%,#09213e,transparent 58%),#040811}
-.authBox{background:#091322;border-color:#1a3050}
-.account input{border-radius:12px}
-.account button[type=submit]{margin-top:8px}
-.authBox{overflow:clip;transition:border-color .22s}
-.authBox:focus-within{border-color:#28496d}
-.account{--shift:-15px;animation:authStep .3s cubic-bezier(.2,.8,.2,1)}
-.account[data-reverse=true]{--shift:15px}
-.account [role=status]:not(:empty){animation:authMessage .22s ease-out}
-.account button,.account a{transition:background-color .18s,color .18s,opacity .18s}
-.account button[type=submit]{position:relative;overflow:hidden;gap:8px}
-.account button[type=submit]:active{background:#0051c7}
-.account button[type=submit] i{color:inherit;margin:0}
-.account button[type=submit]:disabled{opacity:1}
-.account [type=submit] .ri-loader-4-line{animation:authSpin .85s linear infinite}
-.authBox[data-success=true] button[type=submit]{background:#08775e}
-.authBox[data-success=true] .ri-check-line{animation:authMessage .19s ease-out}
-.authLinks a{position:relative}
-.authLinks a:after{content:'';position:absolute;inset:auto 5px 5px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .22s}
-.authLinks a:is(:hover,:focus-visible):after{transform:scaleX(1)}
-@keyframes authStep{from{opacity:0;transform:translateX(var(--shift))}}
-@keyframes authMessage{from{opacity:0;transform:translateY(6px)}}
+.account [data-error=true]{color:#ffa6a6}
+.account button[type=submit]{width:100%;height:52px;background:#156cf4;color:white;font-weight:700;border-radius:13px;margin-top:22px;gap:10px}
+.account button[type=submit]:enabled:hover{background:#287dff}
+.account button[type=submit]:enabled:active{background:#0b56cd}
+.authBox[data-success=true] button[type=submit]{background:#09755d}
+.authFooter,.destination{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--dim);margin-top:23px}
+.authFooter a{font-weight:bold}
+.authFooter a:hover,.account button:not([type=submit]):enabled:hover{color:white}
+.authFooter button:disabled{color:var(--dim)}
+.destination{margin:-14px 0 24px;gap:14px}
+.destination bdi{letter-spacing:1px}
+.destination button{font-size:14px}
+.destination i{font-size:16px}
+.otpRow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative;margin-top:9px}
+.otpRow>span{display:grid;place-items:center;height:56px;font-size:23px;font-weight:700}
+.otpRow input{position:absolute;inset:0;height:100%;opacity:0;cursor:text;font-size:18px}
+.account form{animation:authStep .28s ease-out}
+.account .ri-loader-4-line{animation:authSpin .8s linear infinite}
+@keyframes authStep{from{opacity:0;transform:translateY(7px)}}
 @keyframes authSpin{to{transform:rotate(360deg)}}
-.authPage.quiet *,.authPage.quiet *:after{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.authPage *,.authPage *:after{animation:none!important;transition:none!important}}
-
+@media(max-width:500px){.authBox{padding:28px 20px 24px}.authMode button{font-size:13px}.otpRow{gap:5px}.otpRow>span{height:48px}.authPage .film{opacity:.22}.authMode i{font-size:16px}}
+.authPage.quiet *,.authPage.quiet *:before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.authPage *,.authPage *:before{animation:none!important;transition:none!important}}
 </style><title>ورود | اسکریپت‌لب</title>
 <link rel="stylesheet" href="remixicon.css">
 <link rel="stylesheet" href="scrollbars.css">

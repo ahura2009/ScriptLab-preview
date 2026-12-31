@@ -26,29 +26,7 @@ function deskLinks(){
  return '<div class="deskLinks">'+[['projects','folder-3','پروژه‌ها','ادامه نگارش'],['cast','group','شخصیت‌ها','مرور پرونده‌ها'],['assistant','sparkling-2','دستیار','گفتگو درباره متن']].map(([page,icon,title,action])=>
  '<button onclick="navigate(\''+page+'\')"><i class="ri-'+icon+'-line"></i><span>'+title+'<small>'+action+'</small></span><i class="ri-arrow-left-s-line"></i></button>').join('')+'</div>'
 }
-function dashboardView(){
- const last=historyRows[0]
- $('dashboard').innerHTML=`<div class="row spread"><h1>داشبورد</h1>${newAnalysis}</div>
- <div class="dashHero nightCover"><div>
- <small>آخرین تحلیل　 /　 ${last.date}</small><h2>${last.title}</h2>
- <div class="row">${scoreText(last.score)}<span>دیوید براگ　 ·　 ترسناک</span></div>
- <div class="row heroActions"><button class="solid" onclick="openVersion(0,0)">مشاهده گزارش<i class="ri-arrow-left-line"></i></button>
- <button onclick="discuss('0')"><i class="ri-sparkling-2-line"></i>پرسش از دستیار</button></div></div>
- <svg viewBox="0 0 360 224" aria-hidden="true">
- <defs><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#6acfff"/><stop offset="1" stop-color="#188dff" stop-opacity="0"/></linearGradient></defs>
- <path d="M0 178H360" stroke="#356798"/>
- <path fill="#061326" stroke="#509be5" d="M131 178V38H232V178Z"/>
- <path fill="#102c57" stroke="#2f71af" d="M137 178V44H180V178Z"/>
- <path fill="#2075be" d="M180 44H226V178H180Z"/>
- <path fill="#85e3ff" d="M180 44H190V178H180Z"/>
- <path fill="#071125" stroke="#3584cc" d="M190 56L226 44V178L190 188Z"/>
- <circle cx="197" cy="122" r="2" fill="#8bcfff"/>
- <path fill="url(#beam)" d="M180 178H190L91 224H6Z"/>
- ${[[75,95],[271,55],[309,119],[112,32],[50,151],[252,144],[72,52],[287,90],[96,124]].map(([x,y],i)=>'<path fill="#81cfff" transform="translate('+x+' '+y+') scale('+(i%3===0?1:.48)+')" d="M0 -8L2 -2 8 0 2 2 0 8 -2 2 -8 0 -2 -2Z"/>').join('')}</svg></div>
- ${document.getElementById('projects')?deskLinks():''}
- <div class="row spread"><h2>گزارش‌های اخیر</h2><button class="text" onclick="navigate('reports')">همه گزارش‌ها<i class="ri-arrow-left-line"></i></button></div>
- ${reportRows(historyRows.slice(0,3))}`
-}
+function dashboardView(){sampleDashboard()}
 function reportList(){
  $('reports').innerHTML=`<div class="row spread"><h1>گزارش‌ها</h1>${newAnalysis}</div>
  <div class="tools row"><label><i class="ri-search-line"></i><input id="findReport" type="search" placeholder="جست‌وجوی عنوان، ژانر یا نسخه" aria-label="جستجوی گزارش" oninput="filterReports()"></label>
@@ -66,7 +44,7 @@ function openVersion(k,i){
  <section class="grades"><div><small>امتیاز کلی</small><div class="grade">${scoreText(v.score)}</div></div>
  <div class="criteria">${scores.map(([name],j)=>`<div><div class="row spread">${name}<b>${num(v.points[j])}</b></div><meter max="10" value="${v.points[j]}"></meter></div>`).join('')}</div></section>
  <h2 class="space">خلاصه تحلیل</h2><p class="archiveText">${v.note}</p>
- <div class="facts"><div>${num(v.scenes)} صحنه</div><div>${num(v.talk)} نوبت دیالوگ</div></div>`
+ <div class="facts"><div>${num(v.scenes)} صحنه</div><div>${num(v.talk)} نوبت دیالوگ</div></div>${v.i===1?revisionList(sampleEdits[1]):""}`
  go('archive')
 }
 function compareView(k,i){

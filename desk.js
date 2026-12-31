@@ -38,21 +38,7 @@ function deskLayout(id,from){
   if(!compactBeforeChat)$('collapse').click()
  }else if(from==='assistant'&&id!=='assistant'&&document.body.classList.contains('compact')!==compactBeforeChat)$('collapse').click()
 }
-function deskHome(){
- const latest=works.map((w,k)=>versions(k)[0]).sort((a,b)=>b.day-a.day)
- const prior=historyRows.find(v=>v.i>0)
- $('dashboard').innerHTML=`<div class="row spread"><h1>${myPrefs.name?escapeText(myPrefs.name)+'، خوش اومدی':'میز کار'}</h1><small>${new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'})}</small></div>
- <div class="dashStart"><div><h2>تحلیل فیلمنامهٔ جدید</h2><p>ریتم داستان، مسیر شخصیت‌ها و کیفیت دیالوگ‌ها رو بررسی کن.</p>
- <div class="row"><button class="solid" id="startAnalysis" onclick="navigate('home')"><i class="ri-sparkling-2-line"></i>شروع تحلیل جدید</button>
- <button class="text" onclick="navigate('home');source(1)">ورود متن<i class="ri-arrow-left-line"></i></button></div></div>
- <svg viewBox="0 0 360 200" aria-hidden="true"><defs><pattern id="dotGrid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#569bff" opacity=".38"/></pattern></defs>
- <rect width="360" height="200" fill="url(#dotGrid)"/><g transform="translate(104 14) rotate(-8 76 86)"><rect x="14" y="6" width="142" height="162" rx="10" fill="#0b336b" stroke="#226bca"/><rect width="142" height="162" rx="10" fill="#0a2148" stroke="#529fff"/>
- ${[54,98,90,44,106,65,58].map((w,j)=>'<rect x="'+(122-w)+'" y="'+(22+j*18)+'" width="'+w+'" height="5" rx="2.5" fill="'+(j?'#386198':'#91cdff')+'"/>').join('')}</g>
- <path d="M22 151 Q72 150 105 109 T176 105 T257 72 T331 34" fill="none" stroke="#54d6ff" stroke-width="3"/>${[[105,109],[176,105],[257,72],[331,34]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6" stroke="#a9efff" fill="#006afa" stroke-width="3"/>').join('')}</svg></div>
- <div class="row spread"><h2>آخرین تحلیل‌ها</h2><button class="text" onclick="navigate('reports')">همه گزارش‌ها<i class="ri-arrow-left-line"></i></button></div>
- <div class="recentAnalysis">${latest.map(v=>`<button onclick="openVersion(${v.k},${v.i})"><div class="row spread"><small>${v.date}</small>${scoreText(v.score)}</div><h3>${v.title}</h3><div class="row spread"><small>${versionLabel(v)}　 ·　 ${num(v.scenes)} صحنه　 ·　 ${num(works[v.k].cast.length)} شخصیت</small><i class="ri-arrow-left-line"></i></div></button>`).join('')}</div>
- ${prior?`<button class="revision" onclick="compareView(${prior.k},${prior.i})"><i class="ri-git-compare-line"></i><span>تغییرات «${prior.title}»<small>از ${versionLabel(versions(prior.k)[1])} تا ${versionLabel(prior)}</small></span><b>${num(+(prior.score-versions(prior.k)[1].score).toFixed(1))} امتیاز رشد</b><span>مقایسه نسخه‌ها <i class="ri-arrow-left-line"></i></span></button>`:''}`
-}
+function deskHome(){sampleDashboard(myPrefs.name)}
 const myPrefs={name:'',enter:true,hints:true}
 try{Object.assign(myPrefs,JSON.parse(localStorage.getItem('sl.ui.v1')))}catch{}
 const settings=$('settings')
@@ -156,7 +142,7 @@ function castShelf(){
    .filter(c=>(!castKey||c.k===+castKey)&&(!filter||(filter==='lead')===c.role.includes('اصلی'))&&normalize(c.name+c.role).includes(term))
   if(sort)entries.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'fa'):(b.total-a.total)*(sort==='many'?1:-1))
   $('castTotal').textContent=entries.length?num(entries.length)+' شخصیت':'شخصیتی پیدا نشد'
-  sortedMotion(grid,entries.map(c=>`<article data-motion-key="${c.k}-${c.i}"><div class="row"><b class="initial">${c.name[0]}</b><div><h3>${c.name}</h3><small>${c.role} · ${num(c.total)} صحنه</small></div></div><div class="row spread"><small>${castKey?'':works[c.k].title}</small><button class="text" onclick="showPerson(${c.k},${c.i})">بررسی <i class="ri-arrow-left-line"></i></button></div></article>`).join(''))
+  sortedMotion(grid,entries.map(c=>`<article data-motion-key="${c.k}-${c.i}"><div class="row">${avatar(sampleKey(c.k,c.i))}<div><h3>${c.name}</h3><small>${c.role} · ${num(c.total)} صحنه</small></div></div><div class="row spread"><small>${castKey?'':works[c.k].title}</small><button class="text" onclick="showPerson(${c.k},${c.i})">بررسی <i class="ri-arrow-left-line"></i></button></div></article>`).join(''))
  }
  $('findCast').onclick=()=>{
   const f=$('castFind')
@@ -179,14 +165,15 @@ function soloPerson(k,i){
  const traits=[['اطلاعات فردی',[1,2,0,3,4]],['انگیزه و باورها',[5,6,7,8]],['رفتار و گفتار',[9,10,13,12,11,14]]]
  const traces=emotionalTraces[k][i]
  const metrics=[['ترس',points.map(p=>p[0])],['نگرانی',traces.care],['امید',traces.hope],['دلبستگی',traces.bond],['نزدیکی به هدف',traces.progress],['حضور در صحنه',Array.from({length:n},(_,j)=>Number(ids.includes(String(j+1))))]].filter(([,v])=>v?.[0]!=null)
- root.innerHTML=`<div class="row spread"><div class="row"><b class="initial">${name[0]}</b><h1>${name}</h1><small>${role}</small></div>
+ root.innerHTML=`<div class="row spread"><div class="row">${avatar(sampleKey(k,i))}<h1>${name}</h1>${photoButton()}</div>
  <div class="row"><button class="text" onclick="editBio(${k},${i})">ویرایش</button><button class="tonal" onclick="exportBio(${k},${i})"><i class="ri-download-line"></i>خروجی</button></div></div>
- <small id="saveStatus" role="status"></small><h2>سیر فکری ${name}</h2><ol class="journey">${stages}</ol>
+ <small id="saveStatus" role="status"></small>${scorePanel(sampleMarks(k,i))}<h2>سیر فکری ${name}</h2><ol class="journey">${stages}</ol>
  <section class="traceBlock"><div class="row spread"><h2>مسیر ${name} در داستان</h2><select id="pathMetric" aria-label="معیار مسیر شخصیت">${metrics.map(([label],j)=>'<option value="'+j+'">'+label+'</option>').join('')}</select></div>
  <div id="tracePlot"></div><output id="traceDetail"></output></section>
  <h2>روابط ${name}</h2><table><colgroup><col style="width:20%"><col style="width:20%"><col></colgroup><thead><tr><th>شخصیت</th><th>نسبت ${name}</th><th>رابطه در داستان</th></tr></thead><tbody>${links.map(([index,r,note])=>'<tr><td>'+works[k].cast[index][0]+'</td><td>'+r+'</td><td>'+note+'</td></tr>').join('')}</tbody></table>
  <div class="tree"><b>${name}</b><ul>${links.map(([index,r])=>'<li><span><small>'+(journeys[k][index].links.find(([target])=>target===i)?.[1]||r)+' '+name+'</small>'+works[k].cast[index][0]+'</span></li>').join('')}</ul></div>
  <h2>مشخصات و رفتار</h2><table class="traits"><colgroup><col style="width:25%"><col></colgroup><tbody>${traits.map(([label,keys])=>'<tr><th colspan="2">'+label+'</th></tr>'+keys.map(j=>'<tr><td>'+fields[j]+'</td><td>'+escapeText(data[j]||'—')+'</td></tr>').join('')).join('')}</tbody></table>`
+ bindPhoto(root,sampleKey(k,i),{k,i})
  function chart(){
   const [label,vals]=metrics[+$('pathMetric').value]
   const presence=label==='حضور در صحنه'
@@ -203,7 +190,7 @@ function soloPerson(k,i){
    const m=(x+prev.x)/2
    return presence?'H'+m+'V'+y+'H'+x:'C'+m+' '+prev.y+' '+m+' '+y+' '+x+' '+y
   }).join(' ')
-  $('tracePlot').innerHTML=`<svg viewBox="0 0 800 210" role="img" aria-label="${label}"><path d="M40 36H760 M40 101H760 M40 166H760" stroke="var(--line)" stroke-dasharray="4 5"/><path d="${path}" fill="none" stroke="var(--primary)" stroke-width="3"/>${cells.map(({x,y,display,value},j)=>'<g><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(value==null?'var(--muted)':'var(--primary)')+'"/><text x="'+x+'" y="'+(y-14)+'">'+display+'</text><text x="'+x+'" y="198">صحنه '+num(j+1)+'</text></g>').join('')}</svg>`+cells.map((c,j)=>'<button aria-label="صحنه '+num(j+1)+'، '+c.display+'" style="left:'+c.x/8+'%;width:'+84/n+'%"></button>').join('')
+  $('tracePlot').innerHTML=`<svg viewBox="0 0 800 210" role="img" aria-label="${label}"><path d="M40 36H760 M40 101H760 M40 166H760" stroke="var(--line)" stroke-dasharray="4 5"/><path d="${path}" fill="none" stroke="var(--primary)" stroke-width="3"/>${cells.map(({x,y,display,value},j)=>'<g><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(value==null?'var(--muted)':'var(--primary)')+'"/><text x="'+x+'" y="'+(y-14)+'">'+display+'</text><text x="'+x+'" y="198">صحنه '+num(j+1)+'</text></g>').join('')}</svg>`+cells.map((c,j)=>'<button aria-label="صحنه '+num(j+1)+'، '+c.display+'" style="left:'+c.x/8+'%;width:28px"></button>').join('')
   const buttons=[...$('tracePlot').querySelectorAll('button')]
   function inspect(j){
    const c=cells[j]

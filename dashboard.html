@@ -120,7 +120,7 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
 <section id="empty" hidden><h1></h1></section>
 <section id="report" hidden><h1>مامان، یه هیولا توی کمدمه!</h1>
 <div class="row spread"><small>دیوید براگ · ترجمهٔ فارسی · ترسناک · ۳ صفحه</small><div class="row"><button class="text" onclick="discuss('0')"><i class="ri-sparkling-2-line"></i>گفتگو درباره گزارش</button><button class="text" onclick="openScene(0)">خواندن فیلمنامه <i class="ri-book-open-line"></i></button></div></div>
-<div class="tabs" id="topics"><button>نمای کلی</button><button>صحنه‌ها و آمار</button><button>ریتم و نمودارها</button><button>شخصیت‌ها</button><button>کیفیت</button><button>بازار و مخاطب</button><button>تولید</button><button>فروش</button></div>
+<div class="tabs" id="topics"><button>نمای کلی</button><button>صحنه‌ها و آمار</button><button>ریتم و نمودارها</button><button>شخصیت‌ها</button><button>ارزیابی کیفی</button><button>بازار و مخاطب</button><button>پیشنهادهای ویرایش</button></div>
 <div id="evidence" class="stack" aria-live="polite"></div></section>
 <section id="progress" hidden><div class="loader"><i class="ri-sparkling-fill"></i></div><h1 id="status" role="status"></h1><progress id="bar" max="3"></progress><div><button onclick="go('home')">لغو</button></div></section>
 <section id="system" hidden><h1>زبان بصری اسکریپت‌لب</h1><p class="intro">رنگ‌ها و اجزای همین صفحه را با تغییر پوسته در هر دو حالت ببین.</p>
@@ -155,7 +155,7 @@ meter{width:100%;background:transparent}meter::-webkit-meter-bar{background:var(
   for(const item of (await previewScripts().catch(()=>[])).reverse())studio.addStoredScript(item)
  })
  new MutationObserver(syncStudio).observe(document.documentElement,{attributes:true,attributeFilter:['data-tone']})
- </script><script src="short-film.js"></script><script src="coverage.js"></script><script src="report.js"></script><script src="motion.js"></script><script>
+ </script><script src="short-film.js"></script><script src="insights.js"></script><script src="coverage.js"></script><script src="report.js"></script><script src="motion.js"></script><script>
 const $=id=>document.getElementById(id)
 const media=matchMedia('(prefers-color-scheme: dark)')
 function tone(){

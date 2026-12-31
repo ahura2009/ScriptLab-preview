@@ -13,10 +13,10 @@ function overview(){
  <p>در راهرو، ایوی یک بار مادرش را صدا می‌زند و فوراً جواب می‌گیرد. آخر فیلم همان کلمه را سه بار به شکل سؤال می‌شنویم. بار اول می‌خواهد بفهمد مادرش زنده است، بار دوم انگار می‌پرسد این زن واقعاً مادر اوست و بار سوم در تاریکی حتی کسی را نمی‌بینیم که بتواند جواب بدهد.</p>
  <p>عینک سرنخ ظریفی برای این تغییر است. مادر در راهرو آن‌قدر عجله دارد که به‌سختی عینکش را می‌زند. بعد از بیرون آمدن از کمد با خونسردی عینکش را مرتب می‌کند و از کنار دخترش می‌گذرد. حرکت آشناست، اما نگرانی مادر غایب است. همین تضاد از دیدن خود هیولا ترسناک‌تر است.</p>
  <p>تقریباً همه گفت‌وگو در صحنه آخر جا گرفته. «فکر نکنم حرف بزنه» لحظه‌ای خنده می‌گیرد و راه را برای «هیس» باز می‌کند. شاید مادر دارد به ایوی هشدار می‌دهد که ساکت بماند. شاید هم چیزی که از کمد بیرون آمده فقط همین‌قدر حرف زدن بلد است.</p>
- <p>ایده هیولای کمد آشناست و از رابطه این دو جز همین چند لحظه چیز زیادی نمی‌دانیم. برای شخصی‌تر شدن پایان، یک نسخه را با مکثی کوتاه بعد از دومین «مامان؟» امتحان کن. ببین تماشاگر پیش از «هیس» منتظر شنیدن همان «ایوی؟» راهرو می‌ماند یا نه.</p></section>
+ <p>ایده هیولای کمد آشناست و از رابطه این دو جز همین چند لحظه چیز زیادی نمی‌دانیم.</p></section>
  ${counts()}
- <div class="split"><section><div class="row spread"><h2>سیر جذابیت داستان</h2>${link(2,'نمودارها')}</div>${curve(series[0][1],false)}</section>
- <section><div class="row spread"><h2>شخصیت‌ها</h2>${link(3,'همه شخصیت‌ها')}</div>${people.slice(0,3).map(([name,role,job],i)=>`<button class="role" onclick="person=${i};report(3)"><b>${name[0]}</b><span>${name}<small>${job}</small></span><small>${role}</small><i class="ri-arrow-left-s-line"></i></button>`).join('')}</section></div>${castPreview()}<section class="cvLinks">${['کیفیت فیلمنامه','بازار و مخاطب','برآورد تولید','فروش و پیگیری'].map((n,i)=>link(i+4,n)).join('')}</section>`
+ <div class="split"><section><div class="row spread"><h2>سیر جذابیت داستان</h2>${link(2,'نمودارها')}</div>${curve(series[0][1],false,false,false,0)}</section>
+ <section><div class="row spread"><h2>شخصیت‌ها</h2>${link(3,'همه شخصیت‌ها')}</div>${people.slice(0,3).map(([name,role,job],i)=>`<button class="role" onclick="selectPerson(${i});report(3)"><b>${name[0]}</b><span>${name}<small>${job}</small></span><small>${role}</small><i class="ri-arrow-left-s-line"></i></button>`).join('')}</section></div>${castPreview()}`
 }
 function share(value,total){
  const percent=Math.round(value*100/total)
@@ -48,14 +48,14 @@ const series=[
  ['دیالوگ',film.map(s=>s.dialog.length)]]
 function castPreview(){
  return `<section class="castPreview"><div class="row spread"><h2>حضور شخصیت‌ها در صحنه‌ها</h2>${link(3,'بررسی شخصیت‌ها')}</div>
- ${people.map(([name,,,ids],i)=>`<button class="castLine" onclick="person=${i};trait=0;report(3)">${name}<span>${film.map((s,j)=>`<b class="${ids.includes((j+1).toString(16))?'on':''}" title="صحنه ${num(j+1)} · ${s.title}"></b>`).join('')}</span><small>${num(ids.length)} صحنه <i class="ri-arrow-left-s-line"></i></small></button>`).join('')}</section>`
+ ${people.map(([name,,,ids],i)=>`<button class="castLine" onclick="trait=0;selectPerson(${i});report(3)">${name}<span>${film.map((s,j)=>`<b class="${ids.includes((j+1).toString(16))?'on':''}" title="صحنه ${num(j+1)} · ${s.title}"></b>`).join('')}</span><small>${num(ids.length)} صحنه <i class="ri-arrow-left-s-line"></i></small></button>`).join('')}</section>`
 }
 function charts(){
  const [name,vals]=series[metric]
  return `<section class="stack"><div class="row spread"><h2>کاوش نمودارها</h2>${link(3,'نمودار شخصیت‌ها')}</div>${choose(series.map(a=>a[0]),'metric',metric)}
  ${curve(vals,true,name==='دیالوگ')}<div class="row beatLinks">${film.map((s,i)=>`<button class="text" onclick="openScene(${i})"><i class="ri-line-chart-line"></i>صحنه ${num(i+1)} · ${s.title}</button>`).join('')}</div></section>${castPreview()}`
 }
-function selectPerson(i){person=i;draw();document.querySelector('#personToggle').focus({preventScroll:true})}
+function selectPerson(i){person=i;draw(true,3);document.querySelector('#personToggle').focus({preventScroll:true})}
 function profile(){
  const [name,role,job,ids,...marks]=people[person]
  const names=['دیالوگ','حضور','ترس','شادی','تحرک']
@@ -72,8 +72,8 @@ function profile(){
  return `<section class="stack"><div class="row spread"><details class="picker"><summary id="personToggle">${name} · ${job}<i class="ri-arrow-down-s-line"></i></summary>
  <div><input type="search" aria-label="جستجوی شخصیت" placeholder="نام یا نقش را جستجو کن" oninput="filterPeople(this)"><div class="options">${people.map(([n,r,j],i)=>`<button class="${i===person?'tonal':''}" onclick="selectPerson(${i})">${n}<small>${r} · ${j}</small></button>`).join('')}</div><small hidden>شخصیتی پیدا نشد</small></div></details>
  <button class="text" onclick="showPerson(0,person)">پرونده کامل ${name}<i class="ri-arrow-left-line"></i></button></div>
- <h2>مسیر ${name} در داستان</h2>${choose(names,'trait',trait)}
- ${curve(vals,true,trait===0,trait===1)}</section>
+ ${scorePanel(sampleMarks(0,person))}<h2>مسیر ${name} در داستان</h2>${choose(names,'trait',trait)}
+ ${curve(vals,true,trait===0,trait===1,3)}</section>
  <section><h2>دیالوگ‌های ${name}</h2>${dialogs.map((arr,i)=>arr.length?'<div class="speech"><small>'+num(i+1)+' · '+film[i].title+'</small><div>'+arr.map(d=>'<p>'+d.line+'</p>').join('')+'</div></div>':'').join('')}</section>`
 }
 function filterPeople(input){
@@ -83,20 +83,7 @@ function filterPeople(input){
 }
 document.addEventListener('click',e=>{const el=document.querySelector('.picker[open]');if(el&&!el.contains(e.target))el.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.querySelector('.picker[open]');if(el){el.open=false;el.firstChild.focus()}}})
-function draw(animate=true){
- const focus=document.activeElement,idx=[...$('evidence').querySelectorAll('button,select')].indexOf(focus)
- $('evidence').innerHTML=current<4?[overview,stats,charts,profile][current]():coverage(current-4)
- if(current>=4)bindCoverage($('evidence'),'demo-evie-v1')
- if(animate)contentMotion(current)
- if(idx>=0)$('evidence').querySelectorAll('button,select')[idx]?.focus({preventScroll:true})
-}
-function report(i){
- if(i===current)return
- chartOffset=0
- const previous=current
- current=i;tabs('topics',i);draw(false);contentMotion(previous)
- if(scrollY>0)scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
-}
+// continuous
 function start(){
  go('progress')
  let stage=0
@@ -110,3 +97,31 @@ function start(){
  },760)
 }
 
+
+function draw(animate=true,index){
+ const root=$('evidence')
+ const render=i=>i<4?[overview,stats,charts,profile][i]():coverage(i-4)
+ if(index!=null){
+  const section=root.children[index],controls='button,select,summary',idx=[...section.querySelectorAll(controls)].indexOf(document.activeElement)
+  section.innerHTML=render(index)
+  if(idx>=0)section.querySelectorAll(controls)[idx]?.focus({preventScroll:true})
+  return
+ }
+ for(const i of [2,3])Object.assign(plots[i],{zoom:0,offset:0})
+ root.innerHTML=[...$('topics').children].map((b,i)=>`<section class="chapter stack" aria-label="${b.textContent}">${render(i)}</section>`).join('')
+}
+function report(i){
+ current=i
+ tabs('topics',i)
+ $('evidence').children[i].scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+}
+function activeChapter(root,bar,container){
+ const bottom=container?container.scrollTop+container.clientHeight>=container.scrollHeight-2:scrollY+innerHeight>=document.documentElement.scrollHeight-2
+ const threshold=bar.getBoundingClientRect().bottom+30
+ return bottom?root.children.length-1:Math.max(0,[...root.children].findLastIndex(el=>el.getBoundingClientRect().top<=threshold))
+}
+window.addEventListener('scroll',()=>{
+ if($('report').hidden||!$('evidence').children.length)return
+ const i=activeChapter($('evidence'),$('topics'))
+ if(current!==i)tabs('topics',current=i)
+},{passive:true})
